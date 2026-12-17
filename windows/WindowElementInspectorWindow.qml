@@ -10,7 +10,7 @@ Window {
     height: 760
     minimumWidth: 980
     minimumHeight: 600
-    title: I18n.t("toolWindowInspector")
+    title: I18n.t("toolWindowInspector", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     color: "#f4f5f7"
@@ -56,7 +56,7 @@ Window {
             }
             Text {
                 id: toastLabel
-                text: I18n.t("windowInspectorCopied")
+                text: I18n.t("windowInspectorCopied", appSettings.language)
                 color: "#ffffff"
                 font.pixelSize: 14
                 font.bold: true
@@ -114,9 +114,9 @@ Window {
                     }
                     Text {
                         text: {
-                            if (inspector.capturing) return I18n.t("windowInspectorStatusPicking")
-                            if (!inspector.hasAccessibility) return I18n.t("windowInspectorStatusDenied")
-                            return I18n.t("windowInspectorStatusIdle")
+                            if (inspector.capturing) return I18n.t("windowInspectorStatusPicking", appSettings.language)
+                            if (!inspector.hasAccessibility) return I18n.t("windowInspectorStatusDenied", appSettings.language)
+                            return I18n.t("windowInspectorStatusIdle", appSettings.language)
                         }
                         font.pixelSize: 14
                         font.bold: true
@@ -140,7 +140,7 @@ Window {
                     spacing: 8
                     // 取消（次按钮）
                     Button {
-                        text: I18n.t("windowInspectorCancel")
+                        text: I18n.t("windowInspectorCancel", appSettings.language)
                         implicitHeight: 34
                         leftPadding: 16
                         rightPadding: 16
@@ -165,8 +165,8 @@ Window {
                     Button {
                         id: startCaptureButton
                         text: inspector.capturing
-                              ? I18n.t("windowInspectorStatusPicking")
-                              : I18n.t("windowInspectorPickAnchor")
+                              ? I18n.t("windowInspectorStatusPicking", appSettings.language)
+                              : I18n.t("windowInspectorPickAnchor", appSettings.language)
                         implicitHeight: 34
                         leftPadding: 18
                         rightPadding: 18
@@ -248,7 +248,7 @@ Window {
                                     Layout.alignment: Qt.AlignVCenter
                                 }
                                 Text {
-                                    text: I18n.t("windowInspectorPermTitle")
+                                    text: I18n.t("windowInspectorPermTitle", appSettings.language)
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: "#92400e"
@@ -258,7 +258,7 @@ Window {
                             Text {
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
-                                text: I18n.t("windowInspectorPermDesc")
+                                text: I18n.t("windowInspectorPermDesc", appSettings.language)
                                 font.pixelSize: 11
                                 color: "#92400e"
                                 lineHeight: 1.4
@@ -268,7 +268,7 @@ Window {
                                 spacing: 6
                                 Item { Layout.fillWidth: true }
                                 Button {
-                                    text: I18n.t("windowInspectorPermRecheck")
+                                    text: I18n.t("windowInspectorPermRecheck", appSettings.language)
                                     implicitHeight: 26
                                     onClicked: inspector.recheckPermissions()
                                     background: Rectangle {
@@ -286,7 +286,7 @@ Window {
                                     }
                                 }
                                 Button {
-                                    text: I18n.t("windowInspectorPermRequest")
+                                    text: I18n.t("windowInspectorPermRequest", appSettings.language)
                                     implicitHeight: 26
                                     onClicked: inspector.requestAccessibilityPermission()
                                     background: Rectangle {
@@ -303,7 +303,7 @@ Window {
                                     }
                                 }
                                 Button {
-                                    text: I18n.t("windowInspectorPermOpen")
+                                    text: I18n.t("windowInspectorPermOpen", appSettings.language)
                                     implicitHeight: 26
                                     onClicked: inspector.openAccessibilitySettings()
                                     background: Rectangle {
@@ -346,7 +346,7 @@ Window {
                             Text {
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
-                                text: I18n.t("windowInspectorStatusWayland")
+                                text: I18n.t("windowInspectorStatusWayland", appSettings.language)
                                 font.pixelSize: 11
                                 color: "#1e40af"
                                 lineHeight: 1.4
@@ -371,7 +371,7 @@ Window {
 
                             // 卡片标题
                             Text {
-                                text: "⚡  " + I18n.t("windowInspectorTrigger")
+                                text: "⚡  " + I18n.t("windowInspectorTrigger", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#1f2937"
@@ -382,7 +382,7 @@ Window {
                                 Layout.fillWidth: true
                                 spacing: 4
                                 Text {
-                                    text: I18n.t("windowInspectorHotkey")
+                                    text: I18n.t("windowInspectorHotkey", appSettings.language)
                                     font.pixelSize: 11
                                     color: "#6b7280"
                                 }
@@ -406,7 +406,7 @@ Window {
                                         onEditingFinished: inspector.hotkey = text
                                     }
                                     Button {
-                                        text: I18n.t("windowInspectorRecordHotkey")
+                                        text: I18n.t("windowInspectorRecordHotkey", appSettings.language)
                                         implicitHeight: 30
                                         implicitWidth: 56
                                         enabled: !inspector.isWayland
@@ -434,8 +434,8 @@ Window {
                                 Text {
                                     Layout.fillWidth: true
                                     text: inspector.armed
-                                          ? I18n.t("windowInspectorHotkeyReady")
-                                          : I18n.t("windowInspectorHotkeyInactive")
+                                          ? I18n.t("windowInspectorHotkeyReady", appSettings.language)
+                                          : I18n.t("windowInspectorHotkeyInactive", appSettings.language)
                                     color: inspector.armed ? "#16a34a" : "#9ca3af"
                                     font.pixelSize: 10
                                 }
@@ -448,7 +448,7 @@ Window {
                                 RowLayout {
                                     Layout.fillWidth: true
                                     Text {
-                                        text: I18n.t("windowInspectorDelay")
+                                        text: I18n.t("windowInspectorDelay", appSettings.language)
                                         font.pixelSize: 11
                                         color: "#6b7280"
                                     }
@@ -490,7 +490,7 @@ Window {
                         RowLayout {
                             Layout.fillWidth: true
                             Text {
-                                text: "🕐  " + I18n.t("windowInspectorRecent")
+                                text: "🕐  " + I18n.t("windowInspectorRecent", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#1f2937"
@@ -518,7 +518,7 @@ Window {
                                 }
                                 Text {
                                     Layout.alignment: Qt.AlignHCenter
-                                    text: I18n.t("windowInspectorEmpty")
+                                    text: I18n.t("windowInspectorEmpty", appSettings.language)
                                     horizontalAlignment: Text.AlignHCenter
                                     color: "#9ca3af"
                                     font.pixelSize: 11
@@ -567,7 +567,7 @@ Window {
                                             visible: modelData.role || false
                                         }
                                         Text {
-                                            text: modelData.name || modelData.roleDescription || (modelData.role || I18n.t("winInspectorUnnamed"))
+                                            text: modelData.name || modelData.roleDescription || (modelData.role || I18n.t("winInspectorUnnamed", appSettings.language))
                                             font.pixelSize: 12
                                             font.bold: true
                                             color: "#1f2937"
@@ -576,7 +576,7 @@ Window {
                                         }
                                     }
                                     Text {
-                                        text: (modelData.appName || I18n.t("winInspectorUnknownApp")) + "  ·  " + (modelData.pickedAt || "")
+                                        text: (modelData.appName || I18n.t("winInspectorUnknownApp", appSettings.language)) + "  ·  " + (modelData.pickedAt || "")
                                         font.pixelSize: 10
                                         color: "#9ca3af"
                                         elide: Text.ElideRight
@@ -614,10 +614,10 @@ Window {
                         spacing: 0
                         Repeater {
                             model: [
-                                { label: I18n.t("windowInspectorTabNatural"), index: 0, icon: "📝" },
-                                { label: I18n.t("windowInspectorTabPath"), index: 1, icon: "🔗" },
-                                { label: I18n.t("windowInspectorTabJson"), index: 2, icon: "{ }" },
-                                { label: I18n.t("windowInspectorTabScript"), index: 3, icon: "⚡" }
+                                { label: I18n.t("windowInspectorTabNatural", appSettings.language), index: 0, icon: "📝" },
+                                { label: I18n.t("windowInspectorTabPath", appSettings.language), index: 1, icon: "🔗" },
+                                { label: I18n.t("windowInspectorTabJson", appSettings.language), index: 2, icon: "{ }" },
+                                { label: I18n.t("windowInspectorTabScript", appSettings.language), index: 3, icon: "⚡" }
                             ]
                             delegate: Rectangle {
                                 required property var modelData
@@ -713,7 +713,7 @@ Window {
                                     }
                                     Text {
                                         Layout.alignment: Qt.AlignHCenter
-                                        text: I18n.t("windowInspectorEmpty")
+                                        text: I18n.t("windowInspectorEmpty", appSettings.language)
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#6b7280"
@@ -723,7 +723,7 @@ Window {
                                         Layout.preferredWidth: 320
                                         horizontalAlignment: Text.AlignHCenter
                                         wrapMode: Text.WordWrap
-                                        text: I18n.t("windowInspectorEmptyHint")
+                                        text: I18n.t("windowInspectorEmptyHint", appSettings.language)
                                         color: "#9ca3af"
                                         font.pixelSize: 12
                                         lineHeight: 1.5
@@ -776,7 +776,7 @@ Window {
                                     Text { Layout.alignment: Qt.AlignHCenter; text: "🔗"; font.pixelSize: 56 }
                                     Text {
                                         Layout.alignment: Qt.AlignHCenter
-                                        text: I18n.t("winInspectorPathBuilder")
+                                        text: I18n.t("winInspectorPathBuilder", appSettings.language)
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#6b7280"
@@ -829,7 +829,7 @@ Window {
                                     Text { Layout.alignment: Qt.AlignHCenter; text: "{ }"; font.pixelSize: 56; color: "#cbd5e1" }
                                     Text {
                                         Layout.alignment: Qt.AlignHCenter
-                                        text: I18n.t("winInspectorJsonView")
+                                        text: I18n.t("winInspectorJsonView", appSettings.language)
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#6b7280"
@@ -882,7 +882,7 @@ Window {
                                     Text { Layout.alignment: Qt.AlignHCenter; text: "⚡"; font.pixelSize: 56 }
                                     Text {
                                         Layout.alignment: Qt.AlignHCenter
-                                        text: I18n.t("winInspectorScriptGen")
+                                        text: I18n.t("winInspectorScriptGen", appSettings.language)
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#6b7280"
@@ -892,7 +892,7 @@ Window {
                                         Layout.preferredWidth: 360
                                         horizontalAlignment: Text.AlignHCenter
                                         wrapMode: Text.WordWrap
-                                        text: I18n.t("winInspectorScriptGenDesc")
+                                        text: I18n.t("winInspectorScriptGenDesc", appSettings.language)
                                         color: "#9ca3af"
                                         font.pixelSize: 12
                                         lineHeight: 1.5
@@ -922,17 +922,17 @@ Window {
                         spacing: 8
                         Text {
                             text: {
-                                if (rootWindow.currentTab === 0) return "💡  " + I18n.t("windowInspectorHintNatural")
-                                if (rootWindow.currentTab === 1) return "💡  " + I18n.t("windowInspectorHintPath")
-                                if (rootWindow.currentTab === 2) return "💡  " + I18n.t("windowInspectorHintJson")
-                                return "💡  " + I18n.t("windowInspectorHintScript")
+                                if (rootWindow.currentTab === 0) return "💡  " + I18n.t("windowInspectorHintNatural", appSettings.language)
+                                if (rootWindow.currentTab === 1) return "💡  " + I18n.t("windowInspectorHintPath", appSettings.language)
+                                if (rootWindow.currentTab === 2) return "💡  " + I18n.t("windowInspectorHintJson", appSettings.language)
+                                return "💡  " + I18n.t("windowInspectorHintScript", appSettings.language)
                             }
                             font.pixelSize: 12
                             color: "#6b7280"
                             Layout.fillWidth: true
                         }
                         Button {
-                            text: "📋  " + I18n.t("windowInspectorCopied")
+                            text: "📋  " + I18n.t("windowInspectorCopied", appSettings.language)
                             implicitHeight: 32
                             enabled: {
                                 if (rootWindow.currentTab === 0) return naturalText.text.length > 0

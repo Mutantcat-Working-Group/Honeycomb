@@ -10,7 +10,7 @@ Window {
     height: 600
     minimumWidth: 700
     minimumHeight: 500
-    title: I18n.t("toolJsonYaml")
+    title: I18n.t("toolJsonYaml", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -89,13 +89,13 @@ Window {
                 spacing: 5
                 
                 Text {
-                    text: I18n.t("toolJsonYaml")
+                    text: I18n.t("toolJsonYaml", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                 }
                 Text {
-                    text: I18n.t("toolJsonYamlDesc")
+                    text: I18n.t("toolJsonYamlDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -134,7 +134,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: I18n.t("charCount") + ": " + leftText.length
+                            text: I18n.t("charCount", appSettings.language) + ": " + leftText.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -161,7 +161,7 @@ Window {
                                 id: leftArea
                                 text: leftText
                                 onTextChanged: leftText = text
-                                placeholderText: I18n.t("jsonInputHint")
+                                placeholderText: I18n.t("jsonInputHint", appSettings.language)
                                 font.pixelSize: 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -180,13 +180,13 @@ Window {
                         
                         Button {
                             id: copyLeftBtn
-                            text: I18n.t("copy")
+                            text: I18n.t("copy", appSettings.language)
                             Layout.preferredWidth: 80
                             height: 36
                             enabled: leftText.length > 0
                             onClicked: {
                                 copyToClipboard(leftText)
-                                text = I18n.t("copied")
+                                text = I18n.t("copied", appSettings.language)
                                 copyLeftTimer.start()
                             }
                             background: Rectangle {
@@ -205,12 +205,12 @@ Window {
                             Timer {
                                 id: copyLeftTimer
                                 interval: 1500
-                                onTriggered: copyLeftBtn.text = I18n.t("copy")
+                                onTriggered: copyLeftBtn.text = I18n.t("copy", appSettings.language)
                             }
                         }
 
                         Button {
-                            text: I18n.t("formatBtn")
+                            text: I18n.t("formatBtn", appSettings.language)
                             Layout.preferredWidth: 80
                             height: 36
                             enabled: leftText.length > 0
@@ -231,7 +231,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("clear")
+                            text: I18n.t("clear", appSettings.language)
                             Layout.preferredWidth: 80
                             height: 36
                             onClicked: leftText = ""
@@ -261,7 +261,7 @@ Window {
                     spacing: 15
                     
                     Button {
-                        text: I18n.t("toYaml")
+                        text: I18n.t("toYaml", appSettings.language)
                         Layout.fillWidth: true
                         height: 70
                         enabled: leftText.length > 0
@@ -280,7 +280,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("toJson")
+                        text: I18n.t("toJson", appSettings.language)
                         Layout.fillWidth: true
                         height: 70
                         enabled: rightText.length > 0
@@ -319,7 +319,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: I18n.t("charCount") + ": " + rightText.length
+                            text: I18n.t("charCount", appSettings.language) + ": " + rightText.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -346,7 +346,7 @@ Window {
                                 id: rightArea
                                 text: rightText
                                 onTextChanged: rightText = text
-                                placeholderText: I18n.t("yamlInputHint")
+                                placeholderText: I18n.t("yamlInputHint", appSettings.language)
                                 font.pixelSize: 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -365,13 +365,13 @@ Window {
                          
                         Button {
                             id: copyRightBtn
-                            text: I18n.t("copy")
+                            text: I18n.t("copy", appSettings.language)
                             Layout.preferredWidth: 80
                             height: 36
                             enabled: rightText.length > 0
                             onClicked: {
                                 copyToClipboard(rightText)
-                                text = I18n.t("copied")
+                                text = I18n.t("copied", appSettings.language)
                                 copyRightTimer.start()
                             }
                             background: Rectangle {
@@ -390,12 +390,12 @@ Window {
                             Timer {
                                 id: copyRightTimer
                                 interval: 1500
-                                onTriggered: copyRightBtn.text = I18n.t("copy")
+                                onTriggered: copyRightBtn.text = I18n.t("copy", appSettings.language)
                             }
                         }
 
                         Button {
-                            text: I18n.t("clear")
+                            text: I18n.t("clear", appSettings.language)
                             Layout.preferredWidth: 80
                             height: 36
                             onClicked: rightText = ""
@@ -422,7 +422,7 @@ Window {
             // 说明文字
             Text {
                 Layout.fillWidth: true
-                text: I18n.t("jsonYamlDesc")
+                text: I18n.t("jsonYamlDesc", appSettings.language)
                 font.pixelSize: 11
                 color: "#999"
                 horizontalAlignment: Text.AlignHCenter

@@ -9,7 +9,7 @@ Window {
     height: 600
     minimumWidth: 700
     minimumHeight: 450
-    title: I18n.t("toolJsonFormat")
+    title: I18n.t("toolJsonFormat", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -23,7 +23,7 @@ Window {
             jsonTextArea.text = JSON.stringify(jsonObj, null, 2)
         } catch (e) {
             // 如果解析失败，显示错误信息
-            jsonTextArea.text = I18n.t("jsonFormatError") + e.message
+            jsonTextArea.text = I18n.t("jsonFormatError", appSettings.language) + e.message
         }
     }
     
@@ -33,7 +33,7 @@ Window {
             jsonTextArea.selectAll()
             jsonTextArea.copy()
             jsonTextArea.deselect()
-            copyBtn.text = I18n.t("copied")
+            copyBtn.text = I18n.t("copied", appSettings.language)
             copyTimer.start()
         }
     }
@@ -41,7 +41,7 @@ Window {
     Timer {
         id: copyTimer
         interval: 1500
-        onTriggered: copyBtn.text = I18n.t("jsonCopyResult")
+        onTriggered: copyBtn.text = I18n.t("jsonCopyResult", appSettings.language)
     }
     
     Rectangle {
@@ -61,13 +61,13 @@ Window {
                 Column {
                     spacing: 5
                     Text {
-                        text: I18n.t("toolJsonFormat")
+                        text: I18n.t("toolJsonFormat", appSettings.language)
                         font.pixelSize: 22
                         font.bold: true
                         color: "#333"
                     }
                     Text {
-                        text: I18n.t("toolJsonFormatDesc")
+                        text: I18n.t("toolJsonFormatDesc", appSettings.language)
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -77,7 +77,7 @@ Window {
                 
                 // 格式化按钮
                 Button {
-                    text: I18n.t("formatBtn")
+                    text: I18n.t("formatBtn", appSettings.language)
                     width: 90
                     height: 32
                     onClicked: formatJson()
@@ -113,7 +113,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("inputText")
+                        text: I18n.t("inputText", appSettings.language)
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -122,7 +122,7 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Text {
-                        text: I18n.t("jsonCharCount") + ": " + jsonTextArea.length
+                        text: I18n.t("jsonCharCount", appSettings.language) + ": " + jsonTextArea.length
                         font.pixelSize: 12
                         color: "#888"
                     }
@@ -147,7 +147,7 @@ Window {
                         
                         TextArea.flickable: TextArea {
                             id: jsonTextArea
-                            placeholderText: I18n.t("jsonInputPlaceholder")
+                            placeholderText: I18n.t("jsonInputPlaceholder", appSettings.language)
                             font.pixelSize: 14
                             font.family: "Consolas, Monaco, monospace"
                             wrapMode: TextArea.Wrap
@@ -167,7 +167,7 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Button {
-                        text: I18n.t("jsonClearInput")
+                        text: I18n.t("jsonClearInput", appSettings.language)
                         width: 70
                         height: 32
                         onClicked: {
@@ -190,7 +190,7 @@ Window {
                     
                     Button {
                         id: copyBtn
-                        text: I18n.t("jsonCopyResult")
+                        text: I18n.t("jsonCopyResult", appSettings.language)
                         width: 90
                         height: 32
                         enabled: jsonTextArea.length > 0

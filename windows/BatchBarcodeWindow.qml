@@ -11,7 +11,7 @@ Window {
     height: 620
     minimumWidth: 560
     minimumHeight: 540
-    title: I18n.t("toolBatchBarcode")
+    title: I18n.t("toolBatchBarcode", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -49,7 +49,7 @@ Window {
 
     FolderDialog {
         id: dirDialog
-        title: I18n.t("batchBarcodeSelectDir")
+        title: I18n.t("batchBarcodeSelectDir", appSettings.language)
         onAccepted: {
             var path = selectedFolder.toString()
             try { path = decodeURIComponent(path) } catch (e) {}
@@ -77,14 +77,14 @@ Window {
                 spacing: 4
 
                 Text {
-                    text: I18n.t("toolBatchBarcode")
+                    text: I18n.t("toolBatchBarcode", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#1a1a1a"
                 }
 
                 Text {
-                    text: I18n.t("toolBatchBarcodeDesc")
+                    text: I18n.t("toolBatchBarcodeDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#777"
                 }
@@ -104,7 +104,7 @@ Window {
                 rowSpacing: 10
 
                 Text {
-                    text: I18n.t("batchBarcodePrefix")
+                    text: I18n.t("batchBarcodePrefix", appSettings.language)
                     font.pixelSize: 13
                     color: "#333"
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -114,7 +114,7 @@ Window {
                 TextField {
                     id: prefixInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("batchBarcodePrefixHint")
+                    placeholderText: I18n.t("batchBarcodePrefixHint", appSettings.language)
                     font.pixelSize: 13
                     selectByMouse: true
                     background: Rectangle {
@@ -126,7 +126,7 @@ Window {
                 }
 
                 Text {
-                    text: I18n.t("batchBarcodeStart")
+                    text: I18n.t("batchBarcodeStart", appSettings.language)
                     font.pixelSize: 13
                     color: "#333"
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -135,7 +135,7 @@ Window {
                 TextField {
                     id: startInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("batchBarcodeStartHint")
+                    placeholderText: I18n.t("batchBarcodeStartHint", appSettings.language)
                     font.pixelSize: 13
                     inputMethodHints: Qt.ImhDigitsOnly
                     selectByMouse: true
@@ -148,7 +148,7 @@ Window {
                 }
 
                 Text {
-                    text: I18n.t("batchBarcodeEnd")
+                    text: I18n.t("batchBarcodeEnd", appSettings.language)
                     font.pixelSize: 13
                     color: "#333"
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -157,7 +157,7 @@ Window {
                 TextField {
                     id: endInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("batchBarcodeCountHint")
+                    placeholderText: I18n.t("batchBarcodeCountHint", appSettings.language)
                     font.pixelSize: 13
                     inputMethodHints: Qt.ImhDigitsOnly
                     selectByMouse: true
@@ -170,7 +170,7 @@ Window {
                 }
 
                 Text {
-                    text: I18n.t("batchBarcodeOutputDir")
+                    text: I18n.t("batchBarcodeOutputDir", appSettings.language)
                     font.pixelSize: 13
                     color: "#333"
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -195,7 +195,7 @@ Window {
                     }
 
                     Button {
-                        text: I18n.t("batchBarcodeSelectDir")
+                        text: I18n.t("batchBarcodeSelectDir", appSettings.language)
                         Layout.preferredHeight: 32
 
                         background: Rectangle {
@@ -261,11 +261,11 @@ Window {
                             var e = parseInt(endInput.text)
                             isError = false
                             if (isNaN(s) || isNaN(e) || s <= 0 || e <= 0) {
-                                text = I18n.t("batchBarcodeEmptyHint")
+                                text = I18n.t("batchBarcodeEmptyHint", appSettings.language)
                                 return
                             }
                             if (s > e) {
-                                text = I18n.t("batchBarcodeInvalidRange")
+                                text = I18n.t("batchBarcodeInvalidRange", appSettings.language)
                                 isError = true
                                 return
                             }
@@ -273,7 +273,7 @@ Window {
                             var p = prefixInput.text
                             var first = p + (Array(width + 1).join("0") + s).slice(-width)
                             var last = p + (Array(width + 1).join("0") + e).slice(-width)
-                            text = I18n.t("batchBarcodeCountPreview")
+                            text = I18n.t("batchBarcodeCountPreview", appSettings.language)
                                 .replace("%1", e - s + 1)
                                 .replace("%2", first)
                                 .replace("%3", last)
@@ -315,7 +315,7 @@ Window {
                         RowLayout {
                             Layout.fillWidth: true
                             Text {
-                                text: I18n.t("batchBarcodeProgressLabel")
+                                text: I18n.t("batchBarcodeProgressLabel", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#37474f"
@@ -360,7 +360,7 @@ Window {
 
                         Button {
                             id: startButton
-                            text: I18n.t("batchBarcodeStartBtn")
+                            text: I18n.t("batchBarcodeStartBtn", appSettings.language)
                             Layout.preferredWidth: 132
                             Layout.preferredHeight: 40
                             visible: progressCard.state !== "done"
@@ -396,7 +396,7 @@ Window {
 
                         Button {
                             id: cancelButton
-                            text: I18n.t("batchBarcodeCancelBtn")
+                            text: I18n.t("batchBarcodeCancelBtn", appSettings.language)
                             Layout.preferredWidth: 96
                             Layout.preferredHeight: 40
                             visible: batchGen.batchRunning
@@ -462,7 +462,7 @@ Window {
                                 columnSpacing: 12
 
                                 StatTile {
-                                    title: I18n.t("success")
+                                    title: I18n.t("success", appSettings.language)
                                     value: batchWindow.lastResult.ok
                                     accent: "#2e7d32"
                                     Layout.fillWidth: true
@@ -470,7 +470,7 @@ Window {
                                 }
 
                                 StatTile {
-                                    title: I18n.t("failure")
+                                    title: I18n.t("failure", appSettings.language)
                                     value: batchWindow.lastResult.total - batchWindow.lastResult.ok
                                     accent: "#c62828"
                                     Layout.fillWidth: true
@@ -515,7 +515,7 @@ Window {
                                 spacing: 12
 
                                 Button {
-                                    text: I18n.t("batchBarcodeRetry")
+                                    text: I18n.t("batchBarcodeRetry", appSettings.language)
                                     Layout.preferredHeight: 40
                                     Layout.preferredWidth: 132
                                     background: Rectangle {

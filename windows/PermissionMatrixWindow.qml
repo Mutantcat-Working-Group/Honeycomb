@@ -9,14 +9,14 @@ Window {
     height: 540
     minimumWidth: 680
     minimumHeight: 480
-    title: I18n.t("toolPermissionMatrix")
+    title: I18n.t("toolPermissionMatrix", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
     property var subjects: [
-        { key: "owner", title: "Owner", subtitle: I18n.t("permSubjectOwnerDesc") },
-        { key: "group", title: "Group", subtitle: I18n.t("permSubjectGroupDesc") },
-        { key: "others", title: "Others", subtitle: I18n.t("permSubjectOthersDesc") }
+        { key: "owner", title: "Owner", subtitle: I18n.t("permSubjectOwnerDesc", appSettings.language) },
+        { key: "group", title: "Group", subtitle: I18n.t("permSubjectGroupDesc", appSettings.language) },
+        { key: "others", title: "Others", subtitle: I18n.t("permSubjectOthersDesc", appSettings.language) }
     ]
     property var operations: [
         { key: "read", title: "Read", symbol: "r", value: 4 },
@@ -115,7 +115,7 @@ Window {
                     spacing: 6
 
                     Text {
-                        text: I18n.t("toolPermissionMatrix")
+                        text: I18n.t("toolPermissionMatrix", appSettings.language)
                         font.pixelSize: 24
                         font.bold: true
                         color: "#202124"
@@ -130,7 +130,7 @@ Window {
 
                 Button {
                     id: copyButton
-                    text: I18n.t("copy")
+                    text: I18n.t("copy", appSettings.language)
                     width: 104
                     height: 38
                     anchors.right: parent.right
@@ -182,7 +182,7 @@ Window {
                         }
 
                         Text {
-                            text: I18n.t("permNumeric")
+                            text: I18n.t("permNumeric", appSettings.language)
                             font.pixelSize: 12
                             color: "#667085"
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -223,7 +223,7 @@ Window {
                         }
 
                         Text {
-                            text: I18n.t("permSymbolic")
+                            text: I18n.t("permSymbolic", appSettings.language)
                             font.pixelSize: 12
                             color: "#667085"
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -265,7 +265,7 @@ Window {
                             spacing: 10
 
                             Text {
-                                text: I18n.t("permRolePerm")
+                                text: I18n.t("permRolePerm", appSettings.language)
                                 Layout.preferredWidth: 150
                                 font.pixelSize: 14
                                 font.bold: true
@@ -286,7 +286,7 @@ Window {
                             }
 
                             Text {
-                                text: I18n.t("permValue")
+                                text: I18n.t("permValue", appSettings.language)
                                 Layout.preferredWidth: 64
                                 font.pixelSize: 14
                                 font.bold: true
@@ -362,7 +362,7 @@ Window {
 
             Text {
                 Layout.fillWidth: true
-                text: I18n.t("permHint")
+                text: I18n.t("permHint", appSettings.language)
                 font.pixelSize: 12
                 color: "#667085"
                 wrapMode: Text.WordWrap
@@ -382,7 +382,7 @@ Window {
 
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copied")
+            text: I18n.t("copied", appSettings.language)
             font.pixelSize: 14
             color: "white"
         }

@@ -1,6 +1,6 @@
 file(READ "${ABOUT_QML}" about_qml)
 
-string(FIND "${about_qml}" "text: I18n.t(\"aboutVersion\")" version_position)
+string(FIND "${about_qml}" "text: I18n.t(\"aboutVersion\"" version_position)
 string(FIND "${about_qml}" "id: bottomActionArea" action_area_position)
 string(FIND "${about_qml}" "anchors.bottom: parent.bottom" bottom_anchor_position)
 string(FIND "${about_qml}" "id: checkUpdateButton" button_position)

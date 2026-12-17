@@ -9,7 +9,7 @@ Window {
     height: 600
     minimumWidth: 500
     minimumHeight: 400
-    title: I18n.t("toolContextFloat") + (windowTag.length > 0 ? " - " + windowTag : "") + (alwaysOnTop ? " [" + I18n.t("contextFloatPinned") + "]" : "")
+    title: I18n.t("toolContextFloat", appSettings.language) + (windowTag.length > 0 ? " - " + windowTag : "") + (alwaysOnTop ? " [" + I18n.t("contextFloatPinned", appSettings.language) + "]" : "")
     flags: alwaysOnTop ? (Qt.Window | Qt.WindowTitleHint | Qt.WindowCloseButtonHint | Qt.WindowStaysOnTopHint) : Qt.Window
     modality: Qt.NonModal
     
@@ -26,19 +26,19 @@ Window {
     property int maxUndoSteps: 50
     property var insertPresets: [
         {
-            title: I18n.t("contextFloatInsertEightHonors"),
+            title: I18n.t("contextFloatInsertEightHonors", appSettings.language),
             content: "### 荣辱观\n以认真查阅为荣，以暗猜接口为耻；\n以寻求确认为荣，以模糊执行为耻；\n以人类确认为荣，以盲想业务为耻；\n以复用现有为荣，以创造接口为耻；\n以主动测试为荣，以跳过验证为耻；\n以遵循规范为荣，以破坏架构为耻；\n以诚实无知为荣，以假装理解为耻；\n以谨慎重构为荣，以盲目修改为耻。"
         },
         {
-            title: I18n.t("contextFloatInsertChineseAnswer"),
+            title: I18n.t("contextFloatInsertChineseAnswer", appSettings.language),
             content: "### 用中文回答\n- 思考过程使用中文显示\n- 选项询问使用中文询问\n- 结果使用中文总结\n- 只要是需要用户看懂的地方都使用中文回答"
         },
         {
-            title: I18n.t("contextFloatInsertLocalTools"),
+            title: I18n.t("contextFloatInsertLocalTools", appSettings.language),
             content: "### 自动检查本地工具\n- 开始执行前先检查当前可用的本地工具、Skill、MCP、插件和项目脚本\n- 优先使用项目已有工具链和本地能力，不要盲目手写重复实现\n- 如果存在更适合的专用工具，先说明用途再调用\n- 工具不可用或权限不足时，明确说明原因并选择稳妥替代方案"
         },
         {
-            title: I18n.t("contextFloatInsertEnterpriseImportance"),
+            title: I18n.t("contextFloatInsertEnterpriseImportance", appSettings.language),
             content: "### 企业级重要性\n- 这是线上项目，任何修改都要按生产级标准处理\n- 优先保证稳定性、兼容性、数据安全和可回滚性\n- 不做无关重构，不引入未经确认的破坏性变更\n- 修改后必须进行必要验证，并清楚说明验证结果和残余风险"
         }
     ]
@@ -97,7 +97,7 @@ Window {
         contextTextArea.selectAll()
         contextTextArea.copy()
         contextTextArea.deselect()
-        copyBtn.text = I18n.t("copied")
+        copyBtn.text = I18n.t("copied", appSettings.language)
         copyTimer.start()
     }
     
@@ -158,7 +158,7 @@ Window {
     Timer {
         id: copyTimer
         interval: 1500
-        onTriggered: copyBtn.text = I18n.t("contextFloatCopyAll")
+        onTriggered: copyBtn.text = I18n.t("contextFloatCopyAll", appSettings.language)
     }
     
     // 防抖定时器
@@ -271,13 +271,13 @@ Window {
                     Layout.fillWidth: true
                     spacing: 5
                     Text {
-                        text: I18n.t("toolContextFloat")
+                        text: I18n.t("toolContextFloat", appSettings.language)
                         font.pixelSize: 22
                         font.bold: true
                         color: "#333"
                     }
                     Text {
-                        text: I18n.t("toolContextFloatDesc")
+                        text: I18n.t("toolContextFloatDesc", appSettings.language)
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -286,7 +286,7 @@ Window {
                 // 插入按钮
                 Button {
                     id: insertBtn
-                    text: I18n.t("contextFloatInsert")
+                    text: I18n.t("contextFloatInsert", appSettings.language)
                     Layout.preferredWidth: 90
                     Layout.preferredHeight: 32
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -315,7 +315,7 @@ Window {
                 // 置顶按钮
                 Button {
                     id: pinBtn
-                    text: alwaysOnTop ? I18n.t("contextFloatUnpin") : I18n.t("contextFloatPin")
+                    text: alwaysOnTop ? I18n.t("contextFloatUnpin", appSettings.language) : I18n.t("contextFloatPin", appSettings.language)
                     Layout.preferredWidth: 90
                     Layout.preferredHeight: 32
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -348,7 +348,7 @@ Window {
                 spacing: 20
                 
                 Text {
-                    text: "💡 " + I18n.t("contextFloatTip")
+                    text: "💡 " + I18n.t("contextFloatTip", appSettings.language)
                     Layout.fillWidth: true
                     font.pixelSize: 12
                     color: "#888"
@@ -358,7 +358,7 @@ Window {
                 }
                 
                 Text {
-                    text: I18n.t("contextFloatCharCount") + ": " + contextTextArea.length
+                    text: I18n.t("contextFloatCharCount", appSettings.language) + ": " + contextTextArea.length
                     Layout.preferredWidth: 120
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
                     font.pixelSize: 12
@@ -387,7 +387,7 @@ Window {
                     
                     TextArea.flickable: TextArea {
                         id: contextTextArea
-                        placeholderText: I18n.t("contextFloatPlaceholder")
+                        placeholderText: I18n.t("contextFloatPlaceholder", appSettings.language)
                         font.pixelSize: 14
                         font.family: "Consolas, Monaco, Microsoft YaHei, monospace"
                         wrapMode: TextArea.Wrap
@@ -403,12 +403,12 @@ Window {
 
                         ContextMenu.menu: Menu {
                             MenuItem {
-                                text: I18n.t("contextFloatUndo")
+                                text: I18n.t("contextFloatUndo", appSettings.language)
                                 enabled: undoStack.length > 1
                                 onTriggered: undo()
                             }
                             MenuItem {
-                                text: I18n.t("contextFloatRedo")
+                                text: I18n.t("contextFloatRedo", appSettings.language)
                                 enabled: redoStack.length > 0
                                 onTriggered: redo()
                             }
@@ -416,21 +416,21 @@ Window {
                             MenuSeparator {}
 
                             MenuItem {
-                                text: I18n.t("contextFloatCut")
+                                text: I18n.t("contextFloatCut", appSettings.language)
                                 enabled: contextTextArea.selectedText.length > 0
                                 onTriggered: contextTextArea.cut()
                             }
                             MenuItem {
-                                text: I18n.t("contextFloatCopy")
+                                text: I18n.t("contextFloatCopy", appSettings.language)
                                 enabled: contextTextArea.selectedText.length > 0
                                 onTriggered: contextTextArea.copy()
                             }
                             MenuItem {
-                                text: I18n.t("contextFloatPaste")
+                                text: I18n.t("contextFloatPaste", appSettings.language)
                                 onTriggered: contextTextArea.paste()
                             }
                             MenuItem {
-                                text: I18n.t("contextFloatDelete")
+                                text: I18n.t("contextFloatDelete", appSettings.language)
                                 enabled: contextTextArea.selectedText.length > 0
                                 onTriggered: contextTextArea.remove(contextTextArea.selectionStart, contextTextArea.selectionEnd)
                             }
@@ -438,7 +438,7 @@ Window {
                             MenuSeparator {}
 
                             MenuItem {
-                                text: I18n.t("contextFloatSelectAll")
+                                text: I18n.t("contextFloatSelectAll", appSettings.language)
                                 enabled: contextTextArea.length > 0
                                 onTriggered: contextTextArea.selectAll()
                             }
@@ -458,7 +458,7 @@ Window {
                 
                 // 窗口标签输入框
                 Text {
-                    text: I18n.t("contextFloatTag") + ":"
+                    text: I18n.t("contextFloatTag", appSettings.language) + ":"
                     font.pixelSize: 13
                     color: "#666"
                     verticalAlignment: Text.AlignVCenter
@@ -494,7 +494,7 @@ Window {
                         
                         Text {
                             anchors.fill: parent
-                            text: I18n.t("contextFloatTagPlaceholder")
+                            text: I18n.t("contextFloatTagPlaceholder", appSettings.language)
                             font.pixelSize: 13
                             color: "#aaa"
                             verticalAlignment: Text.AlignVCenter
@@ -507,7 +507,7 @@ Window {
                 
                 // 重置按钮
                 Button {
-                    text: I18n.t("contextFloatReset")
+                    text: I18n.t("contextFloatReset", appSettings.language)
                     Layout.preferredWidth: 70
                     Layout.preferredHeight: 32
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -531,7 +531,7 @@ Window {
                 // 复制全部按钮
                 Button {
                     id: copyBtn
-                    text: I18n.t("contextFloatCopyAll")
+                    text: I18n.t("contextFloatCopyAll", appSettings.language)
                     Layout.preferredWidth: 90
                     Layout.preferredHeight: 32
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -557,13 +557,13 @@ Window {
     // 重置确认弹窗
     Dialog {
         id: resetDialog
-        title: I18n.t("contextFloatResetTitle")
+        title: I18n.t("contextFloatResetTitle", appSettings.language)
         modal: true
         anchors.centerIn: parent
         width: 320
         
         contentItem: Text {
-            text: I18n.t("contextFloatResetConfirm")
+            text: I18n.t("contextFloatResetConfirm", appSettings.language)
             font.pixelSize: 14
             color: "#333"
             wrapMode: Text.WordWrap
@@ -578,7 +578,7 @@ Window {
                 spacing: 8
 
                 Button {
-                    text: I18n.t("contextFloatCancel")
+                    text: I18n.t("contextFloatCancel", appSettings.language)
                     Layout.fillWidth: true
                     Layout.preferredHeight: 36
                     onClicked: resetDialog.close()
@@ -598,7 +598,7 @@ Window {
                 }
 
                 Button {
-                    text: I18n.t("contextFloatConfirm")
+                    text: I18n.t("contextFloatConfirm", appSettings.language)
                     Layout.fillWidth: true
                     Layout.preferredHeight: 36
                     onClicked: {

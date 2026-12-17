@@ -8,7 +8,7 @@ Window {
     id: randomIpv6Window
     width: 600
     height: 550
-    title: I18n.t("toolRandomIpv6")
+    title: I18n.t("toolRandomIpv6", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -31,7 +31,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("toolRandomIpv6")
+                text: I18n.t("toolRandomIpv6", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -39,7 +39,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolRandomIpv6Desc")
+                text: I18n.t("toolRandomIpv6Desc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -62,7 +62,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("generateCount")
+                        text: I18n.t("generateCount", appSettings.language)
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -86,7 +86,7 @@ Window {
                     }
                     
                     Text {
-                        text: I18n.t("unitCount")
+                        text: I18n.t("unitCount", appSettings.language)
                         font.pixelSize: 14
                         color: "#666666"
                     }
@@ -99,7 +99,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("ipType")
+                        text: I18n.t("ipType", appSettings.language)
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -110,11 +110,11 @@ Window {
                         id: ipTypeComboBox
                         Layout.preferredWidth: 200
                         model: [
-                            { text: I18n.t("random"), value: "random" },
-                            { text: I18n.t("globalUnicast"), value: "global" },
-                            { text: I18n.t("linkLocal"), value: "linklocal" },
-                            { text: I18n.t("uniqueLocal"), value: "uniquelocal" },
-                            { text: I18n.t("multicast"), value: "multicast" }
+                            { text: I18n.t("random", appSettings.language), value: "random" },
+                            { text: I18n.t("globalUnicast", appSettings.language), value: "global" },
+                            { text: I18n.t("linkLocal", appSettings.language), value: "linklocal" },
+                            { text: I18n.t("uniqueLocal", appSettings.language), value: "uniquelocal" },
+                            { text: I18n.t("multicast", appSettings.language), value: "multicast" }
                         ]
                         textRole: "text"
                         valueRole: "value"
@@ -135,7 +135,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("format")
+                        text: I18n.t("format", appSettings.language)
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -146,8 +146,8 @@ Window {
                         id: formatComboBox
                         Layout.preferredWidth: 200
                         model: [
-                            { text: I18n.t("fullFormat"), value: "full" },
-                            { text: I18n.t("compressedFormat"), value: "compressed" }
+                            { text: I18n.t("fullFormat", appSettings.language), value: "full" },
+                            { text: I18n.t("compressedFormat", appSettings.language), value: "compressed" }
                         ]
                         textRole: "text"
                         valueRole: "value"
@@ -171,7 +171,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("generateBtn")
+                    text: I18n.t("generateBtn", appSettings.language)
                     Layout.preferredWidth: 80
                     Layout.preferredHeight: 32
                     
@@ -197,7 +197,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("clearBtn")
+                    text: I18n.t("clearBtn", appSettings.language)
                     Layout.preferredWidth: 60
                     Layout.preferredHeight: 32
                     
@@ -240,7 +240,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("resultLabel")
+                            text: I18n.t("resultLabel", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -249,7 +249,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("copyBtn")
+                            text: I18n.t("copyBtn", appSettings.language)
                             visible: generator.result.length > 0
                             Layout.preferredWidth: 60
                             Layout.preferredHeight: 28
@@ -298,7 +298,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("clickToGenerate")
+                                text: I18n.t("clickToGenerate", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#999999"
                                 visible: generator.result.length === 0

@@ -9,7 +9,7 @@ Window {
     height: 700
     minimumWidth: 800
     minimumHeight: 600
-    title: I18n.t("toolHtmlColor")
+    title: I18n.t("toolHtmlColor", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -161,14 +161,14 @@ Window {
                 spacing: 5
                 
                 Text {
-                    text: I18n.t("toolHtmlColor")
+                    text: I18n.t("toolHtmlColor", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 Text {
-                    text: I18n.t("toolHtmlColorDesc")
+                    text: I18n.t("toolHtmlColorDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -304,7 +304,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copied")
+            text: I18n.t("copied", appSettings.language)
             font.pixelSize: 14
             color: "white"
         }

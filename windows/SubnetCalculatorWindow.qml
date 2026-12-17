@@ -8,7 +8,7 @@ Window {
     id: subnetCalculatorWindow
     width: 700
     height: 670
-    title: I18n.t("toolSubnetCalculator")
+    title: I18n.t("toolSubnetCalculator", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -26,7 +26,7 @@ Window {
             spacing: 15
             
             Text {
-                text: I18n.t("toolSubnetCalculator")
+                text: I18n.t("toolSubnetCalculator", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -34,7 +34,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolSubnetCalculatorDesc")
+                text: I18n.t("toolSubnetCalculatorDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -60,7 +60,7 @@ Window {
                     spacing: 15
                     
                     Text {
-                        text: I18n.t("inputSettings")
+                        text: I18n.t("inputSettings", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -70,7 +70,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("subnetIp")
+                            text: I18n.t("subnetIp", appSettings.language)
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 90
@@ -80,7 +80,7 @@ Window {
                             id: ipInput
                             Layout.fillWidth: true
                             text: "192.168.1.100"
-                            placeholderText: I18n.t("subnetIpHint")
+                            placeholderText: I18n.t("subnetIpHint", appSettings.language)
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -104,7 +104,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("subnetMask")
+                            text: I18n.t("subnetMask", appSettings.language)
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 90
@@ -114,7 +114,7 @@ Window {
                             id: maskInput
                             Layout.fillWidth: true
                             text: "255.255.255.0"
-                            placeholderText: I18n.t("subnetMaskHint")
+                            placeholderText: I18n.t("subnetMaskHint", appSettings.language)
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -167,7 +167,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("calculateBtn")
+                            text: I18n.t("calculateBtn", appSettings.language)
                             Layout.preferredWidth: 100
                             Layout.preferredHeight: 36
                             
@@ -191,7 +191,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("clearBtn")
+                            text: I18n.t("clearBtn", appSettings.language)
                             Layout.preferredWidth: 100
                             Layout.preferredHeight: 36
                             
@@ -234,7 +234,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("calculationResult")
+                        text: I18n.t("calculationResult", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -263,7 +263,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("clickCalculateToStart")
+                                text: I18n.t("clickCalculateToStart", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#999999"
                                 visible: calculator.result.length === 0

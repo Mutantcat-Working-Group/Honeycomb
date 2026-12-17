@@ -10,7 +10,7 @@ Window {
     height: 640
     minimumWidth: 700
     minimumHeight: 520
-    title: I18n.t("toolFileBase64")
+    title: I18n.t("toolFileBase64", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -83,14 +83,14 @@ Window {
                 spacing: 5
 
                 Text {
-                    text: I18n.t("toolFileBase64")
+                    text: I18n.t("toolFileBase64", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                 }
 
                 Text {
-                    text: I18n.t("toolFileBase64Desc")
+                    text: I18n.t("toolFileBase64Desc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -107,7 +107,7 @@ Window {
                 spacing: 10
 
                 Text {
-                    text: I18n.t("filePath")
+                    text: I18n.t("filePath", appSettings.language)
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -130,8 +130,8 @@ Window {
                             anchors.fill: parent
                             anchors.margins: 1
                             placeholderText: base64DropArea.containsDrag
-                                             ? I18n.t("fileBase64DropTip")
-                                             : I18n.t("filePathPlaceholder")
+                                             ? I18n.t("fileBase64DropTip", appSettings.language)
+                                             : I18n.t("filePathPlaceholder", appSettings.language)
                             font.pixelSize: 14
                             selectByMouse: true
                             onTextChanged: fileTool.filePath = text
@@ -158,7 +158,7 @@ Window {
                     }
 
                     Button {
-                        text: I18n.t("convertBtn")
+                        text: I18n.t("convertBtn", appSettings.language)
                         Layout.preferredWidth: 85
                         Layout.preferredHeight: 38
                         onClicked: fileTool.encodeFileToBase64()
@@ -178,7 +178,7 @@ Window {
                     }
 
                     Button {
-                        text: I18n.t("clearBtn")
+                        text: I18n.t("clearBtn", appSettings.language)
                         Layout.preferredWidth: 75
                         Layout.preferredHeight: 38
                         onClicked: {
@@ -205,7 +205,7 @@ Window {
 
                 Text {
                     Layout.fillWidth: true
-                    text: I18n.t("fileBase64LimitTip") + sizeOptions[sizeLimitBox.currentIndex].label
+                    text: I18n.t("fileBase64LimitTip", appSettings.language) + sizeOptions[sizeLimitBox.currentIndex].label
                     font.pixelSize: 12
                     color: "#888"
                     wrapMode: Text.WordWrap
@@ -238,7 +238,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("fileBase64Result")
+                            text: I18n.t("fileBase64Result", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -247,7 +247,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("copyBtn")
+                            text: I18n.t("copyBtn", appSettings.language)
                             enabled: fileTool.base64Result.length > 0
                             onClicked: copyToClipboard(fileTool.base64Result)
 
@@ -285,7 +285,7 @@ Window {
                             color: "#495057"
                             selectByMouse: true
                             wrapMode: TextArea.Wrap
-                            placeholderText: I18n.t("fileBase64ResultPlaceholder")
+                            placeholderText: I18n.t("fileBase64ResultPlaceholder", appSettings.language)
                             background: null
                         }
                     }
@@ -306,7 +306,7 @@ Window {
 
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess")
+            text: I18n.t("copySuccess", appSettings.language)
             font.pixelSize: 13
             color: "white"
         }

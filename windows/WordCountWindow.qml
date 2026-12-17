@@ -9,7 +9,7 @@ Window {
     height: 550
     minimumWidth: 650
     minimumHeight: 400
-    title: I18n.t("toolWordCount")
+    title: I18n.t("toolWordCount", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -98,14 +98,14 @@ Window {
         statsArea.copy()
         statsArea.text = ""
         
-        copyBtn.text = I18n.t("copied")
+        copyBtn.text = I18n.t("copied", appSettings.language)
         copyTimer.start()
     }
     
     Timer {
         id: copyTimer
         interval: 1500
-        onTriggered: copyBtn.text = I18n.t("copyStats")
+        onTriggered: copyBtn.text = I18n.t("copyStats", appSettings.language)
     }
     
     TextArea {
@@ -130,13 +130,13 @@ Window {
                 Column {
                     spacing: 5
                     Text {
-                        text: I18n.t("toolWordCount")
+                        text: I18n.t("toolWordCount", appSettings.language)
                         font.pixelSize: 22
                         font.bold: true
                         color: "#333"
                     }
                     Text {
-                        text: I18n.t("toolWordCountDesc")
+                        text: I18n.t("toolWordCountDesc", appSettings.language)
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -145,7 +145,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("wordCountAnalyzeBtn")
+                    text: I18n.t("wordCountAnalyzeBtn", appSettings.language)
                     width: 100
                     height: 36
                     onClicked: analyzeText()
@@ -186,7 +186,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("inputText")
+                            text: I18n.t("inputText", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -195,7 +195,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: I18n.t("charCount") + ": " + inputArea.length
+                            text: I18n.t("charCount", appSettings.language) + ": " + inputArea.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -220,7 +220,7 @@ Window {
                             
                             TextArea.flickable: TextArea {
                                 id: inputArea
-                                placeholderText: I18n.t("wordCountPlaceholder")
+                                placeholderText: I18n.t("wordCountPlaceholder", appSettings.language)
                                 font.pixelSize: 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -234,7 +234,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("clearInput")
+                        text: I18n.t("clearInput", appSettings.language)
                         Layout.alignment: Qt.AlignRight
                         width: 70
                         height: 32
@@ -266,7 +266,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("statsResult")
+                        text: I18n.t("statsResult", appSettings.language)
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -304,7 +304,7 @@ Window {
                                         anchors.horizontalCenter: parent.horizontalCenter
                                     }
                                     Text {
-                                        text: I18n.t("totalChars")
+                                        text: I18n.t("totalChars", appSettings.language)
                                         font.pixelSize: 11
                                         color: "#d9ffffff"
                                         anchors.horizontalCenter: parent.horizontalCenter
@@ -319,12 +319,12 @@ Window {
                                 width: parent.width
                                 spacing: 6
                                 
-                                StatRow { label: I18n.t("charsNoSpace"); value: charNoSpaceCount; dotColor: "#3498db" }
-                                StatRow { label: I18n.t("chineseChars"); value: chineseCount; dotColor: "#e74c3c" }
-                                StatRow { label: I18n.t("englishChars"); value: englishCount; dotColor: "#27ae60" }
-                                StatRow { label: I18n.t("numbers"); value: numberCount; dotColor: "#f39c12" }
-                                StatRow { label: I18n.t("spaces"); value: spaceCount; dotColor: "#95a5a6" }
-                                StatRow { label: I18n.t("punctuations"); value: punctuationCount; dotColor: "#9b59b6" }
+                                StatRow { label: I18n.t("charsNoSpace", appSettings.language); value: charNoSpaceCount; dotColor: "#3498db" }
+                                StatRow { label: I18n.t("chineseChars", appSettings.language); value: chineseCount; dotColor: "#e74c3c" }
+                                StatRow { label: I18n.t("englishChars", appSettings.language); value: englishCount; dotColor: "#27ae60" }
+                                StatRow { label: I18n.t("numbers", appSettings.language); value: numberCount; dotColor: "#f39c12" }
+                                StatRow { label: I18n.t("spaces", appSettings.language); value: spaceCount; dotColor: "#95a5a6" }
+                                StatRow { label: I18n.t("punctuations", appSettings.language); value: punctuationCount; dotColor: "#9b59b6" }
                                 
                                 Rectangle {
                                     width: parent.width
@@ -332,16 +332,16 @@ Window {
                                     color: "#eee"
                                 }
                                 
-                                StatRow { label: I18n.t("lineCount"); value: lineCount; dotColor: "#1abc9c" }
-                                StatRow { label: I18n.t("paragraphs"); value: paragraphCount; dotColor: "#e67e22" }
-                                StatRow { label: I18n.t("englishWords"); value: wordCount; dotColor: "#2980b9" }
+                                StatRow { label: I18n.t("lineCount", appSettings.language); value: lineCount; dotColor: "#1abc9c" }
+                                StatRow { label: I18n.t("paragraphs", appSettings.language); value: paragraphCount; dotColor: "#e67e22" }
+                                StatRow { label: I18n.t("englishWords", appSettings.language); value: wordCount; dotColor: "#2980b9" }
                             }
                         }
                     }
                     
                     Button {
                         id: copyBtn
-                        text: I18n.t("copyStats")
+                        text: I18n.t("copyStats", appSettings.language)
                         Layout.fillWidth: true
                         height: 32
                         enabled: charCount > 0

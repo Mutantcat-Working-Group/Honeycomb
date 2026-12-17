@@ -12,7 +12,7 @@ ApplicationWindow {
     minimumWidth: 800
     minimumHeight: 600
     visible: true
-    title: I18n.t("appTitle")
+    title: I18n.t("appTitle", appSettings.language)
     
     // 当前选中的导航索引
     property int currentNavIndex: 1
@@ -140,12 +140,6 @@ ApplicationWindow {
                         }
                         window.destroy()
                     })
-                    // 如果是设置窗口，连接语言切换信号
-                    if (window.languageChanged) {
-                        window.languageChanged.connect(function(lang) {
-                            mainWindow.refreshUI()
-                        })
-                    }
                     window.show()
                 }
             } else if (component.status === Component.Error) {
@@ -157,168 +151,151 @@ ApplicationWindow {
     }
     
     // 启动时把 QSettings 里的语言恢复到 i18n.js。
-    // i18n.js 带 .pragma library，是引擎级共享单例，所以这里推一次
-    // 所有 QML 文件都能读到；不推的话重启后仍是默认中文。
+    // 带 appSettings.language 实参的绑定会自己跟着语言变化重算，这里
+    // 只需要照顾那些不参与绑定的命令式代码（状态栏、错误提示等），
+    // 它们读的是 i18n.js 里的 currentLang。
     Component.onCompleted: {
         I18n.setLanguage(appSettings.language)
-        refreshUI()
     }
 
-    // 刷新界面语言的计数器
-    property int refreshCounter: 0
-    
-    // 刷新界面语言
-    function refreshUI() {
-        refreshCounter++
-        // 强制重新计算所有依赖 I18n 的绑定
-        mainWindow.title = I18n.t("appTitle")
-    }
-    
-    // 导航项数据 - 使用函数使其响应刷新
+    // 导航项数据 - 每条文案都带 appSettings.language 实参，
+    // 所以这些函数会在语言切换时连同绑定一起重新求值。
     function getNavItems() {
-        // 引用 refreshCounter 使得刷新时重新计算
-        var _ = refreshCounter
         return [
-            {text: I18n.t("navToolInfo"), desc: I18n.t("navToolInfoDesc"), icon: ""},
-            {text: I18n.t("navEncode"), desc: I18n.t("navEncodeDesc"), icon: ""},
-            {text: I18n.t("navString"), desc: I18n.t("navStringDesc"), icon: ""},
-            {text: I18n.t("navDev"), desc: I18n.t("navDevDesc"), icon: ""},
-            {text: I18n.t("navEncrypt"), desc: I18n.t("navEncryptDesc"), icon: ""},
-            {text: I18n.t("navRandom"), desc: I18n.t("navRandomDesc"), icon: ""},
-            {text: I18n.t("navNetwork"), desc: I18n.t("navNetworkDesc"), icon: ""},
-            {text: I18n.t("navHardware"), desc: I18n.t("navHardwareDesc"), icon: ""},
-            {text: I18n.t("navGame"), desc: I18n.t("navGameDesc"), icon: ""},
-            {text: I18n.t("navAI"), desc: I18n.t("navAIDesc"), icon: ""}
+            {text: I18n.t("navToolInfo", appSettings.language), desc: I18n.t("navToolInfoDesc", appSettings.language), icon: ""},
+            {text: I18n.t("navEncode", appSettings.language), desc: I18n.t("navEncodeDesc", appSettings.language), icon: ""},
+            {text: I18n.t("navString", appSettings.language), desc: I18n.t("navStringDesc", appSettings.language), icon: ""},
+            {text: I18n.t("navDev", appSettings.language), desc: I18n.t("navDevDesc", appSettings.language), icon: ""},
+            {text: I18n.t("navEncrypt", appSettings.language), desc: I18n.t("navEncryptDesc", appSettings.language), icon: ""},
+            {text: I18n.t("navRandom", appSettings.language), desc: I18n.t("navRandomDesc", appSettings.language), icon: ""},
+            {text: I18n.t("navNetwork", appSettings.language), desc: I18n.t("navNetworkDesc", appSettings.language), icon: ""},
+            {text: I18n.t("navHardware", appSettings.language), desc: I18n.t("navHardwareDesc", appSettings.language), icon: ""},
+            {text: I18n.t("navGame", appSettings.language), desc: I18n.t("navGameDesc", appSettings.language), icon: ""},
+            {text: I18n.t("navAI", appSettings.language), desc: I18n.t("navAIDesc", appSettings.language), icon: ""}
         ]
     }
     
     property var navItems: getNavItems()
     
-    onRefreshCounterChanged: {
-        navItems = getNavItems()
-        toolsData = getToolsData()
-    }
-    
-    // 各分类的工具数据 - 使用函数使其响应刷新
+    // 各分类的工具数据
     function getToolsData() {
-        var _ = refreshCounter
         return {
         0: [ // 工具说明
-            {title: I18n.t("toolAbout"), subtitle: I18n.t("toolAboutDesc"), key: "toolAbout"},
-            {title: I18n.t("toolHelp"), subtitle: I18n.t("toolHelpDesc"), key: "toolHelp"},
-            {title: I18n.t("toolChangelog"), subtitle: I18n.t("toolChangelogDesc"), key: "toolChangelog"},
-            {title: I18n.t("toolFeedback"), subtitle: I18n.t("toolFeedbackDesc"), key: "toolFeedback"},
-            {title: I18n.t("toolSettings"), subtitle: I18n.t("toolSettingsDesc"), key: "toolSettings"}
+            {title: I18n.t("toolAbout", appSettings.language), subtitle: I18n.t("toolAboutDesc", appSettings.language), key: "toolAbout"},
+            {title: I18n.t("toolHelp", appSettings.language), subtitle: I18n.t("toolHelpDesc", appSettings.language), key: "toolHelp"},
+            {title: I18n.t("toolChangelog", appSettings.language), subtitle: I18n.t("toolChangelogDesc", appSettings.language), key: "toolChangelog"},
+            {title: I18n.t("toolFeedback", appSettings.language), subtitle: I18n.t("toolFeedbackDesc", appSettings.language), key: "toolFeedback"},
+            {title: I18n.t("toolSettings", appSettings.language), subtitle: I18n.t("toolSettingsDesc", appSettings.language), key: "toolSettings"}
         ],
         1: [ // 编码工具
-            {title: I18n.t("toolBarcode"), subtitle: I18n.t("toolBarcodeDesc"), key: "toolBarcode"},
-            {title: I18n.t("toolBatchBarcode"), subtitle: I18n.t("toolBatchBarcodeDesc"), key: "toolBatchBarcode"},
-            {title: I18n.t("toolQrcode"), subtitle: I18n.t("toolQrcodeDesc"), key: "toolQrcode"},
-            {title: I18n.t("toolQRScanner"), subtitle: I18n.t("toolQRScannerDesc"), key: "toolQRScanner"},
-            {title: I18n.t("toolFileBase64"), subtitle: I18n.t("toolFileBase64Desc"), key: "toolFileBase64"},
-            {title: I18n.t("toolBase64ImagePreview"), subtitle: I18n.t("toolBase64ImagePreviewDesc"), key: "toolBase64ImagePreview"},
-            {title: I18n.t("toolImageCompress"), subtitle: I18n.t("toolImageCompressDesc"), key: "toolImageCompress"},
-            {title: I18n.t("toolTimestamp"), subtitle: I18n.t("toolTimestampDesc"), key: "toolTimestamp"},
-            {title: I18n.t("toolColor"), subtitle: I18n.t("toolColorDesc"), key: "toolColor"},
-            {title: I18n.t("toolUnicode"), subtitle: I18n.t("toolUnicodeDesc"), key: "toolUnicode"},
-            {title: I18n.t("toolUtf8"), subtitle: I18n.t("toolUtf8Desc"), key: "toolUtf8"},
-            {title: I18n.t("toolAscii"), subtitle: I18n.t("toolAsciiDesc"), key: "toolAscii"},
-            {title: I18n.t("toolRadix"), subtitle: I18n.t("toolRadixDesc"), key: "toolRadix"},
-            {title: I18n.t("toolComplement"), subtitle: I18n.t("toolComplementDesc"), key: "toolComplement"}
+            {title: I18n.t("toolBarcode", appSettings.language), subtitle: I18n.t("toolBarcodeDesc", appSettings.language), key: "toolBarcode"},
+            {title: I18n.t("toolBatchBarcode", appSettings.language), subtitle: I18n.t("toolBatchBarcodeDesc", appSettings.language), key: "toolBatchBarcode"},
+            {title: I18n.t("toolQrcode", appSettings.language), subtitle: I18n.t("toolQrcodeDesc", appSettings.language), key: "toolQrcode"},
+            {title: I18n.t("toolQRScanner", appSettings.language), subtitle: I18n.t("toolQRScannerDesc", appSettings.language), key: "toolQRScanner"},
+            {title: I18n.t("toolFileBase64", appSettings.language), subtitle: I18n.t("toolFileBase64Desc", appSettings.language), key: "toolFileBase64"},
+            {title: I18n.t("toolBase64ImagePreview", appSettings.language), subtitle: I18n.t("toolBase64ImagePreviewDesc", appSettings.language), key: "toolBase64ImagePreview"},
+            {title: I18n.t("toolImageCompress", appSettings.language), subtitle: I18n.t("toolImageCompressDesc", appSettings.language), key: "toolImageCompress"},
+            {title: I18n.t("toolTimestamp", appSettings.language), subtitle: I18n.t("toolTimestampDesc", appSettings.language), key: "toolTimestamp"},
+            {title: I18n.t("toolColor", appSettings.language), subtitle: I18n.t("toolColorDesc", appSettings.language), key: "toolColor"},
+            {title: I18n.t("toolUnicode", appSettings.language), subtitle: I18n.t("toolUnicodeDesc", appSettings.language), key: "toolUnicode"},
+            {title: I18n.t("toolUtf8", appSettings.language), subtitle: I18n.t("toolUtf8Desc", appSettings.language), key: "toolUtf8"},
+            {title: I18n.t("toolAscii", appSettings.language), subtitle: I18n.t("toolAsciiDesc", appSettings.language), key: "toolAscii"},
+            {title: I18n.t("toolRadix", appSettings.language), subtitle: I18n.t("toolRadixDesc", appSettings.language), key: "toolRadix"},
+            {title: I18n.t("toolComplement", appSettings.language), subtitle: I18n.t("toolComplementDesc", appSettings.language), key: "toolComplement"}
         ],
         2: [ // 字符工具
-            {title: I18n.t("toolTrimSpace"), subtitle: I18n.t("toolTrimSpaceDesc"), key: "toolTrimSpace"},
-            {title: I18n.t("toolTrimNewline"), subtitle: I18n.t("toolTrimNewlineDesc"), key: "toolTrimNewline"},
-            {title: I18n.t("toolTrimAll"), subtitle: I18n.t("toolTrimAllDesc"), key: "toolTrimAll"},
-            {title: I18n.t("toolTrimCJKSpace"), subtitle: I18n.t("toolTrimCJKSpaceDesc"), key: "toolTrimCJKSpace"},
-            {title: I18n.t("toolReplace"), subtitle: I18n.t("toolReplaceDesc"), key: "toolReplace"},
-            {title: I18n.t("toolWordCount"), subtitle: I18n.t("toolWordCountDesc"), key: "toolWordCount"},
-            {title: I18n.t("toolTextDiff"), subtitle: I18n.t("toolTextDiffDesc"), key: "toolTextDiff"},
-            {title: I18n.t("toolRegex"), subtitle: I18n.t("toolRegexDesc"), key: "toolRegex"},
-            {title: I18n.t("toolCase"), subtitle: I18n.t("toolCaseDesc"), key: "toolCase"}
+            {title: I18n.t("toolTrimSpace", appSettings.language), subtitle: I18n.t("toolTrimSpaceDesc", appSettings.language), key: "toolTrimSpace"},
+            {title: I18n.t("toolTrimNewline", appSettings.language), subtitle: I18n.t("toolTrimNewlineDesc", appSettings.language), key: "toolTrimNewline"},
+            {title: I18n.t("toolTrimAll", appSettings.language), subtitle: I18n.t("toolTrimAllDesc", appSettings.language), key: "toolTrimAll"},
+            {title: I18n.t("toolTrimCJKSpace", appSettings.language), subtitle: I18n.t("toolTrimCJKSpaceDesc", appSettings.language), key: "toolTrimCJKSpace"},
+            {title: I18n.t("toolReplace", appSettings.language), subtitle: I18n.t("toolReplaceDesc", appSettings.language), key: "toolReplace"},
+            {title: I18n.t("toolWordCount", appSettings.language), subtitle: I18n.t("toolWordCountDesc", appSettings.language), key: "toolWordCount"},
+            {title: I18n.t("toolTextDiff", appSettings.language), subtitle: I18n.t("toolTextDiffDesc", appSettings.language), key: "toolTextDiff"},
+            {title: I18n.t("toolRegex", appSettings.language), subtitle: I18n.t("toolRegexDesc", appSettings.language), key: "toolRegex"},
+            {title: I18n.t("toolCase", appSettings.language), subtitle: I18n.t("toolCaseDesc", appSettings.language), key: "toolCase"}
         ],
         3: [ // 开发工具
-            {title: I18n.t("toolJsonFormat"), subtitle: I18n.t("toolJsonFormatDesc"), key: "toolJsonFormat"},
-            {title: I18n.t("toolJsonYaml"), subtitle: I18n.t("toolJsonYamlDesc"), key: "toolJsonYaml"},
-            {title: I18n.t("toolColorPicker"), subtitle: I18n.t("toolColorPickerDesc"), key: "toolColorPicker"},
-            {title: I18n.t("toolColorSelect"), subtitle: I18n.t("toolColorSelectDesc"), key: "toolColorSelect"},
-            {title: I18n.t("toolHtmlColor"), subtitle: I18n.t("toolHtmlColorDesc"), key: "toolHtmlColor"},
-            {title: I18n.t("toolBrTag"), subtitle: I18n.t("toolBrTagDesc"), key: "toolBrTag"},
-            {title: I18n.t("toolUserAgent"), subtitle: I18n.t("toolUserAgentDesc"), key: "toolUserAgent"},
-            {title: I18n.t("toolEnvironmentPath"), subtitle: I18n.t("toolEnvironmentPathDesc"), key: "toolEnvironmentPath"},
-            {title: I18n.t("toolDockerCheatsheet"), subtitle: I18n.t("toolDockerCheatsheetDesc"), key: "toolDockerCheatsheet"},
-            {title: I18n.t("toolDockerCompose"), subtitle: I18n.t("toolDockerComposeDesc"), key: "toolDockerCompose"},
-            {title: I18n.t("toolSqlFormat"), subtitle: I18n.t("toolSqlFormatDesc"), key: "toolSqlFormat"},
-            {title: I18n.t("toolLddQuick"), subtitle: I18n.t("toolLddQuickDesc"), key: "toolLddQuick"},
-            {title: I18n.t("toolProcessManager"), subtitle: I18n.t("toolProcessManagerDesc"), key: "toolProcessManager"},
-            {title: I18n.t("toolPortManager"), subtitle: I18n.t("toolPortManagerDesc"), key: "toolPortManager"},
-            {title: I18n.t("toolGoCross"), subtitle: I18n.t("toolGoCrossDesc"), key: "toolGoCross"},
-            {title: I18n.t("toolHtaccess"), subtitle: I18n.t("toolHtaccessDesc"), key: "toolHtaccess"},
-            {title: I18n.t("toolManifest"), subtitle: I18n.t("toolManifestDesc"), key: "toolManifest"},
-            {title: I18n.t("toolHarmonyPermission"), subtitle: I18n.t("toolHarmonyPermissionDesc"), key: "toolHarmonyPermission"},
-            {title: I18n.t("toolPermissionMatrix"), subtitle: I18n.t("toolPermissionMatrixDesc"), key: "toolPermissionMatrix"},
-            {title: I18n.t("toolCronParser"), subtitle: I18n.t("toolCronParserDesc"), key: "toolCronParser"},
-            {title: I18n.t("toolHttpStatus"), subtitle: I18n.t("toolHttpStatusDesc"), key: "toolHttpStatus"},
-            {title: I18n.t("toolContentType"), subtitle: I18n.t("toolContentTypeDesc"), key: "toolContentType"},
-            {title: I18n.t("toolHtmlChar"), subtitle: I18n.t("toolHtmlCharDesc"), key: "toolHtmlChar"}
+            {title: I18n.t("toolJsonFormat", appSettings.language), subtitle: I18n.t("toolJsonFormatDesc", appSettings.language), key: "toolJsonFormat"},
+            {title: I18n.t("toolJsonYaml", appSettings.language), subtitle: I18n.t("toolJsonYamlDesc", appSettings.language), key: "toolJsonYaml"},
+            {title: I18n.t("toolColorPicker", appSettings.language), subtitle: I18n.t("toolColorPickerDesc", appSettings.language), key: "toolColorPicker"},
+            {title: I18n.t("toolColorSelect", appSettings.language), subtitle: I18n.t("toolColorSelectDesc", appSettings.language), key: "toolColorSelect"},
+            {title: I18n.t("toolHtmlColor", appSettings.language), subtitle: I18n.t("toolHtmlColorDesc", appSettings.language), key: "toolHtmlColor"},
+            {title: I18n.t("toolBrTag", appSettings.language), subtitle: I18n.t("toolBrTagDesc", appSettings.language), key: "toolBrTag"},
+            {title: I18n.t("toolUserAgent", appSettings.language), subtitle: I18n.t("toolUserAgentDesc", appSettings.language), key: "toolUserAgent"},
+            {title: I18n.t("toolEnvironmentPath", appSettings.language), subtitle: I18n.t("toolEnvironmentPathDesc", appSettings.language), key: "toolEnvironmentPath"},
+            {title: I18n.t("toolDockerCheatsheet", appSettings.language), subtitle: I18n.t("toolDockerCheatsheetDesc", appSettings.language), key: "toolDockerCheatsheet"},
+            {title: I18n.t("toolDockerCompose", appSettings.language), subtitle: I18n.t("toolDockerComposeDesc", appSettings.language), key: "toolDockerCompose"},
+            {title: I18n.t("toolSqlFormat", appSettings.language), subtitle: I18n.t("toolSqlFormatDesc", appSettings.language), key: "toolSqlFormat"},
+            {title: I18n.t("toolLddQuick", appSettings.language), subtitle: I18n.t("toolLddQuickDesc", appSettings.language), key: "toolLddQuick"},
+            {title: I18n.t("toolProcessManager", appSettings.language), subtitle: I18n.t("toolProcessManagerDesc", appSettings.language), key: "toolProcessManager"},
+            {title: I18n.t("toolPortManager", appSettings.language), subtitle: I18n.t("toolPortManagerDesc", appSettings.language), key: "toolPortManager"},
+            {title: I18n.t("toolGoCross", appSettings.language), subtitle: I18n.t("toolGoCrossDesc", appSettings.language), key: "toolGoCross"},
+            {title: I18n.t("toolHtaccess", appSettings.language), subtitle: I18n.t("toolHtaccessDesc", appSettings.language), key: "toolHtaccess"},
+            {title: I18n.t("toolManifest", appSettings.language), subtitle: I18n.t("toolManifestDesc", appSettings.language), key: "toolManifest"},
+            {title: I18n.t("toolHarmonyPermission", appSettings.language), subtitle: I18n.t("toolHarmonyPermissionDesc", appSettings.language), key: "toolHarmonyPermission"},
+            {title: I18n.t("toolPermissionMatrix", appSettings.language), subtitle: I18n.t("toolPermissionMatrixDesc", appSettings.language), key: "toolPermissionMatrix"},
+            {title: I18n.t("toolCronParser", appSettings.language), subtitle: I18n.t("toolCronParserDesc", appSettings.language), key: "toolCronParser"},
+            {title: I18n.t("toolHttpStatus", appSettings.language), subtitle: I18n.t("toolHttpStatusDesc", appSettings.language), key: "toolHttpStatus"},
+            {title: I18n.t("toolContentType", appSettings.language), subtitle: I18n.t("toolContentTypeDesc", appSettings.language), key: "toolContentType"},
+            {title: I18n.t("toolHtmlChar", appSettings.language), subtitle: I18n.t("toolHtmlCharDesc", appSettings.language), key: "toolHtmlChar"}
         ],
         4: [ // 加密工具
-            {title: I18n.t("toolWinEncrypt"), subtitle: I18n.t("toolWinEncryptDesc"), key: "toolWinEncrypt"},
-            {title: I18n.t("toolMd5"), subtitle: I18n.t("toolMd5Desc"), key: "toolMd5"},
-            {title: I18n.t("toolFileChecksum"), subtitle: I18n.t("toolFileChecksumDesc"), key: "toolFileChecksum"},
-            {title: I18n.t("toolFileMd5"), subtitle: I18n.t("toolFileMd5Desc"), key: "toolFileMd5"},
-            {title: I18n.t("toolFileSha1"), subtitle: I18n.t("toolFileSha1Desc"), key: "toolFileSha1"},
-            {title: I18n.t("toolFileSha256"), subtitle: I18n.t("toolFileSha256Desc"), key: "toolFileSha256"},
-            {title: I18n.t("toolFileInfo"), subtitle: I18n.t("toolFileInfoDesc"), key: "toolFileInfo"},
-            {title: I18n.t("toolSha1"), subtitle: I18n.t("toolSha1Desc"), key: "toolSha1"},
-            {title: I18n.t("toolSha256"), subtitle: I18n.t("toolSha256Desc"), key: "toolSha256"},
-            {title: I18n.t("toolPwdStrength"), subtitle: I18n.t("toolPwdStrengthDesc"), key: "toolPwdStrength"},
-            {title: I18n.t("toolSMCrypto"), subtitle: I18n.t("toolSMCryptoDesc"), key: "toolSMCrypto"},
-            {title: I18n.t("toolAESCrypto"), subtitle: I18n.t("toolAESCryptoDesc"), key: "toolAESCrypto"}
+            {title: I18n.t("toolWinEncrypt", appSettings.language), subtitle: I18n.t("toolWinEncryptDesc", appSettings.language), key: "toolWinEncrypt"},
+            {title: I18n.t("toolMd5", appSettings.language), subtitle: I18n.t("toolMd5Desc", appSettings.language), key: "toolMd5"},
+            {title: I18n.t("toolFileChecksum", appSettings.language), subtitle: I18n.t("toolFileChecksumDesc", appSettings.language), key: "toolFileChecksum"},
+            {title: I18n.t("toolFileMd5", appSettings.language), subtitle: I18n.t("toolFileMd5Desc", appSettings.language), key: "toolFileMd5"},
+            {title: I18n.t("toolFileSha1", appSettings.language), subtitle: I18n.t("toolFileSha1Desc", appSettings.language), key: "toolFileSha1"},
+            {title: I18n.t("toolFileSha256", appSettings.language), subtitle: I18n.t("toolFileSha256Desc", appSettings.language), key: "toolFileSha256"},
+            {title: I18n.t("toolFileInfo", appSettings.language), subtitle: I18n.t("toolFileInfoDesc", appSettings.language), key: "toolFileInfo"},
+            {title: I18n.t("toolSha1", appSettings.language), subtitle: I18n.t("toolSha1Desc", appSettings.language), key: "toolSha1"},
+            {title: I18n.t("toolSha256", appSettings.language), subtitle: I18n.t("toolSha256Desc", appSettings.language), key: "toolSha256"},
+            {title: I18n.t("toolPwdStrength", appSettings.language), subtitle: I18n.t("toolPwdStrengthDesc", appSettings.language), key: "toolPwdStrength"},
+            {title: I18n.t("toolSMCrypto", appSettings.language), subtitle: I18n.t("toolSMCryptoDesc", appSettings.language), key: "toolSMCrypto"},
+            {title: I18n.t("toolAESCrypto", appSettings.language), subtitle: I18n.t("toolAESCryptoDesc", appSettings.language), key: "toolAESCrypto"}
         ],
         5: [ // 随机工具
-            {title: I18n.t("toolRandomNum"), subtitle: I18n.t("toolRandomNumDesc"), key: "toolRandomNum"},
-            {title: I18n.t("toolRandomStr"), subtitle: I18n.t("toolRandomStrDesc"), key: "toolRandomStr"},
-            {title: I18n.t("toolRandomMix"), subtitle: I18n.t("toolRandomMixDesc"), key: "toolRandomMix"},
-            {title: I18n.t("toolRandomMac"), subtitle: I18n.t("toolRandomMacDesc"), key: "toolRandomMac"},
-            {title: I18n.t("toolRandomIpv4"), subtitle: I18n.t("toolRandomIpv4Desc"), key: "toolRandomIpv4"},
-            {title: I18n.t("toolRandomIpv6"), subtitle: I18n.t("toolRandomIpv6Desc"), key: "toolRandomIpv6"},
-            {title: I18n.t("toolUuid"), subtitle: I18n.t("toolUuidDesc"), key: "toolUuid"}
+            {title: I18n.t("toolRandomNum", appSettings.language), subtitle: I18n.t("toolRandomNumDesc", appSettings.language), key: "toolRandomNum"},
+            {title: I18n.t("toolRandomStr", appSettings.language), subtitle: I18n.t("toolRandomStrDesc", appSettings.language), key: "toolRandomStr"},
+            {title: I18n.t("toolRandomMix", appSettings.language), subtitle: I18n.t("toolRandomMixDesc", appSettings.language), key: "toolRandomMix"},
+            {title: I18n.t("toolRandomMac", appSettings.language), subtitle: I18n.t("toolRandomMacDesc", appSettings.language), key: "toolRandomMac"},
+            {title: I18n.t("toolRandomIpv4", appSettings.language), subtitle: I18n.t("toolRandomIpv4Desc", appSettings.language), key: "toolRandomIpv4"},
+            {title: I18n.t("toolRandomIpv6", appSettings.language), subtitle: I18n.t("toolRandomIpv6Desc", appSettings.language), key: "toolRandomIpv6"},
+            {title: I18n.t("toolUuid", appSettings.language), subtitle: I18n.t("toolUuidDesc", appSettings.language), key: "toolUuid"}
         ],
         6: [ // 网络工具
-            {title: I18n.t("toolWebSocketTest"), subtitle: I18n.t("toolWebSocketTestDesc"), key: "toolWebSocketTest"},
-            {title: I18n.t("toolRestfulTest"), subtitle: I18n.t("toolRestfulTestDesc"), key: "toolRestfulTest"},
-            {title: I18n.t("toolMqttSub"), subtitle: I18n.t("toolMqttSubDesc"), key: "toolMqttSub"},
-            {title: I18n.t("toolMqttPub"), subtitle: I18n.t("toolMqttPubDesc"), key: "toolMqttPub"},
-            {title: I18n.t("toolDNSLookup"), subtitle: I18n.t("toolDNSLookupDesc"), key: "toolDNSLookup"},
-            {title: I18n.t("toolSubnet"), subtitle: I18n.t("toolSubnetDesc"), key: "toolSubnet"},
-            {title: I18n.t("toolRtsp"), subtitle: I18n.t("toolRtspDesc"), key: "toolRtsp"},
-            {title: I18n.t("toolFolderMapping"), subtitle: I18n.t("toolFolderMappingDesc"), key: "toolFolderMapping"},
-            {title: I18n.t("toolFakeApi"), subtitle: I18n.t("toolFakeApiDesc"), key: "toolFakeApi"}
+            {title: I18n.t("toolWebSocketTest", appSettings.language), subtitle: I18n.t("toolWebSocketTestDesc", appSettings.language), key: "toolWebSocketTest"},
+            {title: I18n.t("toolRestfulTest", appSettings.language), subtitle: I18n.t("toolRestfulTestDesc", appSettings.language), key: "toolRestfulTest"},
+            {title: I18n.t("toolMqttSub", appSettings.language), subtitle: I18n.t("toolMqttSubDesc", appSettings.language), key: "toolMqttSub"},
+            {title: I18n.t("toolMqttPub", appSettings.language), subtitle: I18n.t("toolMqttPubDesc", appSettings.language), key: "toolMqttPub"},
+            {title: I18n.t("toolDNSLookup", appSettings.language), subtitle: I18n.t("toolDNSLookupDesc", appSettings.language), key: "toolDNSLookup"},
+            {title: I18n.t("toolSubnet", appSettings.language), subtitle: I18n.t("toolSubnetDesc", appSettings.language), key: "toolSubnet"},
+            {title: I18n.t("toolRtsp", appSettings.language), subtitle: I18n.t("toolRtspDesc", appSettings.language), key: "toolRtsp"},
+            {title: I18n.t("toolFolderMapping", appSettings.language), subtitle: I18n.t("toolFolderMappingDesc", appSettings.language), key: "toolFolderMapping"},
+            {title: I18n.t("toolFakeApi", appSettings.language), subtitle: I18n.t("toolFakeApiDesc", appSettings.language), key: "toolFakeApi"}
         ],
         7: [ // 硬件工具
-            {title: I18n.t("toolRegister"), subtitle: I18n.t("toolRegisterDesc"), key: "toolRegister"},
-            {title: I18n.t("toolResistor"), subtitle: I18n.t("toolResistorDesc"), key: "toolResistor"},
-            {title: I18n.t("toolSerialPort"), subtitle: I18n.t("toolSerialPortDesc"), key: "toolSerialPort"},
-            {title: I18n.t("toolRiscv"), subtitle: I18n.t("toolRiscvDesc"), key: "toolRiscv"},
-            {title: I18n.t("toolRegisterRef"), subtitle: I18n.t("toolRegisterRefDesc"), key: "toolRegisterRef"},
-            {title: I18n.t("toolAsm"), subtitle: I18n.t("toolAsmDesc"), key: "toolAsm"}
+            {title: I18n.t("toolRegister", appSettings.language), subtitle: I18n.t("toolRegisterDesc", appSettings.language), key: "toolRegister"},
+            {title: I18n.t("toolResistor", appSettings.language), subtitle: I18n.t("toolResistorDesc", appSettings.language), key: "toolResistor"},
+            {title: I18n.t("toolSerialPort", appSettings.language), subtitle: I18n.t("toolSerialPortDesc", appSettings.language), key: "toolSerialPort"},
+            {title: I18n.t("toolRiscv", appSettings.language), subtitle: I18n.t("toolRiscvDesc", appSettings.language), key: "toolRiscv"},
+            {title: I18n.t("toolRegisterRef", appSettings.language), subtitle: I18n.t("toolRegisterRefDesc", appSettings.language), key: "toolRegisterRef"},
+            {title: I18n.t("toolAsm", appSettings.language), subtitle: I18n.t("toolAsmDesc", appSettings.language), key: "toolAsm"}
         ],
         8: [ // 游戏开发
-            {title: I18n.t("toolSpritePlayer"), subtitle: I18n.t("toolSpritePlayerDesc"), key: "toolSpritePlayer"},
-            {title: I18n.t("toolGameMask"), subtitle: I18n.t("toolGameMaskDesc"), key: "toolGameMask"}
+            {title: I18n.t("toolSpritePlayer", appSettings.language), subtitle: I18n.t("toolSpritePlayerDesc", appSettings.language), key: "toolSpritePlayer"},
+            {title: I18n.t("toolGameMask", appSettings.language), subtitle: I18n.t("toolGameMaskDesc", appSettings.language), key: "toolGameMask"}
         ],
         9: [ // AI工具
-            {title: I18n.t("toolAIPrompt"), subtitle: I18n.t("toolAIPromptDesc"), key: "toolAIPrompt"},
-            {title: I18n.t("toolAgentPrompt"), subtitle: I18n.t("toolAgentPromptDesc"), key: "toolAgentPrompt"},
-            {title: I18n.t("toolWebInspector"), subtitle: I18n.t("toolWebInspectorDesc"), key: "toolWebInspector"},
-            {title: I18n.t("toolWindowInspector"), subtitle: I18n.t("toolWindowInspectorDesc"), key: "toolWindowInspector"},
-            {title: I18n.t("toolAiTextReducer"), subtitle: I18n.t("toolAiTextReducerDesc"), key: "toolAiTextReducer"},
-            {title: I18n.t("toolContextFloat"), subtitle: I18n.t("toolContextFloatDesc"), key: "toolContextFloat"},
-            {title: I18n.t("toolOpenAITest"), subtitle: I18n.t("toolOpenAITestDesc"), key: "toolOpenAITest"},
-            {title: I18n.t("toolNNTable"), subtitle: I18n.t("toolNNTableDesc"), key: "toolNNTable"},
-            {title: I18n.t("toolKerasLayer"), subtitle: I18n.t("toolKerasLayerDesc"), key: "toolKerasLayer"},
-            {title: I18n.t("toolMLHandbook"), subtitle: I18n.t("toolMLHandbookDesc"), key: "toolMLHandbook"}
+            {title: I18n.t("toolAIPrompt", appSettings.language), subtitle: I18n.t("toolAIPromptDesc", appSettings.language), key: "toolAIPrompt"},
+            {title: I18n.t("toolAgentPrompt", appSettings.language), subtitle: I18n.t("toolAgentPromptDesc", appSettings.language), key: "toolAgentPrompt"},
+            {title: I18n.t("toolWebInspector", appSettings.language), subtitle: I18n.t("toolWebInspectorDesc", appSettings.language), key: "toolWebInspector"},
+            {title: I18n.t("toolWindowInspector", appSettings.language), subtitle: I18n.t("toolWindowInspectorDesc", appSettings.language), key: "toolWindowInspector"},
+            {title: I18n.t("toolAiTextReducer", appSettings.language), subtitle: I18n.t("toolAiTextReducerDesc", appSettings.language), key: "toolAiTextReducer"},
+            {title: I18n.t("toolContextFloat", appSettings.language), subtitle: I18n.t("toolContextFloatDesc", appSettings.language), key: "toolContextFloat"},
+            {title: I18n.t("toolOpenAITest", appSettings.language), subtitle: I18n.t("toolOpenAITestDesc", appSettings.language), key: "toolOpenAITest"},
+            {title: I18n.t("toolNNTable", appSettings.language), subtitle: I18n.t("toolNNTableDesc", appSettings.language), key: "toolNNTable"},
+            {title: I18n.t("toolKerasLayer", appSettings.language), subtitle: I18n.t("toolKerasLayerDesc", appSettings.language), key: "toolKerasLayer"},
+            {title: I18n.t("toolMLHandbook", appSettings.language), subtitle: I18n.t("toolMLHandbookDesc", appSettings.language), key: "toolMLHandbook"}
         ]
         }
     }

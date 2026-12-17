@@ -9,7 +9,7 @@ Window {
     height: 700
     minimumWidth: 1150
     minimumHeight: 700
-    title: I18n.t("toolNNTable")
+    title: I18n.t("toolNNTable", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -260,14 +260,14 @@ Window {
                 spacing: 5
                 
                 Text {
-                    text: I18n.t("toolNNTable")
+                    text: I18n.t("toolNNTable", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 Text {
-                    text: I18n.t("toolNNTableDesc")
+                    text: I18n.t("toolNNTableDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -290,7 +290,7 @@ Window {
                 TextField {
                     id: searchInput
                     Layout.preferredWidth: 300
-                    placeholderText: I18n.t("nnSearchPlaceholder")
+                    placeholderText: I18n.t("nnSearchPlaceholder", appSettings.language)
                     
                     background: Rectangle {
                         color: "white"
@@ -325,7 +325,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Text {
-                    text: I18n.t("nnLayerCount").replace("{0}", filteredData.length).replace("层", "项")
+                    text: I18n.t("nnLayerCount", appSettings.language).replace("{0}", filteredData.length).replace("层", "项")
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -364,7 +364,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("nnLayerName")
+                                text: I18n.t("nnLayerName", appSettings.language)
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -372,7 +372,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("mlCategory")
+                                text: I18n.t("mlCategory", appSettings.language)
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -380,7 +380,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("nnDesc")
+                                text: I18n.t("nnDesc", appSettings.language)
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -467,7 +467,7 @@ Window {
                         
                         // 标题
                         Text {
-                            text: selectedLayer ? "nn." + selectedLayer.name : I18n.t("nnSelectLayer")
+                            text: selectedLayer ? "nn." + selectedLayer.name : I18n.t("nnSelectLayer", appSettings.language)
                             font.pixelSize: 20
                             font.bold: true
                             font.family: "Consolas"
@@ -506,7 +506,7 @@ Window {
                             visible: selectedLayer !== null
                             
                             Text {
-                                text: I18n.t("nnDesc")
+                                text: I18n.t("nnDesc", appSettings.language)
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -531,7 +531,7 @@ Window {
                                 width: parent.width
                                 
                                 Text {
-                                    text: I18n.t("nnUsage")
+                                    text: I18n.t("nnUsage", appSettings.language)
                                     font.pixelSize: 14
                                     font.bold: true
                                     color: "#333"
@@ -540,7 +540,7 @@ Window {
                                 Item { Layout.fillWidth: true }
                                 
                                 Button {
-                                    text: I18n.t("copy")
+                                    text: I18n.t("copy", appSettings.language)
                                     implicitWidth: 60
                                     implicitHeight: 28
                                     
@@ -594,7 +594,7 @@ Window {
                             visible: selectedLayer !== null
                             
                             Text {
-                                text: I18n.t("nnOfficialDocs") + "："
+                                text: I18n.t("nnOfficialDocs", appSettings.language) + "："
                                 font.pixelSize: 13
                                 color: "#666"
                             }
@@ -636,7 +636,7 @@ Window {
             
             Text {
                 anchors.centerIn: parent
-                text: "✓ " + I18n.t("copied")
+                text: "✓ " + I18n.t("copied", appSettings.language)
                 font.pixelSize: 14
                 color: "white"
             }

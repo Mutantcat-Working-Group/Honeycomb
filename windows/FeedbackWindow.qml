@@ -7,7 +7,7 @@ Window {
     id: feedbackWindow
     width: 600
     height: 400
-    title: I18n.t("toolFeedback")
+    title: I18n.t("toolFeedback", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -22,7 +22,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("toolFeedback")
+                text: I18n.t("toolFeedback", appSettings.language)
                 font.pixelSize: 24
                 font.bold: true
                 color: "#333"
@@ -80,7 +80,7 @@ Window {
                                 spacing: 5
                                 
                                 Text {
-                                    text: I18n.t("feedbackWebsite")
+                                    text: I18n.t("feedbackWebsite", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
@@ -137,7 +137,7 @@ Window {
                                 spacing: 5
                                 
                                 Text {
-                                    text: I18n.t("feedbackUrl")
+                                    text: I18n.t("feedbackUrl", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
@@ -194,7 +194,7 @@ Window {
                                 spacing: 5
                                 
                                 Text {
-                                    text: I18n.t("feedbackGithub")
+                                    text: I18n.t("feedbackGithub", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
@@ -251,7 +251,7 @@ Window {
                                 spacing: 5
                                 
                                 Text {
-                                    text: I18n.t("feedbackEmail")
+                                    text: I18n.t("feedbackEmail", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
@@ -268,7 +268,7 @@ Window {
                                     }
                                     
                                     Button {
-                                        text: I18n.t("copyBtn")
+                                        text: I18n.t("copyBtn", appSettings.language)
                                         Layout.alignment: Qt.AlignRight
                                         
                                         contentItem: Text {
@@ -328,7 +328,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess")
+            text: I18n.t("copySuccess", appSettings.language)
             font.pixelSize: 14
             color: "white"
         }

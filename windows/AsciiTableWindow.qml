@@ -9,7 +9,7 @@ Window {
     height: 700
     minimumWidth: 800
     minimumHeight: 600
-    title: I18n.t("toolAscii")
+    title: I18n.t("toolAscii", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -166,13 +166,13 @@ Window {
                 spacing: 5
                 
                 Text {
-                    text: I18n.t("toolAscii")
+                    text: I18n.t("toolAscii", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                 }
                 Text {
-                    text: I18n.t("toolAsciiDesc")
+                    text: I18n.t("toolAsciiDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -241,7 +241,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("asciiChar")
+                                text: I18n.t("asciiChar", appSettings.language)
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 1
                                 font.pixelSize: 14
@@ -251,7 +251,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("asciiDesc")
+                                text: I18n.t("asciiDesc", appSettings.language)
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 1
                                 font.pixelSize: 14
@@ -394,7 +394,7 @@ Window {
                         radius: 3
                     }
                     Text {
-                        text: I18n.t("asciiControl")
+                        text: I18n.t("asciiControl", appSettings.language)
                         font.pixelSize: 12
                         color: "#666"
                         anchors.verticalCenter: parent.verticalCenter
@@ -410,7 +410,7 @@ Window {
                         radius: 3
                     }
                     Text {
-                        text: I18n.t("asciiPrintable")
+                        text: I18n.t("asciiPrintable", appSettings.language)
                         font.pixelSize: 12
                         color: "#666"
                         anchors.verticalCenter: parent.verticalCenter
@@ -420,7 +420,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Text {
-                    text: I18n.t("asciiTotal")
+                    text: I18n.t("asciiTotal", appSettings.language)
                     font.pixelSize: 12
                     color: "#999"
                 }

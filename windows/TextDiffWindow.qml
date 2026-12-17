@@ -9,7 +9,7 @@ Window {
     height: 650
     minimumWidth: 750
     minimumHeight: 550
-    title: I18n.t("toolTextDiff")
+    title: I18n.t("toolTextDiff", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -115,7 +115,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("diffLeftText")
+                                text: I18n.t("diffLeftText", appSettings.language)
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -124,7 +124,7 @@ Window {
                             Item { Layout.fillWidth: true }
                             
                             Text {
-                                text: leftInput.text.split("\n").length + " " + I18n.t("lines")
+                                text: leftInput.text.split("\n").length + " " + I18n.t("lines", appSettings.language)
                                 font.pixelSize: 12
                                 color: "#999"
                             }
@@ -148,7 +148,7 @@ Window {
                                 
                                 TextArea.flickable: TextArea {
                                     id: leftInput
-                                    placeholderText: I18n.t("diffLeftPlaceholder")
+                                    placeholderText: I18n.t("diffLeftPlaceholder", appSettings.language)
                                     font.pixelSize: 13
                                     font.family: "Consolas, Microsoft YaHei"
                                     wrapMode: TextArea.NoWrap
@@ -171,7 +171,7 @@ Window {
                     Item { Layout.fillHeight: true }
                     
                     Button {
-                        text: I18n.t("diffCompare")
+                        text: I18n.t("diffCompare", appSettings.language)
                         Layout.preferredWidth: 70
                         Layout.preferredHeight: 36
                         Layout.alignment: Qt.AlignHCenter
@@ -191,7 +191,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("diffSwap")
+                        text: I18n.t("diffSwap", appSettings.language)
                         Layout.preferredWidth: 70
                         Layout.preferredHeight: 36
                         Layout.alignment: Qt.AlignHCenter
@@ -213,7 +213,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("clear")
+                        text: I18n.t("clear", appSettings.language)
                         Layout.preferredWidth: 70
                         Layout.preferredHeight: 36
                         Layout.alignment: Qt.AlignHCenter
@@ -255,7 +255,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("diffRightText")
+                                text: I18n.t("diffRightText", appSettings.language)
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -264,7 +264,7 @@ Window {
                             Item { Layout.fillWidth: true }
                             
                             Text {
-                                text: rightInput.text.split("\n").length + " " + I18n.t("lines")
+                                text: rightInput.text.split("\n").length + " " + I18n.t("lines", appSettings.language)
                                 font.pixelSize: 12
                                 color: "#999"
                             }
@@ -288,7 +288,7 @@ Window {
                                 
                                 TextArea.flickable: TextArea {
                                     id: rightInput
-                                    placeholderText: I18n.t("diffRightPlaceholder")
+                                    placeholderText: I18n.t("diffRightPlaceholder", appSettings.language)
                                     font.pixelSize: 13
                                     font.family: "Consolas, Microsoft YaHei"
                                     wrapMode: TextArea.NoWrap
@@ -319,7 +319,7 @@ Window {
                     spacing: 25
                     
                     Text {
-                        text: I18n.t("diffTotal") + ": " + totalLines
+                        text: I18n.t("diffTotal", appSettings.language) + ": " + totalLines
                         font.pixelSize: 13
                         color: "#333"
                     }
@@ -335,7 +335,7 @@ Window {
                             radius: 2
                         }
                         Text {
-                            text: I18n.t("diffChanged") + ": " + changedLines
+                            text: I18n.t("diffChanged", appSettings.language) + ": " + changedLines
                             font.pixelSize: 13
                             color: "#856404"
                         }
@@ -352,7 +352,7 @@ Window {
                             radius: 2
                         }
                         Text {
-                            text: I18n.t("diffAdded") + ": " + addedLines
+                            text: I18n.t("diffAdded", appSettings.language) + ": " + addedLines
                             font.pixelSize: 13
                             color: "#155724"
                         }
@@ -369,7 +369,7 @@ Window {
                             radius: 2
                         }
                         Text {
-                            text: I18n.t("diffRemoved") + ": " + removedLines
+                            text: I18n.t("diffRemoved", appSettings.language) + ": " + removedLines
                             font.pixelSize: 13
                             color: "#721c24"
                         }
@@ -379,8 +379,8 @@ Window {
                     
                     Text {
                         text: diffResults.length > 0 ? 
-                              I18n.t("diffFoundDiff") + " " + diffResults.length + " " + I18n.t("diffDiffLines") :
-                              (totalLines > 0 ? I18n.t("diffNoDiff") : "")
+                              I18n.t("diffFoundDiff", appSettings.language) + " " + diffResults.length + " " + I18n.t("diffDiffLines", appSettings.language) :
+                              (totalLines > 0 ? I18n.t("diffNoDiff", appSettings.language) : "")
                         font.pixelSize: 13
                         color: diffResults.length > 0 ? "#e74c3c" : "#27ae60"
                         font.bold: true
@@ -404,7 +404,7 @@ Window {
                     spacing: 8
                     
                     Text {
-                        text: I18n.t("diffDetails")
+                        text: I18n.t("diffDetails", appSettings.language)
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -424,7 +424,7 @@ Window {
                             spacing: 0
                             
                             Text {
-                                text: I18n.t("diffLineNum")
+                                text: I18n.t("diffLineNum", appSettings.language)
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: "#666"
@@ -432,7 +432,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("diffStatus")
+                                text: I18n.t("diffStatus", appSettings.language)
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: "#666"
@@ -440,7 +440,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("diffLeftText")
+                                text: I18n.t("diffLeftText", appSettings.language)
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: "#666"
@@ -448,7 +448,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("diffRightText")
+                                text: I18n.t("diffRightText", appSettings.language)
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: "#666"
@@ -508,9 +508,9 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: modelData.status === "changed" ? I18n.t("diffModified") :
-                                              modelData.status === "added" ? I18n.t("diffNew") :
-                                              modelData.status === "removed" ? I18n.t("diffDeleted") : ""
+                                        text: modelData.status === "changed" ? I18n.t("diffModified", appSettings.language) :
+                                              modelData.status === "added" ? I18n.t("diffNew", appSettings.language) :
+                                              modelData.status === "removed" ? I18n.t("diffDeleted", appSettings.language) : ""
                                         font.pixelSize: 10
                                         color: "white"
                                     }
@@ -575,7 +575,7 @@ Window {
                         // 空状态提示
                         Text {
                             anchors.centerIn: parent
-                            text: I18n.t("diffEmptyHint")
+                            text: I18n.t("diffEmptyHint", appSettings.language)
                             font.pixelSize: 14
                             color: "#999"
                             visible: diffResults.length === 0 && totalLines === 0

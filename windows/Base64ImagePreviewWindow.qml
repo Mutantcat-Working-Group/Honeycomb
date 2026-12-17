@@ -9,7 +9,7 @@ Window {
     height: 680
     minimumWidth: 820
     minimumHeight: 560
-    title: I18n.t("toolBase64ImagePreview")
+    title: I18n.t("toolBase64ImagePreview", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -41,13 +41,13 @@ Window {
                 Layout.fillWidth: true
                 spacing: 5
                 Text {
-                    text: I18n.t("toolBase64ImagePreview")
+                    text: I18n.t("toolBase64ImagePreview", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                 }
                 Text {
-                    text: I18n.t("toolBase64ImagePreviewDesc")
+                    text: I18n.t("toolBase64ImagePreviewDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -75,7 +75,7 @@ Window {
                     ColumnLayout {
                         Layout.preferredWidth: 170
                         spacing: 6
-                        Text { text: I18n.t("base64ImageFormat"); font.pixelSize: 13; color: "#666" }
+                        Text { text: I18n.t("base64ImageFormat", appSettings.language); font.pixelSize: 13; color: "#666" }
                         ComboBox {
                             id: formatBox
                             Layout.fillWidth: true
@@ -86,14 +86,14 @@ Window {
 
                     Text {
                         Layout.fillWidth: true
-                        text: statusText.length > 0 ? statusText : I18n.t("b64PreviewHint")
+                        text: statusText.length > 0 ? statusText : I18n.t("b64PreviewHint", appSettings.language)
                         font.pixelSize: 12
                         color: "#888"
                         wrapMode: Text.WordWrap
                     }
 
                     Button {
-                        text: I18n.t("generateBtn")
+                        text: I18n.t("generateBtn", appSettings.language)
                         Layout.preferredWidth: 90
                         Layout.preferredHeight: 36
                         onClicked: preview()
@@ -102,7 +102,7 @@ Window {
                     }
 
                     Button {
-                        text: I18n.t("clearBtn")
+                        text: I18n.t("clearBtn", appSettings.language)
                         Layout.preferredWidth: 80
                         Layout.preferredHeight: 36
                         onClicked: { input.text = ""; imageSource = ""; statusText = "" }
@@ -131,7 +131,7 @@ Window {
                         spacing: 10
 
                         Text {
-                            text: I18n.t("b64InputLabel")
+                            text: I18n.t("b64InputLabel", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -141,7 +141,7 @@ Window {
                             id: input
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            placeholderText: I18n.t("b64InputHint")
+                            placeholderText: I18n.t("b64InputHint", appSettings.language)
                             selectByMouse: true
                             wrapMode: TextArea.Wrap
                             font.pixelSize: 13
@@ -170,7 +170,7 @@ Window {
                         spacing: 10
 
                         Text {
-                            text: I18n.t("b64PreviewLabel")
+                            text: I18n.t("b64PreviewLabel", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -195,7 +195,7 @@ Window {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("b64PreviewEmpty")
+                                text: I18n.t("b64PreviewEmpty", appSettings.language)
                                 color: "#aaa"
                                 font.pixelSize: 14
                                 visible: imageSource.length === 0

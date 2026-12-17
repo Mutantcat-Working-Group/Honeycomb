@@ -10,7 +10,7 @@ Window {
     height: 700
     minimumWidth: 820
     minimumHeight: 560
-    title: I18n.t("toolProcessManager")
+    title: I18n.t("toolProcessManager", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -59,8 +59,8 @@ Window {
                 Column {
                     Layout.fillWidth: true
                     spacing: 5
-                    Text { text: I18n.t("toolProcessManager"); font.pixelSize: 22; font.bold: true; color: "#333" }
-                    Text { text: I18n.t("toolProcessManagerDesc"); font.pixelSize: 13; color: "#666" }
+                    Text { text: I18n.t("toolProcessManager", appSettings.language); font.pixelSize: 22; font.bold: true; color: "#333" }
+                    Text { text: I18n.t("toolProcessManagerDesc", appSettings.language); font.pixelSize: 13; color: "#666" }
                 }
                 Text { text: processTool.platformName(); font.pixelSize: 13; color: "#888" }
             }
@@ -70,7 +70,7 @@ Window {
                 TextField {
                     id: searchInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("processSearchPlaceholder")
+                    placeholderText: I18n.t("processSearchPlaceholder", appSettings.language)
                     selectByMouse: true
                     onTextChanged: {
                         filterText = text
@@ -78,7 +78,7 @@ Window {
                     }
                 }
                 Button {
-                    text: I18n.t("refreshBtn")
+                    text: I18n.t("refreshBtn", appSettings.language)
                     Layout.preferredWidth: 86
                     Layout.preferredHeight: 36
                     onClicked: processTool.refreshProcesses()
@@ -111,11 +111,11 @@ Window {
                             anchors.rightMargin: 12
                             spacing: 12
                             Text { text: "PID"; Layout.preferredWidth: 80; color: "white"; font.bold: true }
-                            Text { text: I18n.t("processName"); Layout.fillWidth: true; color: "white"; font.bold: true }
-                            Text { text: I18n.t("processUser"); Layout.preferredWidth: 120; color: "white"; font.bold: true }
+                            Text { text: I18n.t("processName", appSettings.language); Layout.fillWidth: true; color: "white"; font.bold: true }
+                            Text { text: I18n.t("processUser", appSettings.language); Layout.preferredWidth: 120; color: "white"; font.bold: true }
                             Text { text: "CPU"; Layout.preferredWidth: 60; color: "white"; font.bold: true }
                             Text { text: "MEM"; Layout.preferredWidth: 70; color: "white"; font.bold: true }
-                            Text { text: I18n.t("operation"); Layout.preferredWidth: 100; color: "white"; font.bold: true; horizontalAlignment: Text.AlignHCenter }
+                            Text { text: I18n.t("operation", appSettings.language); Layout.preferredWidth: 100; color: "white"; font.bold: true; horizontalAlignment: Text.AlignHCenter }
                         }
                     }
 
@@ -146,7 +146,7 @@ Window {
                                 Text { text: modelData.cpu; Layout.preferredWidth: 60; color: "#666" }
                                 Text { text: modelData.memory; Layout.preferredWidth: 70; color: "#666" }
                                 Button {
-                                    text: I18n.t("killProcess")
+                                    text: I18n.t("killProcess", appSettings.language)
                                     Layout.preferredWidth: 88
                                     Layout.preferredHeight: 30
                                     onClicked: processTool.killProcess(modelData.pid)

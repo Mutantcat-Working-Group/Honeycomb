@@ -11,7 +11,7 @@ Window {
     height: 650
     minimumWidth: 550
     minimumHeight: 500
-    title: I18n.t("toolQRScanner")
+    title: I18n.t("toolQRScanner", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -19,7 +19,7 @@ Window {
         id: scanner
         
         onScanSuccess: function(text) {
-            statusText.text = I18n.t("qrScanResult") + " - " + scanner.formatName
+            statusText.text = I18n.t("qrScanResult", appSettings.language) + " - " + scanner.formatName
             statusText.color = "#4caf50"
         }
         
@@ -29,7 +29,7 @@ Window {
         }
         
         onCopySuccess: {
-            copyBtn.text = I18n.t("copied")
+            copyBtn.text = I18n.t("copied", appSettings.language)
             copyTimer.start()
         }
         
@@ -40,7 +40,7 @@ Window {
     
     FileDialog {
         id: openDialog
-        title: I18n.t("qrScanSelectImage")
+        title: I18n.t("qrScanSelectImage", appSettings.language)
         fileMode: FileDialog.OpenFile
         nameFilters: ["Image files (*.png *.jpg *.jpeg *.bmp *.gif *.webp)", "All files (*)"]
         currentFolder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
@@ -53,7 +53,7 @@ Window {
     Timer {
         id: copyTimer
         interval: 1500
-        onTriggered: copyBtn.text = I18n.t("copyResult")
+        onTriggered: copyBtn.text = I18n.t("copyResult", appSettings.language)
     }
     
     Timer {
@@ -81,13 +81,13 @@ Window {
                 Column {
                     spacing: 5
                     Text {
-                        text: I18n.t("toolQRScanner")
+                        text: I18n.t("toolQRScanner", appSettings.language)
                         font.pixelSize: 22
                         font.bold: true
                         color: "#333"
                     }
                     Text {
-                        text: I18n.t("toolQRScannerDesc")
+                        text: I18n.t("toolQRScannerDesc", appSettings.language)
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -109,7 +109,7 @@ Window {
                 spacing: 15
                 
                 Button {
-                    text: I18n.t("qrScanSelectImage")
+                    text: I18n.t("qrScanSelectImage", appSettings.language)
                     implicitWidth: 120
                     implicitHeight: 36
                     onClicked: openDialog.open()
@@ -128,7 +128,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("qrScanClipboard")
+                    text: I18n.t("qrScanClipboard", appSettings.language)
                     implicitWidth: 120
                     implicitHeight: 36
                     onClicked: scanner.scanFromClipboard()
@@ -147,7 +147,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("qrScanScreenshot")
+                    text: I18n.t("qrScanScreenshot", appSettings.language)
                     implicitWidth: 120
                     implicitHeight: 36
                     onClicked: {
@@ -193,7 +193,7 @@ Window {
                 
                 Text {
                     anchors.centerIn: parent
-                    text: I18n.t("qrScanNoImage")
+                    text: I18n.t("qrScanNoImage", appSettings.language)
                     font.pixelSize: 14
                     color: "#999"
                     visible: !scanner.hasImage
@@ -218,7 +218,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("qrScanResult")
+                        text: I18n.t("qrScanResult", appSettings.language)
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -234,7 +234,7 @@ Window {
                     
                     Button {
                         id: copyBtn
-                        text: I18n.t("copyResult")
+                        text: I18n.t("copyResult", appSettings.language)
                         implicitWidth: 90
                         implicitHeight: 30
                         enabled: scanner.result.length > 0
@@ -278,7 +278,7 @@ Window {
                             font.family: "Consolas, Microsoft YaHei"
                             wrapMode: TextArea.Wrap
                             selectByMouse: true
-                            placeholderText: I18n.t("qrScanNoResult")
+                            placeholderText: I18n.t("qrScanNoResult", appSettings.language)
                             
                             background: null
                         }

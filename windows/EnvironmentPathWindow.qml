@@ -10,7 +10,7 @@ Window {
     height: 720
     minimumWidth: 820
     minimumHeight: 600
-    title: I18n.t("toolEnvironmentPath")
+    title: I18n.t("toolEnvironmentPath", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -50,21 +50,21 @@ Window {
                     spacing: 5
 
                     Text {
-                        text: I18n.t("toolEnvironmentPath")
+                        text: I18n.t("toolEnvironmentPath", appSettings.language)
                         font.pixelSize: 22
                         font.bold: true
                         color: "#333"
                     }
 
                     Text {
-                        text: I18n.t("toolEnvironmentPathDesc")
+                        text: I18n.t("toolEnvironmentPathDesc", appSettings.language)
                         font.pixelSize: 13
                         color: "#666"
                     }
                 }
 
                 Button {
-                    text: I18n.t("refreshBtn")
+                    text: I18n.t("refreshBtn", appSettings.language)
                     Layout.preferredWidth: 82
                     Layout.preferredHeight: 36
                     onClicked: pathTool.refresh()
@@ -95,12 +95,12 @@ Window {
 
                 Repeater {
                     model: [
-                        { label: I18n.t("envPathPlatform"), value: pathTool.platformName },
-                        { label: I18n.t("envPathSeparator"), value: pathTool.separator },
-                        { label: I18n.t("envPathTotal"), value: pathTool.pathCount },
-                        { label: I18n.t("envPathExisting"), value: pathTool.existingCount },
-                        { label: I18n.t("envPathMissing"), value: pathTool.missingCount },
-                        { label: I18n.t("envPathDuplicate"), value: pathTool.duplicateCount }
+                        { label: I18n.t("envPathPlatform", appSettings.language), value: pathTool.platformName },
+                        { label: I18n.t("envPathSeparator", appSettings.language), value: pathTool.separator },
+                        { label: I18n.t("envPathTotal", appSettings.language), value: pathTool.pathCount },
+                        { label: I18n.t("envPathExisting", appSettings.language), value: pathTool.existingCount },
+                        { label: I18n.t("envPathMissing", appSettings.language), value: pathTool.missingCount },
+                        { label: I18n.t("envPathDuplicate", appSettings.language), value: pathTool.duplicateCount }
                     ]
 
                     Rectangle {
@@ -151,7 +151,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("envPathRaw")
+                            text: I18n.t("envPathRaw", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -160,7 +160,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("copyBtn")
+                            text: I18n.t("copyBtn", appSettings.language)
                             Layout.preferredWidth: 72
                             Layout.preferredHeight: 30
                             onClicked: copyToClipboard(pathTool.pathValue)
@@ -219,7 +219,7 @@ Window {
                             Layout.fillWidth: true
 
                             Text {
-                                text: I18n.t("envPathList")
+                                text: I18n.t("envPathList", appSettings.language)
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -228,7 +228,7 @@ Window {
                             Item { Layout.fillWidth: true }
 
                             Button {
-                                text: I18n.t("envPathCopyLines")
+                                text: I18n.t("envPathCopyLines", appSettings.language)
                                 Layout.preferredWidth: 86
                                 Layout.preferredHeight: 30
                                 onClicked: copyToClipboard(pathTool.normalizedPathText())
@@ -260,8 +260,8 @@ Window {
                                 spacing: 10
 
                                 Text { text: "#"; Layout.preferredWidth: 34; color: "white"; font.bold: true; font.pixelSize: 12 }
-                                Text { text: I18n.t("envPathStatus"); Layout.preferredWidth: 74; color: "white"; font.bold: true; font.pixelSize: 12 }
-                                Text { text: I18n.t("filePath"); Layout.fillWidth: true; color: "white"; font.bold: true; font.pixelSize: 12 }
+                                Text { text: I18n.t("envPathStatus", appSettings.language); Layout.preferredWidth: 74; color: "white"; font.bold: true; font.pixelSize: 12 }
+                                Text { text: I18n.t("filePath", appSettings.language); Layout.fillWidth: true; color: "white"; font.bold: true; font.pixelSize: 12 }
                             }
                         }
 
@@ -297,7 +297,7 @@ Window {
 
                                         Text {
                                             anchors.centerIn: parent
-                                            text: modelData.duplicate ? I18n.t("envPathDuplicateShort") : (modelData.exists ? I18n.t("envPathOk") : I18n.t("envPathMissingShort"))
+                                            text: modelData.duplicate ? I18n.t("envPathDuplicateShort", appSettings.language) : (modelData.exists ? I18n.t("envPathOk", appSettings.language) : I18n.t("envPathMissingShort", appSettings.language))
                                             font.pixelSize: 11
                                             color: modelData.duplicate ? "#8a6d3b" : (modelData.exists ? "#2e7d32" : "#c62828")
                                         }
@@ -338,7 +338,7 @@ Window {
                             spacing: 9
 
                             Text {
-                                text: I18n.t("envPathCommandRef")
+                                text: I18n.t("envPathCommandRef", appSettings.language)
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -348,7 +348,7 @@ Window {
                                 id: pathToAddInput
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 36
-                                placeholderText: I18n.t("envPathAddPlaceholder")
+                                placeholderText: I18n.t("envPathAddPlaceholder", appSettings.language)
                                 selectByMouse: true
                                 font.pixelSize: 13
                             }
@@ -378,7 +378,7 @@ Window {
                             }
 
                             Button {
-                                text: I18n.t("envPathCopyCommand")
+                                text: I18n.t("envPathCopyCommand", appSettings.language)
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 34
                                 onClicked: copyToClipboard(pathTool.commandForShell(shellOptions[shellBox.currentIndex], pathToAddInput.text))
@@ -404,14 +404,14 @@ Window {
 
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("envPathTip")
+                                text: I18n.t("envPathTip", appSettings.language)
                                 font.pixelSize: 12
                                 color: "#888"
                                 wrapMode: Text.WordWrap
                             }
 
                             Button {
-                                text: I18n.t("envPathCopyClean")
+                                text: I18n.t("envPathCopyClean", appSettings.language)
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 34
                                 onClicked: copyToClipboard(pathTool.uniqueExistingPathText())
@@ -450,7 +450,7 @@ Window {
 
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess")
+            text: I18n.t("copySuccess", appSettings.language)
             color: "white"
             font.pixelSize: 13
         }

@@ -9,7 +9,7 @@ Window {
     id: rtspViewerWindow
     width: 900
     height: 720
-    title: I18n.t("toolRTSPViewer")
+    title: I18n.t("toolRTSPViewer", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -23,16 +23,16 @@ Window {
         
         onPlaybackStateChanged: {
             if (playbackState === MediaPlayer.PlayingState) {
-                rtspViewer.updateStatus(I18n.t("rtspPlaying"))
+                rtspViewer.updateStatus(I18n.t("rtspPlaying", appSettings.language))
             } else if (playbackState === MediaPlayer.StoppedState) {
-                rtspViewer.updateStatus(I18n.t("rtspStopped"))
+                rtspViewer.updateStatus(I18n.t("rtspStopped", appSettings.language))
             } else if (playbackState === MediaPlayer.PausedState) {
-                rtspViewer.updateStatus(I18n.t("rtspPaused"))
+                rtspViewer.updateStatus(I18n.t("rtspPaused", appSettings.language))
             }
         }
         
         onErrorOccurred: function(error, errorString) {
-            rtspViewer.updateStatus(I18n.t("rtspErrorPrefix") + errorString)
+            rtspViewer.updateStatus(I18n.t("rtspErrorPrefix", appSettings.language) + errorString)
         }
     }
     
@@ -46,7 +46,7 @@ Window {
             spacing: 15
             
             Text {
-                text: I18n.t("toolRTSPViewer")
+                text: I18n.t("toolRTSPViewer", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -54,7 +54,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolRTSPViewerDesc")
+                text: I18n.t("toolRTSPViewerDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -80,7 +80,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("rtspSettings")
+                        text: I18n.t("rtspSettings", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -90,7 +90,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("rtspUrl")
+                            text: I18n.t("rtspUrl", appSettings.language)
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 90
@@ -100,7 +100,7 @@ Window {
                             id: rtspInput
                             Layout.fillWidth: true
                             text: "rtsp://"
-                            placeholderText: I18n.t("rtspUrlHint")
+                            placeholderText: I18n.t("rtspUrlHint", appSettings.language)
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -124,7 +124,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("rtspTransport")
+                            text: I18n.t("rtspTransport", appSettings.language)
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 90
@@ -144,7 +144,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("startPreview")
+                            text: I18n.t("startPreview", appSettings.language)
                             Layout.preferredWidth: 100
                             Layout.preferredHeight: 36
                             enabled: mediaPlayer.playbackState !== MediaPlayer.PlayingState
@@ -166,7 +166,7 @@ Window {
                             
                             onClicked: {
                                 if (rtspViewer.rtspUrl === "" || rtspViewer.rtspUrl === "rtsp://") {
-                                    rtspViewer.updateStatus(I18n.t("rtspErrorEmptyUrl"))
+                                    rtspViewer.updateStatus(I18n.t("rtspErrorEmptyUrl", appSettings.language))
                                     return
                                 }
                                 
@@ -181,12 +181,12 @@ Window {
                                 
                                 mediaPlayer.source = url
                                 mediaPlayer.play()
-                                rtspViewer.updateStatus(I18n.t("rtspConnecting"))
+                                rtspViewer.updateStatus(I18n.t("rtspConnecting", appSettings.language))
                             }
                         }
                         
                         Button {
-                            text: I18n.t("stopPreview")
+                            text: I18n.t("stopPreview", appSettings.language)
                             Layout.preferredWidth: 100
                             Layout.preferredHeight: 36
                             enabled: mediaPlayer.playbackState === MediaPlayer.PlayingState
@@ -208,7 +208,7 @@ Window {
                             
                             onClicked: {
                                 mediaPlayer.stop()
-                                rtspViewer.updateStatus(I18n.t("rtspStopped"))
+                                rtspViewer.updateStatus(I18n.t("rtspStopped", appSettings.language))
                             }
                         }
                     }
@@ -232,7 +232,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("videoPreview")
+                            text: I18n.t("videoPreview", appSettings.language)
                             font.pixelSize: 16
                             font.bold: true
                             color: "#333333"
@@ -267,7 +267,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("noVideoStream")
+                                text: I18n.t("noVideoStream", appSettings.language)
                                 font.pixelSize: 16
                                 color: "#999999"
                                 horizontalAlignment: Text.AlignHCenter
@@ -281,7 +281,7 @@ Window {
                         
                         Text {
                             text: mediaPlayer.playbackState === MediaPlayer.PlayingState ? 
-                                  I18n.t("resolution") + ": " + 
+                                  I18n.t("resolution", appSettings.language) + ": " + 
                                   videoOutput.sourceRect.width + "x" + videoOutput.sourceRect.height : ""
                             font.pixelSize: 12
                             color: "#666666"
@@ -291,7 +291,7 @@ Window {
                         
                         Text {
                             text: mediaPlayer.playbackState === MediaPlayer.PlayingState ? 
-                                  I18n.t("bufferProgress") + ": " + 
+                                  I18n.t("bufferProgress", appSettings.language) + ": " + 
                                   Math.round(mediaPlayer.bufferProgress * 100) + "%" : ""
                             font.pixelSize: 12
                             color: "#666666"

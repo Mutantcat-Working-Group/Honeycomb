@@ -27,14 +27,14 @@ ROUTE = re.compile(
     r'^\s*([A-Za-z_][\w]*)\s*:\s*"(qrc:/qt/qml/Honeycomb/windows/([^"]+))"\s*,?\s*$',
     re.M)
 CARD = re.compile(
-    r'\{\s*title:\s*I18n\.t\("([\w$]+)"\)\s*,\s*'
-    r'subtitle:\s*I18n\.t\("([\w$]+)"\)\s*,\s*'
+    r'\{\s*title:\s*I18n\.t\("([\w$]+)"(?:,\s*appSettings\.language)?\)\s*,\s*'
+    r'subtitle:\s*I18n\.t\("([\w$]+)"(?:,\s*appSettings\.language)?\)\s*,\s*'
     r'key:\s*"([^"]+)"\s*\}')
 IDENT = re.compile(r'^[A-Za-z][A-Za-z0-9]*$')
 
-# 已知没有接线到主界面的窗口：FileHashWindow 与 FileChecksumWindow 功能重叠，
-# 保留文件但未挂到任何分类，去留待产品决定。
-ALLOW_UNREFERENCED = {'FileHashWindow.qml'}
+# 目前每个窗口都必须有入口；如果确实要留一个未接线的窗口，
+# 把文件名加进这个集合，并在旁边写清为什么。
+ALLOW_UNREFERENCED = set()
 
 
 def read(path):

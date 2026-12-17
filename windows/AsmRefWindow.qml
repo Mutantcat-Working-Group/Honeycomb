@@ -7,7 +7,7 @@ Window {
     id: asmRefWindow
     width: 1200
     height: 750
-    title: I18n.t("asmRefTitle")
+    title: I18n.t("asmRefTitle", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -312,7 +312,7 @@ Window {
             spacing: 15
             
             Text {
-                text: I18n.t("asmRefTitle")
+                text: I18n.t("asmRefTitle", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -336,7 +336,7 @@ Window {
                         spacing: 5
                         
                         Text {
-                            text: I18n.t("asmRefArch")
+                            text: I18n.t("asmRefArch", appSettings.language)
                             font.pixelSize: 12
                             color: "#666666"
                         }
@@ -364,7 +364,7 @@ Window {
                         spacing: 5
                         
                         Text {
-                            text: I18n.t("asmRefCategory")
+                            text: I18n.t("asmRefCategory", appSettings.language)
                             font.pixelSize: 12
                             color: "#666666"
                         }
@@ -393,7 +393,7 @@ Window {
                         spacing: 5
                         
                         Text {
-                            text: I18n.t("asmRefSearch")
+                            text: I18n.t("asmRefSearch", appSettings.language)
                             font.pixelSize: 12
                             color: "#666666"
                         }
@@ -405,7 +405,7 @@ Window {
                             TextField {
                                 id: searchField
                                 Layout.fillWidth: true
-                                placeholderText: I18n.t("asmRefSearchHint")
+                                placeholderText: I18n.t("asmRefSearchHint", appSettings.language)
                                 
                                 onTextChanged: {
                                     searchText = text
@@ -421,7 +421,7 @@ Window {
                             }
                             
                             Button {
-                                text: I18n.t("asmRefClear")
+                                text: I18n.t("asmRefClear", appSettings.language)
                                 Layout.preferredWidth: 60
                                 Layout.preferredHeight: 28
                                 
@@ -459,7 +459,7 @@ Window {
                 
                 Text {
                     anchors.centerIn: parent
-                    text: I18n.t("asmRefFound").replace("{0}", filteredInstructions.length)
+                    text: I18n.t("asmRefFound", appSettings.language).replace("{0}", filteredInstructions.length)
                     font.pixelSize: 13
                     font.bold: true
                     color: "#2196F3"
@@ -491,7 +491,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("asmRefColArch")
+                                text: I18n.t("asmRefColArch", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#ffffff"
@@ -506,7 +506,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("asmRefColCategory")
+                                text: I18n.t("asmRefColCategory", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#ffffff"
@@ -521,7 +521,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("asmRefColInstruction")
+                                text: I18n.t("asmRefColInstruction", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#ffffff"
@@ -536,7 +536,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("asmRefColOperands")
+                                text: I18n.t("asmRefColOperands", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#ffffff"
@@ -551,7 +551,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("asmRefColDesc")
+                                text: I18n.t("asmRefColDesc", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#ffffff"

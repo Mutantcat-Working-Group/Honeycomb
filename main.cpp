@@ -41,7 +41,6 @@
 #include "src/DNSLookupTool.h"
 #include "src/EnvironmentPathTool.h"
 #include "src/ProcessManagerTool.h"
-#include "src/FileHashCalculator.h"
 #include "src/FileUtilityTool.h"
 #include "src/UpdateChecker.h"
 #include "src/SerialPortTool.h"
@@ -108,7 +107,6 @@ int main(int argc, char *argv[])
     qmlRegisterType<DNSLookupTool>("Honeycomb", 1, 0, "DNSLookupTool");
     qmlRegisterType<EnvironmentPathTool>("Honeycomb", 1, 0, "EnvironmentPathTool");
     qmlRegisterType<ProcessManagerTool>("Honeycomb", 1, 0, "ProcessManagerTool");
-    qmlRegisterType<FileHashCalculator>("Honeycomb", 1, 0, "FileHashCalculator");
     qmlRegisterType<FileUtilityTool>("Honeycomb", 1, 0, "FileUtilityTool");
     qmlRegisterType<UpdateChecker>("Honeycomb", 1, 0, "UpdateChecker");
     qmlRegisterType<SerialPortTool>("Honeycomb", 1, 0, "SerialPortTool");

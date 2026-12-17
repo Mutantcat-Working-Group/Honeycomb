@@ -9,7 +9,7 @@ Window {
     height: 675
     minimumWidth: 700
     minimumHeight: 450
-    title: I18n.t("toolWinEncrypt")
+    title: I18n.t("toolWinEncrypt", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -96,13 +96,13 @@ Window {
                 Column {
                     spacing: 5
                     Text {
-                        text: I18n.t("toolWinEncrypt")
+                        text: I18n.t("toolWinEncrypt", appSettings.language)
                         font.pixelSize: 22
                         font.bold: true
                         color: "#333"
                     }
                     Text {
-                        text: I18n.t("toolWinEncryptDesc")
+                        text: I18n.t("toolWinEncryptDesc", appSettings.language)
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -115,7 +115,7 @@ Window {
                     spacing: 5
                     
                     Text {
-                        text: I18n.t("winEncryptAlgorithm")
+                        text: I18n.t("winEncryptAlgorithm", appSettings.language)
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -169,7 +169,7 @@ Window {
                 spacing: 10
                 
                 Text {
-                    text: I18n.t("winEncryptFilePath")
+                    text: I18n.t("winEncryptFilePath", appSettings.language)
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -195,8 +195,8 @@ Window {
                             anchors.topMargin: 1
                             anchors.bottomMargin: 1
                             placeholderText: fileDropArea.containsDrag
-                                             ? I18n.t("winEncryptDropTip")
-                                             : I18n.t("winEncryptFilePlaceholder")
+                                             ? I18n.t("winEncryptDropTip", appSettings.language)
+                                             : I18n.t("winEncryptFilePlaceholder", appSettings.language)
                             text: filePath
                             onTextChanged: filePath = text
 
@@ -218,7 +218,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("clearBtn")
+                        text: I18n.t("clearBtn", appSettings.language)
                         onClicked: {
                             filePathInput.text = ""
                             filePath = ""
@@ -279,7 +279,7 @@ Window {
                         }
                         
                         Text {
-                            text: I18n.t("winEncryptPowerShell")
+                            text: I18n.t("winEncryptPowerShell", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -288,7 +288,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("copyBtn")
+                            text: I18n.t("copyBtn", appSettings.language)
                             onClicked: {
                                 copyToClipboard(generatePowerShellCommand())
                             }
@@ -408,7 +408,7 @@ Window {
                         }
                         
                         Text {
-                            text: I18n.t("winEncryptCmd")
+                            text: I18n.t("winEncryptCmd", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -417,7 +417,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("copyBtn")
+                            text: I18n.t("copyBtn", appSettings.language)
                             onClicked: {
                                 copyToClipboard(generateCmdCommand())
                             }
@@ -473,7 +473,7 @@ Window {
             // 说明文字
             Text {
                 Layout.fillWidth: true
-                text: I18n.t("winEncryptTip")
+                text: I18n.t("winEncryptTip", appSettings.language)
                 font.pixelSize: 11
                 color: "#999"
                 horizontalAlignment: Text.AlignHCenter
@@ -495,7 +495,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess")
+            text: I18n.t("copySuccess", appSettings.language)
             font.pixelSize: 14
             color: "white"
         }

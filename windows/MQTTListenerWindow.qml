@@ -8,7 +8,7 @@ Window {
     id: mqttListenerWindow
     width: 750
     height: 700
-    title: I18n.t("toolMQTTListener")
+    title: I18n.t("toolMQTTListener", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -26,7 +26,7 @@ Window {
             spacing: 15
             
             Text {
-                text: I18n.t("toolMQTTListener")
+                text: I18n.t("toolMQTTListener", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -34,7 +34,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolMQTTListenerDesc")
+                text: I18n.t("toolMQTTListenerDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -60,7 +60,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("connectionSettings")
+                        text: I18n.t("connectionSettings", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -70,7 +70,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("mqttBroker")
+                            text: I18n.t("mqttBroker", appSettings.language)
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 90
@@ -80,7 +80,7 @@ Window {
                             id: brokerInput
                             Layout.fillWidth: true
                             text: "tcp://broker.emqx.io:1883"
-                            placeholderText: I18n.t("mqttBrokerHint")
+                            placeholderText: I18n.t("mqttBrokerHint", appSettings.language)
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -104,7 +104,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("mqttClientId")
+                            text: I18n.t("mqttClientId", appSettings.language)
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 90
@@ -114,7 +114,7 @@ Window {
                             id: clientIdInput
                             Layout.fillWidth: true
                             text: mqttListener.clientId
-                            placeholderText: I18n.t("mqttClientIdHint")
+                            placeholderText: I18n.t("mqttClientIdHint", appSettings.language)
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -138,7 +138,7 @@ Window {
                             spacing: 5
                             
                             Text {
-                                text: I18n.t("mqttUsername")
+                                text: I18n.t("mqttUsername", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#333333"
                             }
@@ -146,7 +146,7 @@ Window {
                             TextField {
                                 id: usernameInput
                                 Layout.fillWidth: true
-                                placeholderText: I18n.t("mqttUsernameHint")
+                                placeholderText: I18n.t("mqttUsernameHint", appSettings.language)
                                 font.pixelSize: 14
                                 
                                 background: Rectangle {
@@ -167,7 +167,7 @@ Window {
                             spacing: 5
                             
                             Text {
-                                text: I18n.t("mqttPassword")
+                                text: I18n.t("mqttPassword", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#333333"
                             }
@@ -175,7 +175,7 @@ Window {
                             TextField {
                                 id: passwordInput
                                 Layout.fillWidth: true
-                                placeholderText: I18n.t("mqttPasswordHint")
+                                placeholderText: I18n.t("mqttPasswordHint", appSettings.language)
                                 font.pixelSize: 14
                                 echoMode: TextInput.Password
                                 
@@ -197,7 +197,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("connectionStatus") + " " + mqttListener.connectionStatus
+                            text: I18n.t("connectionStatus", appSettings.language) + " " + mqttListener.connectionStatus
                             font.pixelSize: 14
                             font.bold: true
                             color: mqttListener.isConnected ? "#27ae60" : "#e74c3c"
@@ -213,7 +213,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("connectBtn")
+                            text: I18n.t("connectBtn", appSettings.language)
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 32
                             enabled: !mqttListener.isConnected
@@ -238,7 +238,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("disconnectBtn")
+                            text: I18n.t("disconnectBtn", appSettings.language)
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 32
                             enabled: mqttListener.isConnected
@@ -279,7 +279,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("subscriptionSettings")
+                        text: I18n.t("subscriptionSettings", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -289,7 +289,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("mqttTopic")
+                            text: I18n.t("mqttTopic", appSettings.language)
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 50
@@ -299,7 +299,7 @@ Window {
                             id: topicInput
                             Layout.fillWidth: true
                             text: "test/topic"
-                            placeholderText: I18n.t("mqttTopicSubHint")
+                            placeholderText: I18n.t("mqttTopicSubHint", appSettings.language)
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -323,7 +323,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("mqttQos")
+                            text: I18n.t("mqttQos", appSettings.language)
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 80
@@ -343,7 +343,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("subscribeBtn")
+                            text: I18n.t("subscribeBtn", appSettings.language)
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 32
                             enabled: mqttListener.isConnected && !mqttListener.isSubscribed
@@ -368,7 +368,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("unsubscribeBtn")
+                            text: I18n.t("unsubscribeBtn", appSettings.language)
                             Layout.preferredWidth: 90
                             Layout.preferredHeight: 32
                             enabled: mqttListener.isConnected && mqttListener.isSubscribed
@@ -414,7 +414,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("messageLog")
+                            text: I18n.t("messageLog", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -423,7 +423,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("clearLogBtn")
+                            text: I18n.t("clearLogBtn", appSettings.language)
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 28
                             
@@ -472,7 +472,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("noMessages")
+                                text: I18n.t("noMessages", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#999999"
                                 visible: mqttListener.messageLog.length === 0

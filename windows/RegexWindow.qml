@@ -9,7 +9,7 @@ Window {
     height: 600
     minimumWidth: 700
     minimumHeight: 500
-    title: I18n.t("toolRegex")
+    title: I18n.t("toolRegex", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -96,14 +96,14 @@ Window {
     
     // 常用正则表达式
     property var commonPatterns: [
-        { name: I18n.t("regexEmail"), pattern: "[\\w.-]+@[\\w.-]+\\.\\w+" },
-        { name: I18n.t("regexPhone"), pattern: "1[3-9]\\d{9}" },
-        { name: I18n.t("regexUrl"), pattern: "https?://[\\w.-]+(?:/[\\w./-]*)?" },
-        { name: I18n.t("regexIp"), pattern: "\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}" },
-        { name: I18n.t("regexDate"), pattern: "\\d{4}-\\d{2}-\\d{2}" },
-        { name: I18n.t("regexChinese"), pattern: "[\\u4e00-\\u9fa5]+" },
-        { name: I18n.t("regexNumber"), pattern: "-?\\d+\\.?\\d*" },
-        { name: I18n.t("regexIdCard"), pattern: "\\d{17}[\\dXx]" }
+        { name: I18n.t("regexEmail", appSettings.language), pattern: "[\\w.-]+@[\\w.-]+\\.\\w+" },
+        { name: I18n.t("regexPhone", appSettings.language), pattern: "1[3-9]\\d{9}" },
+        { name: I18n.t("regexUrl", appSettings.language), pattern: "https?://[\\w.-]+(?:/[\\w./-]*)?" },
+        { name: I18n.t("regexIp", appSettings.language), pattern: "\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}" },
+        { name: I18n.t("regexDate", appSettings.language), pattern: "\\d{4}-\\d{2}-\\d{2}" },
+        { name: I18n.t("regexChinese", appSettings.language), pattern: "[\\u4e00-\\u9fa5]+" },
+        { name: I18n.t("regexNumber", appSettings.language), pattern: "-?\\d+\\.?\\d*" },
+        { name: I18n.t("regexIdCard", appSettings.language), pattern: "\\d{17}[\\dXx]" }
     ]
     
     Rectangle {
@@ -133,7 +133,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("regexPattern")
+                            text: I18n.t("regexPattern", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -147,7 +147,7 @@ Window {
                             Layout.preferredWidth: 120
                             Layout.preferredHeight: 28
                             model: commonPatterns.map(function(p) { return p.name })
-                            displayText: I18n.t("regexCommon")
+                            displayText: I18n.t("regexCommon", appSettings.language)
                             
                             onActivated: function(index) {
                                 regexInput.text = commonPatterns[index].pattern
@@ -171,7 +171,7 @@ Window {
                             id: regexInput
                             Layout.fillWidth: true
                             Layout.preferredHeight: 36
-                            placeholderText: I18n.t("regexInputPlaceholder")
+                            placeholderText: I18n.t("regexInputPlaceholder", appSettings.language)
                             font.pixelSize: 14
                             font.family: "Consolas, Microsoft YaHei"
                             
@@ -186,7 +186,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("regexTest")
+                            text: I18n.t("regexTest", appSettings.language)
                             Layout.preferredWidth: 70
                             Layout.preferredHeight: 36
                             onClicked: executeRegex()
@@ -205,7 +205,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("clear")
+                            text: I18n.t("clear", appSettings.language)
                             Layout.preferredWidth: 70
                             Layout.preferredHeight: 36
                             onClicked: clearAll()
@@ -233,7 +233,7 @@ Window {
                         
                         CheckBox {
                             id: globalCheck
-                            text: "g - " + I18n.t("regexGlobal")
+                            text: "g - " + I18n.t("regexGlobal", appSettings.language)
                             checked: flagGlobal
                             leftPadding: 0
                             onCheckedChanged: {
@@ -270,7 +270,7 @@ Window {
                         
                         CheckBox {
                             id: ignoreCaseCheck
-                            text: "i - " + I18n.t("regexIgnoreCase")
+                            text: "i - " + I18n.t("regexIgnoreCase", appSettings.language)
                             checked: flagIgnoreCase
                             leftPadding: 0
                             onCheckedChanged: {
@@ -307,7 +307,7 @@ Window {
                         
                         CheckBox {
                             id: multilineCheck
-                            text: "m - " + I18n.t("regexMultiline")
+                            text: "m - " + I18n.t("regexMultiline", appSettings.language)
                             checked: flagMultiline
                             leftPadding: 0
                             onCheckedChanged: {
@@ -381,7 +381,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("regexTestText")
+                                text: I18n.t("regexTestText", appSettings.language)
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -390,7 +390,7 @@ Window {
                             Item { Layout.fillWidth: true }
                             
                             Text {
-                                text: testInput.text.length + " " + I18n.t("chars")
+                                text: testInput.text.length + " " + I18n.t("chars", appSettings.language)
                                 font.pixelSize: 12
                                 color: "#999"
                             }
@@ -414,7 +414,7 @@ Window {
                                 
                                 TextArea.flickable: TextArea {
                                     id: testInput
-                                    placeholderText: I18n.t("regexTestPlaceholder")
+                                    placeholderText: I18n.t("regexTestPlaceholder", appSettings.language)
                                     font.pixelSize: 13
                                     font.family: "Consolas, Microsoft YaHei"
                                     wrapMode: TextArea.Wrap
@@ -448,7 +448,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("regexResults")
+                                text: I18n.t("regexResults", appSettings.language)
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -466,7 +466,7 @@ Window {
                                 
                                 Text {
                                     anchors.centerIn: parent
-                                    text: matchCount + " " + I18n.t("regexMatches")
+                                    text: matchCount + " " + I18n.t("regexMatches", appSettings.language)
                                     font.pixelSize: 11
                                     color: matchCount > 0 ? "#155724" : "#666"
                                 }
@@ -495,7 +495,7 @@ Window {
                                 }
                                 
                                 Text {
-                                    text: I18n.t("regexPosition")
+                                    text: I18n.t("regexPosition", appSettings.language)
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: "#666"
@@ -503,7 +503,7 @@ Window {
                                 }
                                 
                                 Text {
-                                    text: I18n.t("regexMatchValue")
+                                    text: I18n.t("regexMatchValue", appSettings.language)
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: "#666"
@@ -591,8 +591,8 @@ Window {
                             Text {
                                 anchors.centerIn: parent
                                 text: regexInput.text.length === 0 ? 
-                                      I18n.t("regexEmptyHint") :
-                                      (matchCount === 0 && !hasError ? I18n.t("regexNoMatch") : "")
+                                      I18n.t("regexEmptyHint", appSettings.language) :
+                                      (matchCount === 0 && !hasError ? I18n.t("regexNoMatch", appSettings.language) : "")
                                 font.pixelSize: 14
                                 color: "#999"
                                 visible: matchCount === 0 && !hasError
@@ -618,37 +618,37 @@ Window {
                     spacing: 30
                     
                     Text {
-                        text: "\\d - " + I18n.t("regexDigit")
+                        text: "\\d - " + I18n.t("regexDigit", appSettings.language)
                         font.pixelSize: 11
                         color: "#666"
                     }
                     Text {
-                        text: "\\w - " + I18n.t("regexWord")
+                        text: "\\w - " + I18n.t("regexWord", appSettings.language)
                         font.pixelSize: 11
                         color: "#666"
                     }
                     Text {
-                        text: "\\s - " + I18n.t("regexSpace")
+                        text: "\\s - " + I18n.t("regexSpace", appSettings.language)
                         font.pixelSize: 11
                         color: "#666"
                     }
                     Text {
-                        text: ". - " + I18n.t("regexAny")
+                        text: ". - " + I18n.t("regexAny", appSettings.language)
                         font.pixelSize: 11
                         color: "#666"
                     }
                     Text {
-                        text: "* - " + I18n.t("regexZeroMore")
+                        text: "* - " + I18n.t("regexZeroMore", appSettings.language)
                         font.pixelSize: 11
                         color: "#666"
                     }
                     Text {
-                        text: "+ - " + I18n.t("regexOneMore")
+                        text: "+ - " + I18n.t("regexOneMore", appSettings.language)
                         font.pixelSize: 11
                         color: "#666"
                     }
                     Text {
-                        text: "? - " + I18n.t("regexZeroOne")
+                        text: "? - " + I18n.t("regexZeroOne", appSettings.language)
                         font.pixelSize: 11
                         color: "#666"
                     }

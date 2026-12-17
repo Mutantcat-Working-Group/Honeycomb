@@ -8,6 +8,8 @@
 4. en_US.js 的值里不许残留中文，且 QML 引用的 key 必须已定义。
 5. 语言名一类的自称（endonym）或有意不翻译的字符串，用行尾 `i18n-ignore` 显式豁免。
 6. 不许用 qsTr() 包中文字面量：项目没有加载 QTranslator，qsTr 只会原样返回中文。
+7. I18n.t("key") 必须带第二个实参 appSettings.language：QML 只有读到可观察属性
+   才会把绑定登记成依赖，缺了它，切换语言后已打开的窗口不会刷新。
 
 检查 1 不再要求属性出现在行首：`Text { text: "中文" }` 这种单行 QML、
 `{ label: "预设" }` 这种 JSON 式数据表同样属于用户可见文案，之前会被漏掉。
@@ -105,6 +107,23 @@ def scan_fake_translation(root):
     return violations
 
 
+def scan_unreactive_calls(root):
+    """I18n.t 只有一个人参时，绑定不会随语言切换重算。"""
+    violations = []
+    pattern = re.compile(
+        r'I18n\.t\(\s*("(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\')\s*\)')
+    for path in qml_sources(root):
+        rel = os.path.relpath(path, root)
+        for lineno, line in enumerate(read(path).splitlines(), 1):
+            if IGNORE_MARK in line:
+                continue
+            code = strip_comment(line)
+            match = pattern.search(code)
+            if match:
+                violations.append(f'{rel}:{lineno}: {match.group(0)}')
+    return violations
+
+
 def scan_locales(root):
     tables = {}
     for lang in ('zh_CN', 'en_US'):
@@ -129,6 +148,13 @@ def main():
         problems.append(f'Chinese wrapped in qsTr() ({len(fake)}); use I18n.t() instead:')
         problems.extend(f'  {item}' for item in fake)
 
+    unreactive = scan_unreactive_calls(root)
+    if unreactive:
+        problems.append(
+            f'I18n.t() calls without a language argument ({len(unreactive)}); '
+            'pass appSettings.language so bindings refresh on language switch:')
+        problems.extend(f'  {item}' for item in unreactive)
+
     tables = scan_locales(root)
     zh_keys, zh_values = tables['zh_CN']
     en_keys, en_values = tables['en_US']
@@ -150,16 +176,18 @@ def main():
     if cjk_values:
         problems.append(f'en_US.js values still contain Chinese: {", ".join(cjk_values)}')
 
-    qml_sources = glob.glob(os.path.join(root, 'windows', '*.qml'))
-    main_qml = os.path.join(root, 'Main.qml')
-    if os.path.exists(main_qml):
-        qml_sources.append(main_qml)
+    sources = qml_sources(root)
     used = set()
-    for source in qml_sources:
+    for source in sources:
         used.update(KEY_USAGE.findall(read(source)))
     dangling = sorted(used - set(zh_keys))
     if dangling:
         problems.append(f'QML references undefined i18n keys: {", ".join(dangling)}')
+
+    # 没人引用的 key 只会让后来者猜哪份才是真的，发现就删掉。
+    unused = sorted(set(zh_keys) - used)
+    if unused:
+        problems.append(f'Unused i18n keys ({len(unused)}, remove them): {", ".join(unused)}')
 
     if problems:
         print(f'i18n check failed ({len(problems)} issue(s)):', file=sys.stderr)

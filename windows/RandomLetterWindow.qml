@@ -8,7 +8,7 @@ Window {
     id: randomLetterWindow
     width: 500
     height: 450
-    title: I18n.t("toolRandomStr")
+    title: I18n.t("toolRandomStr", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -31,7 +31,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("toolRandomStr")
+                text: I18n.t("toolRandomStr", appSettings.language)
                 font.pixelSize: 24
                 font.bold: true
                 color: "#333"
@@ -39,7 +39,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolRandomStrDesc")
+                text: I18n.t("toolRandomStrDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666"
                 Layout.alignment: Qt.AlignHCenter
@@ -59,13 +59,13 @@ Window {
                 
                 CheckBox {
                     id: upperCheck
-                    text: I18n.t("includeUpper")
+                    text: I18n.t("includeUpper", appSettings.language)
                     checked: true
                 }
                 
                 CheckBox {
                     id: lowerCheck
-                    text: I18n.t("includeLower")
+                    text: I18n.t("includeLower", appSettings.language)
                     checked: true
                 }
             }
@@ -76,7 +76,7 @@ Window {
                 spacing: 15
                 
                 Text {
-                    text: I18n.t("randomStrLength") + ":"
+                    text: I18n.t("randomStrLength", appSettings.language) + ":"
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -100,7 +100,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("generateBtn")
+                    text: I18n.t("generateBtn", appSettings.language)
                     
                     contentItem: Text {
                         text: parent.text
@@ -142,7 +142,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("resultLabel") + ":"
+                            text: I18n.t("resultLabel", appSettings.language) + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -151,7 +151,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("copyBtn")
+                            text: I18n.t("copyBtn", appSettings.language)
                             visible: generator.result.length > 0
                             
                             contentItem: Text {
@@ -201,7 +201,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("clickToGenerate")
+                                text: I18n.t("clickToGenerate", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#999"
                                 visible: generator.result.length === 0

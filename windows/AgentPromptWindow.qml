@@ -11,7 +11,7 @@ Window {
     height: 750
     minimumWidth: 900
     minimumHeight: 600
-    title: I18n.t("toolAgentPrompt")
+    title: I18n.t("toolAgentPrompt", appSettings.language)
 
     // 右侧预览模式：normal = 普通查看（可编辑）  markdown = MD 预览（只读渲染）
     property string previewMode: "normal"
@@ -47,7 +47,7 @@ Window {
     Dialog {
         id: errorDialog
         property string text: ""
-        title: I18n.t("error")
+        title: I18n.t("error", appSettings.language)
         standardButtons: Dialog.Ok
         anchors.centerIn: parent
         modal: true
@@ -63,7 +63,7 @@ Window {
         id: createDialog
         property string parentPath: ""
         property bool isFolder: false
-        title: isFolder ? I18n.t("agentNewFolderTitle") : I18n.t("agentNewFileTitle")
+        title: isFolder ? I18n.t("agentNewFolderTitle", appSettings.language) : I18n.t("agentNewFileTitle", appSettings.language)
         standardButtons: Dialog.Ok | Dialog.Cancel
         anchors.centerIn: parent
         modal: true
@@ -73,7 +73,7 @@ Window {
             spacing: 15
             
             Text {
-                text: isFolder ? I18n.t("agentFolderName") : I18n.t("agentFileName")
+                text: isFolder ? I18n.t("agentFolderName", appSettings.language) : I18n.t("agentFileName", appSettings.language)
                 font.pixelSize: 14
                 color: "#333"
             }
@@ -105,7 +105,7 @@ Window {
         id: renameDialog
         property string oldPath: ""
         property string oldName: ""
-        title: I18n.t("agentRename")
+        title: I18n.t("agentRename", appSettings.language)
         standardButtons: Dialog.Ok | Dialog.Cancel
         anchors.centerIn: parent
         modal: true
@@ -115,7 +115,7 @@ Window {
             spacing: 15
             
             Text {
-                text: I18n.t("agentNewName")
+                text: I18n.t("agentNewName", appSettings.language)
                 font.pixelSize: 14
                 color: "#333"
             }
@@ -138,7 +138,7 @@ Window {
     // 生成提示词对话框
     Dialog {
         id: promptGeneratorDialog
-        title: I18n.t("agentPromptGenerateTitle")
+        title: I18n.t("agentPromptGenerateTitle", appSettings.language)
         anchors.centerIn: parent
         modal: true
         width: 600
@@ -149,12 +149,12 @@ Window {
 
         footer: DialogButtonBox {
             Button {
-                text: I18n.t("contextFloatCancel")
+                text: I18n.t("contextFloatCancel", appSettings.language)
                 DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
                 onClicked: promptGeneratorDialog.reject()
             }
             Button {
-                text: I18n.t("contextFloatConfirm")
+                text: I18n.t("contextFloatConfirm", appSettings.language)
                 DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
                 onClicked: promptGeneratorDialog.accept()
             }
@@ -165,7 +165,7 @@ Window {
 
             Text {
                 Layout.fillWidth: true
-                text: I18n.t("agentPromptSelectFiles")
+                text: I18n.t("agentPromptSelectFiles", appSettings.language)
                 font.pixelSize: 14
                 color: "#333"
             }
@@ -176,7 +176,7 @@ Window {
                 spacing: 10
 
                 Button {
-                    text: I18n.t("agentSelectAll")
+                    text: I18n.t("agentSelectAll", appSettings.language)
                     implicitHeight: 26
                     implicitWidth: 60
 
@@ -205,7 +205,7 @@ Window {
                 }
 
                 Button {
-                    text: I18n.t("agentDeselectAll")
+                    text: I18n.t("agentDeselectAll", appSettings.language)
                     implicitHeight: 26
                     implicitWidth: 70
 
@@ -230,7 +230,7 @@ Window {
                 Item { Layout.fillWidth: true }
 
                 Text {
-                    text: I18n.t("agentSelectedFileCount").replace("{0}", promptGeneratorDialog.selectedFiles.length)
+                    text: I18n.t("agentSelectedFileCount", appSettings.language).replace("{0}", promptGeneratorDialog.selectedFiles.length)
                     font.pixelSize: 12
                     color: "#666"
                 }
@@ -318,7 +318,7 @@ Window {
             
             Text {
                 Layout.fillWidth: true
-                text: I18n.t("agentPromptTip")
+                text: I18n.t("agentPromptTip", appSettings.language)
                 font.pixelSize: 11
                 color: "#999"
                 wrapMode: Text.Wrap
@@ -339,7 +339,7 @@ Window {
     // 生成的提示词显示对话框
     Dialog {
         id: generatedPromptDialog
-        title: I18n.t("agentGeneratedPrompt")
+        title: I18n.t("agentGeneratedPrompt", appSettings.language)
         standardButtons: Dialog.Close
         anchors.centerIn: parent
         modal: true
@@ -356,7 +356,7 @@ Window {
                 spacing: 10
                 
                 Text {
-                    text: I18n.t("agentCopyPromptHint")
+                    text: I18n.t("agentCopyPromptHint", appSettings.language)
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -364,7 +364,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("agentCopyPrompt")
+                    text: I18n.t("agentCopyPrompt", appSettings.language)
                     implicitHeight: 28
                     
                     contentItem: Text {
@@ -420,7 +420,7 @@ Window {
     // Spec 小抄对话框（只读流程说明）
     Dialog {
         id: specCheatsheetDialog
-        title: "📒  " + I18n.t("agentSpecCheatsheetTitle")
+        title: "📒  " + I18n.t("agentSpecCheatsheetTitle", appSettings.language)
         anchors.centerIn: parent
         modal: true
         width: 600
@@ -445,7 +445,7 @@ Window {
             }
 
             Button {
-                text: I18n.t("agentSpecClose")
+                text: I18n.t("agentSpecClose", appSettings.language)
                 DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
                 implicitWidth: 100
                 implicitHeight: 32
@@ -682,7 +682,7 @@ Window {
                         }
                         Text {
                             Layout.fillWidth: true
-                            text: I18n.t("agentSpecFlowTip")
+                            text: I18n.t("agentSpecFlowTip", appSettings.language)
                             font.pixelSize: 12
                             color: "#7a5b00"
                             wrapMode: Text.WordWrap
@@ -697,7 +697,7 @@ Window {
     // 初始化骨架确认对话框
     Dialog {
         id: initConfirmDialog
-        title: I18n.t("agentInitSkeletonTitle")
+        title: I18n.t("agentInitSkeletonTitle", appSettings.language)
         standardButtons: Dialog.Yes | Dialog.No
         anchors.centerIn: parent
         modal: true
@@ -709,7 +709,7 @@ Window {
             
             Text {
                 Layout.fillWidth: true
-                text: I18n.t("agentInitSkeletonDesc")
+                text: I18n.t("agentInitSkeletonDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#333"
                 wrapMode: Text.Wrap
@@ -736,7 +736,7 @@ Window {
             
             Text {
                 Layout.fillWidth: true
-                text: I18n.t("agentInitNoOverwrite")
+                text: I18n.t("agentInitNoOverwrite", appSettings.language)
                 font.pixelSize: 12
                 color: "#f57c00"
             }
@@ -750,14 +750,14 @@ Window {
         id: deleteDialog
         property string targetPath: ""
         property string targetName: ""
-        title: I18n.t("agentConfirmDelete")
+        title: I18n.t("agentConfirmDelete", appSettings.language)
         standardButtons: Dialog.Yes | Dialog.No
         anchors.centerIn: parent
         modal: true
         width: 400
         
         contentItem: Text {
-            text: I18n.t("agentDeleteQuestion").replace("{0}", deleteDialog.targetName)
+            text: I18n.t("agentDeleteQuestion", appSettings.language).replace("{0}", deleteDialog.targetName)
             font.pixelSize: 14
             color: "#333"
             wrapMode: Text.Wrap
@@ -795,7 +795,7 @@ Window {
                         spacing: 8
 
                         Text {
-                            text: "📁 " + I18n.t("agentWorkspace")
+                            text: "📁 " + I18n.t("agentWorkspace", appSettings.language)
                             font.pixelSize: 15
                             font.bold: true
                             color: "#333"
@@ -830,7 +830,7 @@ Window {
 
                         // 选择按钮（蓝色主操作）
                         Button {
-                            text: I18n.t("agentSelectFolder")
+                            text: I18n.t("agentSelectFolder", appSettings.language)
                             implicitHeight: 28
 
                             contentItem: Text {
@@ -855,7 +855,7 @@ Window {
                     // 当前路径显示
                     Text {
                         Layout.fillWidth: true
-                        text: manager.rootPath || I18n.t("agentNoFolderSelected")
+                        text: manager.rootPath || I18n.t("agentNoFolderSelected", appSettings.language)
                         font.pixelSize: 11
                         color: "#999"
                         elide: Text.ElideMiddle
@@ -935,7 +935,7 @@ Window {
                         
                         Button {
                             Layout.fillWidth: true
-                            text: I18n.t("agentAddFile")
+                            text: I18n.t("agentAddFile", appSettings.language)
                             implicitHeight: 30
 
                             contentItem: Text {
@@ -962,7 +962,7 @@ Window {
                         
                         Button {
                             Layout.fillWidth: true
-                            text: I18n.t("agentAddFolder")
+                            text: I18n.t("agentAddFolder", appSettings.language)
                             implicitHeight: 30
 
                             contentItem: Text {
@@ -991,7 +991,7 @@ Window {
                     // 初始化骨架按钮
                     Button {
                         Layout.fillWidth: true
-                        text: I18n.t("agentInitSkeleton")
+                        text: I18n.t("agentInitSkeleton", appSettings.language)
                         implicitHeight: 32
                         visible: manager.rootPath !== ""
 
@@ -1014,7 +1014,7 @@ Window {
                     // 生成提示词按钮
                     Button {
                         Layout.fillWidth: true
-                        text: I18n.t("agentGeneratePrompt")
+                        text: I18n.t("agentGeneratePrompt", appSettings.language)
                         implicitHeight: 32
                         visible: manager.rootPath !== ""
 
@@ -1098,7 +1098,7 @@ Window {
                                 }
                                 Text {
                                     anchors.centerIn: parent
-                                    text: I18n.t("agentPreviewNormal")
+                                    text: I18n.t("agentPreviewNormal", appSettings.language)
                                     font.pixelSize: 12
                                     color: previewToggle.mode === "normal" ? "#1976d2" : "#666"
                                 }
@@ -1126,7 +1126,7 @@ Window {
                                 }
                                 Text {
                                     anchors.centerIn: parent
-                                    text: I18n.t("agentPreviewMarkdown")
+                                    text: I18n.t("agentPreviewMarkdown", appSettings.language)
                                     font.pixelSize: 12
                                     color: previewToggle.mode === "markdown" ? "#1976d2" : "#666"
                                 }
@@ -1140,7 +1140,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("agentSpecCheatsheet")
+                            text: I18n.t("agentSpecCheatsheet", appSettings.language)
                             visible: manager.rootPath !== ""
                             implicitHeight: 30
 
@@ -1163,7 +1163,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("agentOpenDir")
+                            text: I18n.t("agentOpenDir", appSettings.language)
                             visible: manager.currentFilePath !== ""
                             implicitHeight: 30
 
@@ -1186,7 +1186,7 @@ Window {
                         }
 
                         Button {
-                            text: "💾 " + I18n.t("agentSave")
+                            text: "💾 " + I18n.t("agentSave", appSettings.language)
                             visible: !manager.isImageFolder && manager.currentFilePath !== ""
                             implicitHeight: 30
 
@@ -1264,7 +1264,7 @@ Window {
                 font.family: "Consolas, Monaco, monospace"
                 font.pixelSize: 14
                 wrapMode: TextArea.Wrap
-                placeholderText: I18n.t("agentEditorPickHint")
+                placeholderText: I18n.t("agentEditorPickHint", appSettings.language)
 
                 background: Rectangle {
                     color: "#fafafa"
@@ -1335,7 +1335,7 @@ Window {
                     spacing: 10
                     
                     Button {
-                        text: I18n.t("agentPasteFromClipboard")
+                        text: I18n.t("agentPasteFromClipboard", appSettings.language)
                         implicitHeight: 32
 
                         contentItem: Text {
@@ -1355,7 +1355,7 @@ Window {
                     }
                     
                     Text {
-                        text: I18n.t("agentOrDropImage")
+                        text: I18n.t("agentOrDropImage", appSettings.language)
                         font.pixelSize: 12
                         color: "#999"
                     }
@@ -1363,7 +1363,7 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Text {
-                        text: I18n.t("agentImageCount").replace("{0}", manager.currentImages.length)
+                        text: I18n.t("agentImageCount", appSettings.language).replace("{0}", manager.currentImages.length)
                         font.pixelSize: 12
                         color: "#666"
                     }
@@ -1392,7 +1392,7 @@ Window {
                     // 空状态
                     Text {
                         anchors.centerIn: parent
-                        text: "📷\n\n" + I18n.t("agentDropImageHint")
+                        text: "📷\n\n" + I18n.t("agentDropImageHint", appSettings.language)
                         font.pixelSize: 14
                         color: "#999"
                         horizontalAlignment: Text.AlignHCenter
@@ -1472,7 +1472,7 @@ Window {
         property bool isDir: false
         
         MenuItem {
-            text: I18n.t("agentNewFileTitle")
+            text: I18n.t("agentNewFileTitle", appSettings.language)
             visible: treeContextMenu.isDir
             height: visible ? implicitHeight : 0
             onTriggered: {
@@ -1483,7 +1483,7 @@ Window {
         }
         
         MenuItem {
-            text: I18n.t("agentNewFolderTitle")
+            text: I18n.t("agentNewFolderTitle", appSettings.language)
             visible: treeContextMenu.isDir
             height: visible ? implicitHeight : 0
             onTriggered: {
@@ -1499,7 +1499,7 @@ Window {
         }
         
         MenuItem {
-            text: I18n.t("agentRename")
+            text: I18n.t("agentRename", appSettings.language)
             onTriggered: {
                 renameDialog.oldPath = treeContextMenu.targetPath
                 renameDialog.oldName = treeContextMenu.targetName
@@ -1508,7 +1508,7 @@ Window {
         }
         
         MenuItem {
-            text: I18n.t("agentDelete")
+            text: I18n.t("agentDelete", appSettings.language)
             onTriggered: {
                 deleteDialog.targetPath = treeContextMenu.targetPath
                 deleteDialog.targetName = treeContextMenu.targetName
@@ -1519,7 +1519,7 @@ Window {
         MenuSeparator {}
         
         MenuItem {
-            text: I18n.t("agentOpenInExplorer")
+            text: I18n.t("agentOpenInExplorer", appSettings.language)
             onTriggered: manager.openInExplorer(treeContextMenu.targetPath)
         }
     }
@@ -1530,26 +1530,26 @@ Window {
         property string imagePath: ""
         
         MenuItem {
-            text: I18n.t("agentCopyAbsPath")
+            text: I18n.t("agentCopyAbsPath", appSettings.language)
             onTriggered: manager.copyToClipboard(manager.getAbsolutePath(imageContextMenu.imagePath))
         }
         
         MenuItem {
-            text: I18n.t("agentCopyRelPath")
+            text: I18n.t("agentCopyRelPath", appSettings.language)
             onTriggered: manager.copyToClipboard(manager.getRelativePath(imageContextMenu.imagePath))
         }
         
         MenuSeparator {}
         
         MenuItem {
-            text: I18n.t("agentOpenInExplorer")
+            text: I18n.t("agentOpenInExplorer", appSettings.language)
             onTriggered: manager.openInExplorer(imageContextMenu.imagePath)
         }
         
         MenuSeparator {}
         
         MenuItem {
-            text: I18n.t("agentDelete")
+            text: I18n.t("agentDelete", appSettings.language)
             onTriggered: manager.deleteImage(imageContextMenu.imagePath)
         }
     }

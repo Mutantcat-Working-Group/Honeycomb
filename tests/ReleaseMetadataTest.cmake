@@ -52,7 +52,7 @@ if(NOT main_source MATCHES "setContextProperty\\(\"appVersion\", QStringLiteral\
     message(FATAL_ERROR "main.cpp must expose appVersion from HONEYCOMB_VERSION")
 endif()
 
-if(NOT about_source MATCHES "I18n\\.t\\(\"aboutVersion\"\\)\\.replace\\(\"\\{0\\}\", appVersion\\)")
+if(NOT about_source MATCHES "I18n\\.t\\(\"aboutVersion\", appSettings\\.language\\)\\.replace\\(\"\\{0\\}\", appVersion\\)")
     message(FATAL_ERROR "About window must substitute appVersion into the version label")
 endif()
 

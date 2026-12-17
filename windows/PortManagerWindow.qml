@@ -10,7 +10,7 @@ Window {
     height: 660
     minimumWidth: 780
     minimumHeight: 540
-    title: I18n.t("toolPortManager")
+    title: I18n.t("toolPortManager", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -52,21 +52,21 @@ Window {
             anchors.margins: 25
             spacing: 16
 
-            Text { text: I18n.t("toolPortManager"); font.pixelSize: 22; font.bold: true; color: "#333"; Layout.alignment: Qt.AlignHCenter }
-            Text { text: I18n.t("toolPortManagerDesc"); font.pixelSize: 13; color: "#666"; Layout.alignment: Qt.AlignHCenter }
+            Text { text: I18n.t("toolPortManager", appSettings.language); font.pixelSize: 22; font.bold: true; color: "#333"; Layout.alignment: Qt.AlignHCenter }
+            Text { text: I18n.t("toolPortManagerDesc", appSettings.language); font.pixelSize: 13; color: "#666"; Layout.alignment: Qt.AlignHCenter }
 
             RowLayout {
                 Layout.fillWidth: true
                 TextField {
                     id: portInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("portInputPlaceholder")
+                    placeholderText: I18n.t("portInputPlaceholder", appSettings.language)
                     selectByMouse: true
                     inputMethodHints: Qt.ImhDigitsOnly
                     onTextChanged: refreshVisiblePorts()
                 }
                 Button {
-                    text: I18n.t("refreshBtn")
+                    text: I18n.t("refreshBtn", appSettings.language)
                     Layout.preferredWidth: 86
                     Layout.preferredHeight: 36
                     onClicked: processTool.refreshPorts()
@@ -74,7 +74,7 @@ Window {
                     contentItem: Text { text: parent.text; color: "white"; font.pixelSize: 13; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                 }
                 Button {
-                    text: I18n.t("killPort")
+                    text: I18n.t("killPort", appSettings.language)
                     Layout.preferredWidth: 100
                     Layout.preferredHeight: 36
                     enabled: targetPort > 0
@@ -107,11 +107,11 @@ Window {
                             anchors.leftMargin: 12
                             anchors.rightMargin: 12
                             spacing: 12
-                            Text { text: I18n.t("portLabel"); Layout.preferredWidth: 80; color: "white"; font.bold: true }
+                            Text { text: I18n.t("portLabel", appSettings.language); Layout.preferredWidth: 80; color: "white"; font.bold: true }
                             Text { text: "PID"; Layout.preferredWidth: 80; color: "white"; font.bold: true }
-                            Text { text: I18n.t("processName"); Layout.fillWidth: true; color: "white"; font.bold: true }
-                            Text { text: I18n.t("listenAddress"); Layout.preferredWidth: 180; color: "white"; font.bold: true }
-                            Text { text: I18n.t("operation"); Layout.preferredWidth: 100; color: "white"; font.bold: true; horizontalAlignment: Text.AlignHCenter }
+                            Text { text: I18n.t("processName", appSettings.language); Layout.fillWidth: true; color: "white"; font.bold: true }
+                            Text { text: I18n.t("listenAddress", appSettings.language); Layout.preferredWidth: 180; color: "white"; font.bold: true }
+                            Text { text: I18n.t("operation", appSettings.language); Layout.preferredWidth: 100; color: "white"; font.bold: true; horizontalAlignment: Text.AlignHCenter }
                         }
                     }
 
@@ -141,7 +141,7 @@ Window {
                                 Text { text: modelData.command; Layout.fillWidth: true; color: "#333"; elide: Text.ElideMiddle; font.family: "Consolas, Monaco, monospace" }
                                 Text { text: modelData.address; Layout.preferredWidth: 180; color: "#666"; elide: Text.ElideMiddle }
                                 Button {
-                                    text: I18n.t("killProcess")
+                                    text: I18n.t("killProcess", appSettings.language)
                                     Layout.preferredWidth: 88
                                     Layout.preferredHeight: 30
                                     onClicked: processTool.killProcess(modelData.pid)

@@ -10,7 +10,7 @@ Window {
     height: 520
     minimumWidth: 500
     minimumHeight: 450
-    title: I18n.t("toolColorPicker")
+    title: I18n.t("toolColorPicker", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -44,14 +44,14 @@ Window {
                 spacing: 5
                 
                 Text {
-                    text: I18n.t("toolColorPicker")
+                    text: I18n.t("toolColorPicker", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 Text {
-                    text: I18n.t("toolColorPickerDesc")
+                    text: I18n.t("toolColorPickerDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -116,7 +116,7 @@ Window {
                     
                     // 按钮
                     Button {
-                        text: isPicking ? I18n.t("stopPicking") : I18n.t("startPicking")
+                        text: isPicking ? I18n.t("stopPicking", appSettings.language) : I18n.t("startPicking", appSettings.language)
                         Layout.fillWidth: true
                         Layout.preferredHeight: 38
                         onClicked: {
@@ -166,7 +166,7 @@ Window {
                             spacing: 12
                             
                             Text {
-                                text: I18n.t("colorHex")
+                                text: I18n.t("colorHex", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#333"
@@ -194,12 +194,12 @@ Window {
                             }
                             
                             Button {
-                                text: I18n.t("copy")
+                                text: I18n.t("copy", appSettings.language)
                                 Layout.preferredWidth: 65
                                 Layout.preferredHeight: 36
                                 onClicked: {
                                     copyToClipboard(pickedColor.toString().toUpperCase())
-                                    text = I18n.t("copied")
+                                    text = I18n.t("copied", appSettings.language)
                                     copyTimer1.start()
                                 }
                                 background: Rectangle {
@@ -219,7 +219,7 @@ Window {
                                 Timer {
                                     id: copyTimer1
                                     interval: 1500
-                                    onTriggered: parent.text = I18n.t("copy")
+                                    onTriggered: parent.text = I18n.t("copy", appSettings.language)
                                 }
                             }
                         }
@@ -241,7 +241,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("colorRGB")
+                                text: I18n.t("colorRGB", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#333"
@@ -347,7 +347,7 @@ Window {
                                 Item { Layout.fillWidth: true }
                                 
                                 Button {
-                                    text: I18n.t("copy")
+                                    text: I18n.t("copy", appSettings.language)
                                     Layout.preferredWidth: 65
                                     Layout.preferredHeight: 36
                                     onClicked: {
@@ -355,7 +355,7 @@ Window {
                                                       Math.round(pickedColor.g * 255) + ", " + 
                                                       Math.round(pickedColor.b * 255) + ")"
                                         copyToClipboard(rgbText)
-                                        text = I18n.t("copied")
+                                        text = I18n.t("copied", appSettings.language)
                                         copyTimer2.start()
                                     }
                                     background: Rectangle {
@@ -374,7 +374,7 @@ Window {
                                     Timer {
                                         id: copyTimer2
                                         interval: 1500
-                                        onTriggered: parent.text = I18n.t("copy")
+                                        onTriggered: parent.text = I18n.t("copy", appSettings.language)
                                     }
                                 }
                             }

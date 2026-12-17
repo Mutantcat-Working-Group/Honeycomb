@@ -9,7 +9,7 @@ Window {
     height: 700
     minimumWidth: 800
     minimumHeight: 550
-    title: I18n.t("toolKerasLayer")
+    title: I18n.t("toolKerasLayer", appSettings.language)
     flags: Qt.Window
 
     // 分类数据
@@ -206,7 +206,7 @@ Window {
                 spacing: 16
 
                 Text {
-                    text: I18n.t("toolKerasLayer")
+                    text: I18n.t("toolKerasLayer", appSettings.language)
                     font.pixelSize: 20
                     font.bold: true
                     color: "#333"
@@ -242,7 +242,7 @@ Window {
 
                             Text {
                                 anchors.fill: parent
-                                text: I18n.t("kerasSearchPlaceholder")
+                                text: I18n.t("kerasSearchPlaceholder", appSettings.language)
                                 color: "#999"
                                 font.pixelSize: 13
                                 visible: !parent.text && !parent.activeFocus
@@ -304,14 +304,14 @@ Window {
                                 anchors.rightMargin: 12
 
                                 Text {
-                                    text: I18n.t("nnLayerName")
+                                    text: I18n.t("nnLayerName", appSettings.language)
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: "#666"
                                     Layout.preferredWidth: 120
                                 }
                                 Text {
-                                    text: I18n.t("mlCategory")
+                                    text: I18n.t("mlCategory", appSettings.language)
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: "#666"
@@ -396,7 +396,7 @@ Window {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("kerasLayerCount").replace("{0}", filteredLayers.length)
+                                text: I18n.t("kerasLayerCount", appSettings.language).replace("{0}", filteredLayers.length)
                                 font.pixelSize: 12
                                 color: "#888"
                             }
@@ -435,7 +435,7 @@ Window {
 
                                 Text {
                                     anchors.horizontalCenter: parent.horizontalCenter
-                                    text: I18n.t("kerasSelectLayer")
+                                    text: I18n.t("kerasSelectLayer", appSettings.language)
                                     font.pixelSize: 14
                                     color: "#888"
                                 }
@@ -481,7 +481,7 @@ Window {
                                 Item { Layout.fillWidth: true }
 
                                 Button {
-                                    text: I18n.t("nnViewDocs")
+                                    text: I18n.t("nnViewDocs", appSettings.language)
                                     font.pixelSize: 12
                                     onClicked: {
                                         if (selectedLayerIndex >= 0 && selectedLayerIndex < filteredLayers.length) {
@@ -518,7 +518,7 @@ Window {
                                 spacing: 8
 
                                 Text {
-                                    text: I18n.t("nnUsage")
+                                    text: I18n.t("nnUsage", appSettings.language)
                                     font.pixelSize: 14
                                     font.bold: true
                                     color: "#333"
@@ -556,7 +556,7 @@ Window {
                                         }
 
                                         ToolTip.visible: containsMouse
-                                        ToolTip.text: I18n.t("mlClickToCopy")
+                                        ToolTip.text: I18n.t("mlClickToCopy", appSettings.language)
                                         ToolTip.delay: 500
                                     }
                                 }
@@ -568,7 +568,7 @@ Window {
                                 spacing: 8
 
                                 Text {
-                                    text: I18n.t("nnExample")
+                                    text: I18n.t("nnExample", appSettings.language)
                                     font.pixelSize: 14
                                     font.bold: true
                                     color: "#333"
@@ -606,7 +606,7 @@ Window {
                                         }
 
                                         ToolTip.visible: containsMouse
-                                        ToolTip.text: I18n.t("mlClickToCopy")
+                                        ToolTip.text: I18n.t("mlClickToCopy", appSettings.language)
                                         ToolTip.delay: 500
                                     }
                                 }
@@ -618,7 +618,7 @@ Window {
                                 spacing: 8
 
                                 Text {
-                                    text: I18n.t("nnQuickRef")
+                                    text: I18n.t("nnQuickRef", appSettings.language)
                                     font.pixelSize: 14
                                     font.bold: true
                                     color: "#333"
@@ -641,7 +641,7 @@ Window {
 
                                         Text {
                                             width: parent.width
-                                            text: I18n.t("nnModulePath") + ": tf.keras.layers." + (selectedLayerIndex >= 0 && selectedLayerIndex < filteredLayers.length ? filteredLayers[selectedLayerIndex].name : "")
+                                            text: I18n.t("nnModulePath", appSettings.language) + ": tf.keras.layers." + (selectedLayerIndex >= 0 && selectedLayerIndex < filteredLayers.length ? filteredLayers[selectedLayerIndex].name : "")
                                             font.pixelSize: 12
                                             color: "#6d4c41"
                                             wrapMode: Text.Wrap
@@ -649,7 +649,7 @@ Window {
 
                                         Text {
                                             width: parent.width
-                                            text: I18n.t("nnImportMethod") + ": from tensorflow.keras.layers import " + (selectedLayerIndex >= 0 && selectedLayerIndex < filteredLayers.length ? filteredLayers[selectedLayerIndex].name : "")
+                                            text: I18n.t("nnImportMethod", appSettings.language) + ": from tensorflow.keras.layers import " + (selectedLayerIndex >= 0 && selectedLayerIndex < filteredLayers.length ? filteredLayers[selectedLayerIndex].name : "")
                                             font.pixelSize: 12
                                             color: "#6d4c41"
                                             wrapMode: Text.Wrap

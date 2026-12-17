@@ -7,7 +7,7 @@ Window {
     id: riscvWindow
     width: 1100
     height: 700
-    title: I18n.t("riscvRefTitle")
+    title: I18n.t("riscvRefTitle", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -360,7 +360,7 @@ Window {
                     spacing: 5
                     
                     Text {
-                        text: I18n.t("riscvList")
+                        text: I18n.t("riscvList", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -445,7 +445,7 @@ Window {
                     spacing: 15
                     
                     Text {
-                        text: I18n.t("riscvRefTitle")
+                        text: I18n.t("riscvRefTitle", appSettings.language)
                         font.pixelSize: 22
                         font.bold: true
                         color: "#333333"
@@ -507,7 +507,7 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: I18n.t("riscvColInstruction")
+                                        text: I18n.t("riscvColInstruction", appSettings.language)
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#ffffff"
@@ -522,7 +522,7 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: I18n.t("riscvColFormat")
+                                        text: I18n.t("riscvColFormat", appSettings.language)
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#ffffff"
@@ -537,7 +537,7 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: I18n.t("asmRefColDesc")
+                                        text: I18n.t("asmRefColDesc", appSettings.language)
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#ffffff"

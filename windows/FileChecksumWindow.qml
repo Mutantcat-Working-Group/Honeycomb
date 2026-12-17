@@ -10,7 +10,7 @@ Window {
     height: 680
     minimumWidth: 760
     minimumHeight: 560
-    title: I18n.t("toolFileChecksum")
+    title: I18n.t("toolFileChecksum", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -83,14 +83,14 @@ Window {
                 spacing: 5
 
                 Text {
-                    text: I18n.t("toolFileChecksum")
+                    text: I18n.t("toolFileChecksum", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                 }
 
                 Text {
-                    text: I18n.t("toolFileChecksumDesc")
+                    text: I18n.t("toolFileChecksumDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -107,7 +107,7 @@ Window {
                 spacing: 10
 
                 Text {
-                    text: I18n.t("filePath")
+                    text: I18n.t("filePath", appSettings.language)
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -130,8 +130,8 @@ Window {
                             anchors.fill: parent
                             anchors.margins: 1
                             placeholderText: checksumDropArea.containsDrag
-                                             ? I18n.t("fileChecksumDropTip")
-                                             : I18n.t("filePathPlaceholder")
+                                             ? I18n.t("fileChecksumDropTip", appSettings.language)
+                                             : I18n.t("filePathPlaceholder", appSettings.language)
                             font.pixelSize: 14
                             selectByMouse: true
                             onTextChanged: fileTool.filePath = text
@@ -150,7 +150,7 @@ Window {
                     }
 
                     Button {
-                        text: I18n.t("calculateBtn")
+                        text: I18n.t("calculateBtn", appSettings.language)
                         Layout.preferredWidth: 90
                         Layout.preferredHeight: 38
                         onClicked: fileTool.calculateAllHashes()
@@ -170,7 +170,7 @@ Window {
                     }
 
                     Button {
-                        text: I18n.t("clearBtn")
+                        text: I18n.t("clearBtn", appSettings.language)
                         Layout.preferredWidth: 80
                         Layout.preferredHeight: 38
                         onClicked: {
@@ -222,7 +222,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("fileChecksumResult")
+                            text: I18n.t("fileChecksumResult", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -231,7 +231,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("copyAll")
+                            text: I18n.t("copyAll", appSettings.language)
                             enabled: fileTool.md5.length > 0
                             onClicked: copyAllHashes()
 
@@ -284,7 +284,7 @@ Window {
 
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess")
+            text: I18n.t("copySuccess", appSettings.language)
             font.pixelSize: 13
             color: "white"
         }
@@ -338,7 +338,7 @@ Window {
                 color: "#495057"
                 selectByMouse: true
                 wrapMode: TextArea.NoWrap
-                placeholderText: I18n.t("fileChecksumPending")
+                placeholderText: I18n.t("fileChecksumPending", appSettings.language)
                 background: null
             }
 
@@ -353,7 +353,7 @@ Window {
                     id: compareInput
                     Layout.fillWidth: true
                     Layout.preferredHeight: 30
-                    placeholderText: I18n.t("fileChecksumComparePlaceholder")
+                    placeholderText: I18n.t("fileChecksumComparePlaceholder", appSettings.language)
                     font.pixelSize: 12
                     selectByMouse: true
                 }
@@ -361,17 +361,17 @@ Window {
                 Text {
                     Layout.fillWidth: true
                     text: compareInput.text.trim().length === 0
-                          ? I18n.t("fileChecksumCompareTip")
+                          ? I18n.t("fileChecksumCompareTip", appSettings.language)
                           : (compareInput.text.trim().toLowerCase() === hashRow.hashValue.toLowerCase()
-                             ? I18n.t("fileChecksumMatch")
-                             : I18n.t("fileChecksumMismatch"))
+                             ? I18n.t("fileChecksumMatch", appSettings.language)
+                             : I18n.t("fileChecksumMismatch", appSettings.language))
                     font.pixelSize: 12
                     color: compareInput.text.trim().length === 0 ? "#888" : (compareInput.text.trim().toLowerCase() === hashRow.hashValue.toLowerCase() ? "#2e7d32" : "#c62828")
                 }
             }
 
             Button {
-                text: I18n.t("copyBtn")
+                text: I18n.t("copyBtn", appSettings.language)
                 enabled: hashRow.hashValue.length > 0
                 Layout.preferredWidth: 70
                 Layout.preferredHeight: 32

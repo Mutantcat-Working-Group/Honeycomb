@@ -9,7 +9,7 @@ Window {
     height: 720
     minimumWidth: 820
     minimumHeight: 600
-    title: I18n.t("toolDocker")
+    title: I18n.t("toolDocker", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -134,14 +134,14 @@ Window {
             spacing: 14
 
             Text {
-                text: I18n.t("toolDocker")
+                text: I18n.t("toolDocker", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#1a1a1a"
                 Layout.alignment: Qt.AlignHCenter
             }
             Text {
-                text: I18n.t("toolDockerDesc")
+                text: I18n.t("toolDockerDesc", appSettings.language)
                 font.pixelSize: 13
                 color: "#777"
                 Layout.alignment: Qt.AlignHCenter
@@ -152,8 +152,8 @@ Window {
             TabBar {
                 id: tabs
                 Layout.fillWidth: true
-                TabButton { text: I18n.t("toolDockerCheatsheet") }
-                TabButton { text: I18n.t("toolDockerCompose") }
+                TabButton { text: I18n.t("toolDockerCheatsheet", appSettings.language) }
+                TabButton { text: I18n.t("toolDockerCompose", appSettings.language) }
             }
 
             StackLayout {
@@ -247,7 +247,7 @@ Window {
                                         id: copyBtn
                                         anchors.right: parent.right
                                         anchors.verticalCenter: parent.verticalCenter
-                                        text: I18n.t("copyBtn")
+                                        text: I18n.t("copyBtn", appSettings.language)
                                         width: 72
                                         height: 30
                                         onClicked: copyToClipboard(modelData[1])
@@ -291,14 +291,14 @@ Window {
                             RowLayout {
                                 Layout.fillWidth: true
                                 Text {
-                                    text: I18n.t("dockerInput")
+                                    text: I18n.t("dockerInput", appSettings.language)
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: "#546e7a"
                                 }
                                 Item { Layout.fillWidth: true }
                                 Text {
-                                    text: dockerInput.text.length + " " + I18n.t("charUnit")
+                                    text: dockerInput.text.length + " " + I18n.t("charUnit", appSettings.language)
                                     font.pixelSize: 11
                                     color: "#90a4ae"
                                     font.family: "Consolas, Monaco, monospace"
@@ -368,7 +368,7 @@ Window {
                             }
 
                             Button {
-                                text: I18n.t("copyBtn")
+                                text: I18n.t("copyBtn", appSettings.language)
                                 Layout.preferredWidth: 110
                                 Layout.preferredHeight: 34
                                 enabled: dockerOutput.text.length > 0
@@ -399,14 +399,14 @@ Window {
                             RowLayout {
                                 Layout.fillWidth: true
                                 Text {
-                                    text: I18n.t("dockerOutput")
+                                    text: I18n.t("dockerOutput", appSettings.language)
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: "#546e7a"
                                 }
                                 Item { Layout.fillWidth: true }
                                 Text {
-                                    text: dockerOutput.text.length + " " + I18n.t("charUnit")
+                                    text: dockerOutput.text.length + " " + I18n.t("charUnit", appSettings.language)
                                     font.pixelSize: 11
                                     color: "#90a4ae"
                                     font.family: "Consolas, Monaco, monospace"
@@ -450,7 +450,7 @@ Window {
         id: copyFeedback
         width: 150; height: 36; radius: 18; color: "#333"; opacity: 0
         anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom; anchors.bottomMargin: 25
-        Text { anchors.centerIn: parent; text: I18n.t("copySuccess"); color: "white"; font.pixelSize: 12 }
+        Text { anchors.centerIn: parent; text: I18n.t("copySuccess", appSettings.language); color: "white"; font.pixelSize: 12 }
         function show() { opacity = 0.9; feedbackTimer.restart() }
         Timer { id: feedbackTimer; interval: 1500; onTriggered: copyFeedback.opacity = 0 }
     }

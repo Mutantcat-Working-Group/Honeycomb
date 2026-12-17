@@ -9,7 +9,7 @@ Window {
     height: 700
     minimumWidth: 800
     minimumHeight: 600
-    title: I18n.t("toolAiTextReducer")
+    title: I18n.t("toolAiTextReducer", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -108,7 +108,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess")
+            text: I18n.t("copySuccess", appSettings.language)
             color: "white"
             font.pixelSize: 14
         }
@@ -146,14 +146,14 @@ Window {
                     anchors.rightMargin: 20
                     
                     Text {
-                        text: I18n.t("aiReducerTitle")
+                        text: I18n.t("aiReducerTitle", appSettings.language)
                         font.pixelSize: 18
                         font.bold: true
                         color: "#333"
                     }
                     
                     Text {
-                        text: I18n.t("aiReducerDesc")
+                        text: I18n.t("aiReducerDesc", appSettings.language)
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -180,7 +180,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("aiReducerOriginal")
+                            text: I18n.t("aiReducerOriginal", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -189,7 +189,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: countChars(originalInput.text) + " " + I18n.t("chars")
+                            text: countChars(originalInput.text) + " " + I18n.t("chars", appSettings.language)
                             font.pixelSize: 12
                             color: "#999"
                         }
@@ -213,7 +213,7 @@ Window {
                             
                             TextArea.flickable: TextArea {
                                 id: originalInput
-                                placeholderText: I18n.t("aiReducerPlaceholder")
+                                placeholderText: I18n.t("aiReducerPlaceholder", appSettings.language)
                                 font.pixelSize: 14
                                 font.family: "Microsoft YaHei, Consolas"
                                 wrapMode: TextArea.Wrap
@@ -236,7 +236,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("clear")
+                    text: I18n.t("clear", appSettings.language)
                     Layout.preferredWidth: 80
                     Layout.preferredHeight: 36
                     onClicked: clearAll()
@@ -257,7 +257,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("aiReducerConfirm")
+                    text: I18n.t("aiReducerConfirm", appSettings.language)
                     Layout.preferredWidth: 100
                     Layout.preferredHeight: 36
                     enabled: originalInput.text.trim().length > 0
@@ -300,14 +300,14 @@ Window {
                     anchors.rightMargin: 20
                     
                     Text {
-                        text: I18n.t("aiReducerCompare")
+                        text: I18n.t("aiReducerCompare", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333"
                     }
                     
                     Text {
-                        text: I18n.t("aiReducerParagraphs") + " " + paragraphModel.count + " " + I18n.t("aiReducerParagraphUnit")
+                        text: I18n.t("aiReducerParagraphs", appSettings.language) + " " + paragraphModel.count + " " + I18n.t("aiReducerParagraphUnit", appSettings.language)
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -315,7 +315,7 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Button {
-                        text: I18n.t("aiReducerBack")
+                        text: I18n.t("aiReducerBack", appSettings.language)
                         Layout.preferredWidth: 80
                         Layout.preferredHeight: 32
                         onClicked: backToInput()
@@ -336,7 +336,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("aiReducerCopyResult")
+                        text: I18n.t("aiReducerCopyResult", appSettings.language)
                         Layout.preferredWidth: 90
                         Layout.preferredHeight: 32
                         onClicked: copyAllRewritten()
@@ -398,7 +398,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("aiReducerOriginalCol")
+                                text: I18n.t("aiReducerOriginalCol", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#555"
@@ -418,7 +418,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("aiReducerRewrittenCol")
+                                text: I18n.t("aiReducerRewrittenCol", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#555"
@@ -508,7 +508,7 @@ Window {
                                     // 字数统计
                                     Text {
                                         Layout.alignment: Qt.AlignRight
-                                        text: countChars(model.originalText) + " " + I18n.t("chars")
+                                        text: countChars(model.originalText) + " " + I18n.t("chars", appSettings.language)
                                         font.pixelSize: 11
                                         color: "#999"
                                     }
@@ -555,7 +555,7 @@ Window {
                                         }
                                         
                                         Text {
-                                            text: model.rewrittenText && model.rewrittenText.trim().length > 0 ? I18n.t("aiReducerEdited") : I18n.t("aiReducerPending")
+                                            text: model.rewrittenText && model.rewrittenText.trim().length > 0 ? I18n.t("aiReducerEdited", appSettings.language) : I18n.t("aiReducerPending", appSettings.language)
                                             font.pixelSize: 10
                                             color: model.rewrittenText && model.rewrittenText.trim().length > 0 ? "#4caf50" : "#999"
                                         }
@@ -569,7 +569,7 @@ Window {
                                         
                                         TextArea {
                                             id: rewrittenContent
-                                            placeholderText: I18n.t("aiReducerRewritePlaceholder")
+                                            placeholderText: I18n.t("aiReducerRewritePlaceholder", appSettings.language)
                                             font.pixelSize: 13
                                             font.family: "Microsoft YaHei, Consolas"
                                             wrapMode: TextArea.Wrap
@@ -591,7 +591,7 @@ Window {
                                     // 字数统计
                                     Text {
                                         Layout.alignment: Qt.AlignRight
-                                        text: countChars(model.rewrittenText) + " " + I18n.t("chars")
+                                        text: countChars(model.rewrittenText) + " " + I18n.t("chars", appSettings.language)
                                         font.pixelSize: 11
                                         color: model.rewrittenText && model.rewrittenText.trim().length > 0 ? "#4caf50" : "#999"
                                     }

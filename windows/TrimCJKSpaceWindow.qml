@@ -9,7 +9,7 @@ Window {
     height: 600
     minimumWidth: 700
     minimumHeight: 450
-    title: I18n.t("toolTrimCJKSpace")
+    title: I18n.t("toolTrimCJKSpace", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -53,7 +53,7 @@ Window {
             outputArea.selectAll()
             outputArea.copy()
             outputArea.deselect()
-            copyBtn.text = I18n.t("copied")
+            copyBtn.text = I18n.t("copied", appSettings.language)
             copyTimer.start()
         }
     }
@@ -75,7 +75,7 @@ Window {
     Timer {
         id: copyTimer
         interval: 1500
-        onTriggered: copyBtn.text = I18n.t("copyResult")
+        onTriggered: copyBtn.text = I18n.t("copyResult", appSettings.language)
     }
     
     Rectangle {
@@ -95,13 +95,13 @@ Window {
                 Column {
                     spacing: 5
                     Text {
-                        text: I18n.t("toolTrimCJKSpace")
+                        text: I18n.t("toolTrimCJKSpace", appSettings.language)
                         font.pixelSize: 22
                         font.bold: true
                         color: "#333"
                     }
                     Text {
-                        text: I18n.t("toolTrimCJKSpaceDesc")
+                        text: I18n.t("toolTrimCJKSpaceDesc", appSettings.language)
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -114,7 +114,7 @@ Window {
                     spacing: 10
                     
                     Button {
-                        text: I18n.t("trimCJKAll")
+                        text: I18n.t("trimCJKAll", appSettings.language)
                         width: 90
                         height: 32
                         onClicked: trimMode = 0
@@ -132,7 +132,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("trimCJKEnglish")
+                        text: I18n.t("trimCJKEnglish", appSettings.language)
                         width: 90
                         height: 32
                         onClicked: trimMode = 1
@@ -150,7 +150,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("trimCJKDigit")
+                        text: I18n.t("trimCJKDigit", appSettings.language)
                         width: 90
                         height: 32
                         onClicked: trimMode = 2
@@ -193,7 +193,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("inputText")
+                            text: I18n.t("inputText", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -202,7 +202,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: I18n.t("charCount") + ": " + inputArea.length
+                            text: I18n.t("charCount", appSettings.language) + ": " + inputArea.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -227,7 +227,7 @@ Window {
                             
                             TextArea.flickable: TextArea {
                                 id: inputArea
-                                placeholderText: I18n.t("inputPlaceholder")
+                                placeholderText: I18n.t("inputPlaceholder", appSettings.language)
                                 font.pixelSize: 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -247,7 +247,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("clearInput")
+                            text: I18n.t("clearInput", appSettings.language)
                             width: 70
                             height: 32
                             onClicked: {
@@ -296,11 +296,11 @@ Window {
                         }
                         
                         ToolTip.visible: hovered
-                        ToolTip.text: I18n.t("clickToProcess")
+                        ToolTip.text: I18n.t("clickToProcess", appSettings.language)
                     }
                     
                     Text {
-                        text: I18n.t("clickToProcess")
+                        text: I18n.t("clickToProcess", appSettings.language)
                         font.pixelSize: 11
                         color: "#888"
                         Layout.alignment: Qt.AlignHCenter
@@ -318,7 +318,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("outputResult")
+                            text: I18n.t("outputResult", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -327,7 +327,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: I18n.t("charCount") + ": " + outputArea.length
+                            text: I18n.t("charCount", appSettings.language) + ": " + outputArea.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -357,7 +357,7 @@ Window {
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
                                 selectByMouse: true
-                                placeholderText: I18n.t("outputPlaceholder")
+                                placeholderText: I18n.t("outputPlaceholder", appSettings.language)
                                 
                                 background: null
                             }
@@ -374,7 +374,7 @@ Window {
                         
                         Button {
                             id: copyBtn
-                            text: I18n.t("copyResult")
+                            text: I18n.t("copyResult", appSettings.language)
                             width: 90
                             height: 32
                             enabled: outputArea.length > 0
@@ -408,7 +408,7 @@ Window {
                     anchors.rightMargin: 15
                     
                     Text {
-                        text: I18n.t("trimCJKSpaceCount") + ": " + countSeparatorSpaces(inputArea.text)
+                        text: I18n.t("trimCJKSpaceCount", appSettings.language) + ": " + countSeparatorSpaces(inputArea.text)
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -416,10 +416,10 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Text {
-                        text: I18n.t("currentMode") + ": " + 
-                              (trimMode === 0 ? I18n.t("trimCJKAll") :
-                               trimMode === 1 ? I18n.t("trimCJKEnglish") :
-                                               I18n.t("trimCJKDigit"))
+                        text: I18n.t("currentMode", appSettings.language) + ": " + 
+                              (trimMode === 0 ? I18n.t("trimCJKAll", appSettings.language) :
+                               trimMode === 1 ? I18n.t("trimCJKEnglish", appSettings.language) :
+                                               I18n.t("trimCJKDigit", appSettings.language))
                         font.pixelSize: 13
                         color: "#666"
                     }

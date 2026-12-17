@@ -9,7 +9,7 @@ Window {
     height: 550
     minimumWidth: 500
     minimumHeight: 400
-    title: I18n.t("toolHelp")
+    title: I18n.t("toolHelp", appSettings.language)
     
     Rectangle {
         anchors.fill: parent
@@ -45,7 +45,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: I18n.t("helpWelcome")
+                            text: I18n.t("helpWelcome", appSettings.language)
                             font.pixelSize: 18
                             font.bold: true
                             color: "#333"
@@ -53,7 +53,7 @@ Window {
                         
                         Text {
                             Layout.fillWidth: true
-                            text: I18n.t("helpWelcomeDesc")
+                            text: I18n.t("helpWelcomeDesc", appSettings.language)
                             font.pixelSize: 14
                             color: "#666"
                             wrapMode: Text.Wrap
@@ -80,7 +80,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: I18n.t("helpBasic")
+                            text: I18n.t("helpBasic", appSettings.language)
                             font.pixelSize: 16
                             font.bold: true
                             color: "#333"
@@ -92,7 +92,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpBasic1")
+                                text: I18n.t("helpBasic1", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -100,7 +100,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpBasic2")
+                                text: I18n.t("helpBasic2", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -108,7 +108,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpBasic3")
+                                text: I18n.t("helpBasic3", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -116,7 +116,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpBasic4")
+                                text: I18n.t("helpBasic4", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -124,7 +124,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpBasic5")
+                                text: I18n.t("helpBasic5", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -151,7 +151,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: I18n.t("helpCategory")
+                            text: I18n.t("helpCategory", appSettings.language)
                             font.pixelSize: 16
                             font.bold: true
                             color: "#333"
@@ -163,26 +163,26 @@ Window {
                             rowSpacing: 8
                             columnSpacing: 16
                             
-                            Text { text: I18n.t("helpCatEncode"); font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatEncodeDesc"); font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatEncode", appSettings.language); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatEncodeDesc", appSettings.language); font.pixelSize: 12; color: "#888" }
                             
-                            Text { text: I18n.t("helpCatString"); font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatStringDesc"); font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatString", appSettings.language); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatStringDesc", appSettings.language); font.pixelSize: 12; color: "#888" }
                             
-                            Text { text: I18n.t("helpCatDev"); font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatDevDesc"); font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatDev", appSettings.language); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatDevDesc", appSettings.language); font.pixelSize: 12; color: "#888" }
                             
-                            Text { text: I18n.t("helpCatEncrypt"); font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatEncryptDesc"); font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatEncrypt", appSettings.language); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatEncryptDesc", appSettings.language); font.pixelSize: 12; color: "#888" }
                             
-                            Text { text: I18n.t("helpCatRandom"); font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatRandomDesc"); font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatRandom", appSettings.language); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatRandomDesc", appSettings.language); font.pixelSize: 12; color: "#888" }
                             
-                            Text { text: I18n.t("helpCatNetwork"); font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatNetworkDesc"); font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatNetwork", appSettings.language); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatNetworkDesc", appSettings.language); font.pixelSize: 12; color: "#888" }
                             
-                            Text { text: I18n.t("helpCatHardware"); font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatHardwareDesc"); font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatHardware", appSettings.language); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatHardwareDesc", appSettings.language); font.pixelSize: 12; color: "#888" }
                         }
                     }
                 }
@@ -205,7 +205,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: I18n.t("helpShortcut")
+                            text: I18n.t("helpShortcut", appSettings.language)
                             font.pixelSize: 16
                             font.bold: true
                             color: "#333"
@@ -217,7 +217,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpShortcut1")
+                                text: I18n.t("helpShortcut1", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -225,7 +225,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpShortcut2")
+                                text: I18n.t("helpShortcut2", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -233,7 +233,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpShortcut3")
+                                text: I18n.t("helpShortcut3", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -241,7 +241,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpShortcut4")
+                                text: I18n.t("helpShortcut4", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -254,7 +254,7 @@ Window {
                 Text {
                     Layout.fillWidth: true
                     Layout.topMargin: 8
-                    text: I18n.t("helpFooter")
+                    text: I18n.t("helpFooter", appSettings.language)
                     font.pixelSize: 12
                     color: "#999"
                     horizontalAlignment: Text.AlignHCenter

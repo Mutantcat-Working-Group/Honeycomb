@@ -8,7 +8,7 @@ Window {
     id: randomNumberWindow
     width: 500
     height: 400
-    title: I18n.t("toolRandomNum")
+    title: I18n.t("toolRandomNum", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -29,7 +29,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("toolRandomNum")
+                text: I18n.t("toolRandomNum", appSettings.language)
                 font.pixelSize: 24
                 font.bold: true
                 color: "#333"
@@ -37,7 +37,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolRandomNumDesc")
+                text: I18n.t("toolRandomNumDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666"
                 Layout.alignment: Qt.AlignHCenter
@@ -56,7 +56,7 @@ Window {
                 spacing: 15
                 
                 Text {
-                    text: I18n.t("randomNumLength") + ":"
+                    text: I18n.t("randomNumLength", appSettings.language) + ":"
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -80,7 +80,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("generateBtn")
+                    text: I18n.t("generateBtn", appSettings.language)
                     
                     contentItem: Text {
                         text: parent.text
@@ -122,7 +122,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("resultLabel") + ":"
+                            text: I18n.t("resultLabel", appSettings.language) + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -131,7 +131,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("copyBtn")
+                            text: I18n.t("copyBtn", appSettings.language)
                             visible: generator.result.length > 0
                             
                             contentItem: Text {
@@ -181,7 +181,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("clickToGenerate")
+                                text: I18n.t("clickToGenerate", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#999"
                                 visible: generator.result.length === 0

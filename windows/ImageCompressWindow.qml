@@ -10,22 +10,22 @@ Window {
     height: 680
     minimumWidth: 760
     minimumHeight: 560
-    title: I18n.t("toolImageCompress")
+    title: I18n.t("toolImageCompress", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
     property var formatOptions: ["jpeg", "png", "bmp"]
     property var qualityOptions: [
-        { label: I18n.t("imageQualityTiny"), quality: 25 },
-        { label: I18n.t("imageQualityLow"), quality: 40 },
-        { label: I18n.t("imageQualityMedium"), quality: 55 },
-        { label: I18n.t("imageQualityBalanced"), quality: 70 },
-        { label: I18n.t("imageQualityHigh"), quality: 82 },
-        { label: I18n.t("imageQualityVeryHigh"), quality: 92 },
-        { label: I18n.t("imageQualityOriginal"), quality: 100 }
+        { label: I18n.t("imageQualityTiny", appSettings.language), quality: 25 },
+        { label: I18n.t("imageQualityLow", appSettings.language), quality: 40 },
+        { label: I18n.t("imageQualityMedium", appSettings.language), quality: 55 },
+        { label: I18n.t("imageQualityBalanced", appSettings.language), quality: 70 },
+        { label: I18n.t("imageQualityHigh", appSettings.language), quality: 82 },
+        { label: I18n.t("imageQualityVeryHigh", appSettings.language), quality: 92 },
+        { label: I18n.t("imageQualityOriginal", appSettings.language), quality: 100 }
     ]
     property var sizeOptions: [
-        { label: I18n.t("imageSizeOriginal"), width: 0, height: 0 },
+        { label: I18n.t("imageSizeOriginal", appSettings.language), width: 0, height: 0 },
         { label: "3840px", width: 3840, height: 3840 },
         { label: "2560px", width: 2560, height: 2560 },
         { label: "1920px", width: 1920, height: 1920 },
@@ -135,14 +135,14 @@ Window {
                 spacing: 5
 
                 Text {
-                    text: I18n.t("toolImageCompress")
+                    text: I18n.t("toolImageCompress", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                 }
 
                 Text {
-                    text: I18n.t("toolImageCompressDesc")
+                    text: I18n.t("toolImageCompressDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -171,8 +171,8 @@ Window {
                         anchors.fill: parent
                         anchors.margins: 1
                         placeholderText: imageDropArea.containsDrag
-                                         ? I18n.t("imageCompressDropTip")
-                                         : I18n.t("imagePathPlaceholder")
+                                         ? I18n.t("imageCompressDropTip", appSettings.language)
+                                         : I18n.t("imagePathPlaceholder", appSettings.language)
                         font.pixelSize: 14
                         selectByMouse: true
                         onTextChanged: fileTool.filePath = text
@@ -191,7 +191,7 @@ Window {
                 }
 
                 Button {
-                    text: I18n.t("generateBtn")
+                    text: I18n.t("generateBtn", appSettings.language)
                     Layout.preferredWidth: 90
                     Layout.preferredHeight: 38
                     onClicked: refreshOutputPath()
@@ -230,7 +230,7 @@ Window {
                         ColumnLayout {
                             Layout.preferredWidth: 140
                             spacing: 6
-                            Text { text: I18n.t("imageOutputFormat"); font.pixelSize: 13; color: "#666" }
+                            Text { text: I18n.t("imageOutputFormat", appSettings.language); font.pixelSize: 13; color: "#666" }
                             ComboBox {
                                 id: formatBox
                                 Layout.fillWidth: true
@@ -243,7 +243,7 @@ Window {
                         ColumnLayout {
                             Layout.preferredWidth: 170
                             spacing: 6
-                            Text { text: I18n.t("imageQualityLevel"); font.pixelSize: 13; color: "#666" }
+                            Text { text: I18n.t("imageQualityLevel", appSettings.language); font.pixelSize: 13; color: "#666" }
                             ComboBox {
                                 id: qualityBox
                                 Layout.fillWidth: true
@@ -255,7 +255,7 @@ Window {
                         ColumnLayout {
                             Layout.preferredWidth: 150
                             spacing: 6
-                            Text { text: I18n.t("imageMaxSize"); font.pixelSize: 13; color: "#666" }
+                            Text { text: I18n.t("imageMaxSize", appSettings.language); font.pixelSize: 13; color: "#666" }
                             ComboBox {
                                 id: sizeBox
                                 Layout.fillWidth: true
@@ -267,7 +267,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("compressBtn")
+                            text: I18n.t("compressBtn", appSettings.language)
                             Layout.preferredWidth: 100
                             Layout.preferredHeight: 38
                             Layout.alignment: Qt.AlignBottom
@@ -293,7 +293,7 @@ Window {
                         spacing: 6
 
                         Text {
-                            text: I18n.t("imageOutputPath")
+                            text: I18n.t("imageOutputPath", appSettings.language)
                             font.pixelSize: 13
                             color: "#666"
                         }
@@ -310,7 +310,7 @@ Window {
                                 id: outputPathInput
                                 anchors.fill: parent
                                 anchors.margins: 1
-                                placeholderText: I18n.t("imageOutputPathPlaceholder")
+                                placeholderText: I18n.t("imageOutputPathPlaceholder", appSettings.language)
                                 font.pixelSize: 13
                                 selectByMouse: true
                                 background: null
@@ -346,7 +346,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("imageCompressResult")
+                            text: I18n.t("imageCompressResult", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -355,7 +355,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("copyPath")
+                            text: I18n.t("copyPath", appSettings.language)
                             enabled: fileTool.imageOutputPath.length > 0
                             onClicked: copyToClipboard(fileTool.imageOutputPath)
 
@@ -390,8 +390,8 @@ Window {
 
                             Text {
                                 text: fileTool.imageOutputPath.length > 0
-                                      ? I18n.t("imageOutputPath") + ": " + fileTool.imageOutputPath
-                                      : I18n.t("imageCompressResultPlaceholder")
+                                      ? I18n.t("imageOutputPath", appSettings.language) + ": " + fileTool.imageOutputPath
+                                      : I18n.t("imageCompressResultPlaceholder", appSettings.language)
                                 Layout.fillWidth: true
                                 font.pixelSize: 13
                                 color: fileTool.imageOutputPath.length > 0 ? "#333" : "#888"
@@ -400,8 +400,8 @@ Window {
 
                             Text {
                                 text: fileTool.imageOutputPath.length > 0
-                                      ? I18n.t("imageOriginalSize") + ": " + fileTool.formatFileSize(fileTool.originalSize)
-                                        + "    " + I18n.t("imageCompressedSize") + ": " + fileTool.formatFileSize(fileTool.compressedSize)
+                                      ? I18n.t("imageOriginalSize", appSettings.language) + ": " + fileTool.formatFileSize(fileTool.originalSize)
+                                        + "    " + I18n.t("imageCompressedSize", appSettings.language) + ": " + fileTool.formatFileSize(fileTool.compressedSize)
                                       : ""
                                 Layout.fillWidth: true
                                 font.pixelSize: 13
@@ -410,7 +410,7 @@ Window {
 
                             Text {
                                 text: fileTool.imageOutputPath.length > 0 && fileTool.originalSize > 0
-                                      ? I18n.t("imageSaved") + ": " + Math.max(0, Math.round((1 - fileTool.compressedSize / fileTool.originalSize) * 100)) + "%"
+                                      ? I18n.t("imageSaved", appSettings.language) + ": " + Math.max(0, Math.round((1 - fileTool.compressedSize / fileTool.originalSize) * 100)) + "%"
                                       : ""
                                 Layout.fillWidth: true
                                 font.pixelSize: 18
@@ -420,7 +420,7 @@ Window {
 
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("imageFormatTip") + ": " + fileTool.supportedReadImageFormats().join(", ")
+                                text: I18n.t("imageFormatTip", appSettings.language) + ": " + fileTool.supportedReadImageFormats().join(", ")
                                 font.pixelSize: 12
                                 color: "#888"
                                 wrapMode: Text.WordWrap
@@ -444,7 +444,7 @@ Window {
 
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess")
+            text: I18n.t("copySuccess", appSettings.language)
             font.pixelSize: 13
             color: "white"
         }

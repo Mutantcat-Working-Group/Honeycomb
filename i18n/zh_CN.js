@@ -273,12 +273,8 @@ function getZhLang() {
         toolFileSha256Desc: "拖入文件计算SHA256",
         toolFileInfo: "文件信息查看",
         toolFileInfoDesc: "查看文件元信息与摘要",
-        fileHash: "文件哈希",
-        fileHashDesc: "拖入文件或输入路径后计算文件哈希",
         filePath: "文件路径",
         filePathPlaceholder: "请输入文件完整路径，或拖入文件...",
-        fileHashDropTip: "松开后计算文件哈希",
-        fileHashResultPlaceholder: "拖入文件或点击计算后显示结果",
         toolSha1: "SHA1加密",
         toolSha1Desc: "字符串转SHA1",
         toolSha256: "SHA256加密",
@@ -411,26 +407,18 @@ function getZhLang() {
         settingsLanguageDesc: "选择界面显示语言，切换后需要重新打开窗口生效",
         currentLanguage: "当前语言",
         settingsTip: "提示",
-        settingsTipDesc: "语言切换后，主界面会立即更新。已打开的工具窗口需要关闭后重新打开才能看到新语言。",
-        settingsAbout: "关于",
+        settingsTipDesc: "语言切换后，主界面和已打开的工具窗口都会立即更新，无需关闭重开。",
 
         // Agent提示词
         agentWorkspace: "协同文件夹",
         agentSelectFolder: "选择文件夹",
-        agentRefresh: "刷新",
-        agentNewFile: "新建文件",
-        agentNewFolder: "新建文件夹",
         agentRename: "重命名",
         agentDelete: "删除",
         agentSave: "保存",
         agentOpenInExplorer: "在资源管理器中打开",
         agentCopyAbsPath: "复制绝对路径",
         agentCopyRelPath: "复制相对路径",
-        agentPasteImage: "从剪切板粘贴",
-        agentDragHint: "或拖拽图片到下方区域",
         agentImageCount: "共 {0} 张图片",
-        agentEmptyFolder: "未选择文件夹",
-        agentSelectFileHint: "选择文件查看内容",
         agentDropImageHint: "拖拽图片到这里\n或点击上方按钮粘贴",
         agentPromptGenerateTitle: "生成提示词",
         agentPromptSelectFiles: "请勾选需要包含在提示词中的文件：",
@@ -441,20 +429,11 @@ function getZhLang() {
         agentPreviewMarkdown: "MD 预览",
         agentSpecCheatsheet: "📋 Spec 小抄",
         agentSpecCheatsheetTitle: "Spec 小抄 - OpenSpec 协同流程",
-        agentSpecStepExplore: "1. Explore（探索）",
-        agentSpecStepExploreDesc: "通过 /explore 描述当前行为、约束、相关代码与未知点。在动手前先把现状摸清楚。",
-        agentSpecStepPropose: "2. Propose（提案）",
-        agentSpecStepProposeDesc: "通过 /propose 把变更写成结构化提案：Why / What / Impact，明确新增/修改/移除的范围。",
-        agentSpecStepApply: "3. Apply（实施）",
-        agentSpecStepApplyDesc: "通过 /apply 按提案逐项落地代码与文档，每完成一个 Requirement 立即打勾验证。",
-        agentSpecStepArchive: "4. Archive（归档）",
-        agentSpecStepArchiveDesc: "通过 /archive 把已上线的能力从 changes/ 移到 archive/，保持工作区整洁。",
         agentSpecFlowTip: "提示：每个阶段都必须停下来让 Agent 给出当前状态，再决定是否进入下一步；不要跳步。",
         agentSpecClose: "关闭",
 
         // ML手书/NN对照表/Layer对照表 界面文本
         mlSearchPlaceholder: "搜索算法名称或描述...",
-        mlAllCategories: "全部",
         mlAlgorithmName: "算法名称",
         mlCategory: "分类",
         mlSelectAlgorithm: "请从左侧列表选择一个算法",
@@ -541,8 +520,6 @@ function getZhLang() {
         contextFloatPaste: "粘贴",
         contextFloatDelete: "删除",
         contextFloatSelectAll: "全选",
-        contextFloatUndoSteps: "可撤销",
-        contextFloatRedoSteps: "可重做",
         contextFloatCharCount: "字符数",
         contextFloatTip: "编写AI上下文提示词，可置顶悬浮显示，Ctrl+Z(Command+z)撤销，Ctrl+Y(Command+Shift+z)重做",
         contextFloatPlaceholder: "在此输入上下文提示词...",
@@ -569,9 +546,6 @@ function getZhLang() {
 
         // 更新日志窗口
         changelogTitle: "更新日志",
-        changelogVersion: "版本",
-        changelogDate: "日期",
-        changelogDescription: "更新内容",
         changelog20261113: "对外发布版：安装、离线与校验说明",
         changelog20261113Desc: "首个面向公众的正式版本：README 补齐三平台安装包下载、checksums 校验、从源码构建与离线使用说明；版本号改为「主版本.次版本.发布日期」并统一由 CMake 下发；「关于」页与「更新日志」同步到 1.1.20261113",
         changelog20260929: "新增游戏开发板块",
@@ -631,7 +605,6 @@ function getZhLang() {
         jsonInputPlaceholder: "在此输入或粘贴 JSON 数据...",
         jsonFormatError: "JSON 格式错误: ",
         jsonCharCount: "字符数",
-        jsonClickToFormat: "点击格式化",
         jsonCopyResult: "复制结果",
         jsonClearInput: "清空",
         randomNumLength: "随机数长度",
@@ -657,13 +630,8 @@ function getZhLang() {
         batchBarcodeCountPreview: "将生成 %1 张,文件名 %2 ~ %3",
         batchBarcodeStartBtn: "开始生成",
         batchBarcodeCancelBtn: "取消",
-        batchBarcodeCompleted: "已完成 %1/%2,保存到 %3",
         batchBarcodeInvalidRange: "起始号必须小于等于结束号",
-        batchBarcodeInvalidInput: "请输入合法的起始号和结束号",
-        batchBarcodeInvalidDir: "输出文件夹无效",
         batchBarcodeEmptyHint: "请在上方填写起始号和结束号",
-        batchBarcodeSuccessTitle: "生成完成",
-        batchBarcodePartialTitle: "部分完成",
         batchBarcodeRetry: "再次生成",
         batchBarcodeProgressLabel: "生成进度",
 
@@ -677,7 +645,6 @@ function getZhLang() {
         qrScanClipboard: "从剪贴板",
         qrScanScreenshot: "截图识别",
         qrScanResult: "识别结果",
-        qrScanFormat: "编码格式",
         qrScanNoResult: "未检测到二维码或条码",
         qrScanNoImage: "点击上方按钮加载或截取图片",
 
@@ -692,13 +659,9 @@ function getZhLang() {
         outputPlaceholder: "处理结果将显示在这里...",
         clearInput: "清空",
         copyResult: "复制结果",
-        process: "处理",
-        removedChars: "移除字符",
         spaceCount: "空格数量",
         currentMode: "当前模式",
         clickToProcess: "点击处理",
-        textTooLong: "文本过长，请分段处理（最大10万字符）",
-        processError: "处理出错，请检查文本内容",
 
         // 字符串去回车工具
         trimAllNewlines: "所有回车",
@@ -745,8 +708,6 @@ function getZhLang() {
         wordCountAnalyzeBtn: "开始统计",
         wordCountPlaceholder: "在此粘贴或输入需要统计的文本...",
         statsResult: "统计结果",
-        charStats: "📝 字符统计",
-        textStats: "📄 文本统计",
         totalChars: "总字符数",
         charsNoSpace: "字符(不含空格)",
         chineseChars: "中文字符",
@@ -787,7 +748,6 @@ function getZhLang() {
 
         // 颜色值转换工具
         randomColor: "随机颜色",
-        colorTip: "点击上方按钮生成随机颜色，或在下方修改颜色值",
         colorHex: "HEX (#RRGGBB)",
         colorHexNoHash: "HEX (RRGGBB)",
         colorRGB: "RGB",
@@ -913,7 +873,6 @@ function getZhLang() {
         casePlaceholder: "在此输入要转换的文本...",
         caseTips: "功能说明",
         caseTipsContent: "• 全部大写: hello → HELLO  • 全部小写: HELLO → hello  • 首字母大写: hello world → Hello world  • 单词首字母大写: hello world → Hello World  • 大小写互换: HeLLo → hEllO",
-        convert: "转换",
         outputText: "输出结果",
 
         // 使用帮助
@@ -1036,7 +995,6 @@ function getZhLang() {
         winEncryptAlgorithm: "哈希算法",
         winEncryptPowerShell: "PowerShell 命令",
         winEncryptCmd: "CMD 命令",
-        winEncryptEnterFile: "请先输入文件路径",
         winEncryptTip: "提示：PowerShell支持所有算法，CMD在某些Windows版本中可能不支持SHA384和SHA512",
 
         // MD5加密工具
@@ -1063,13 +1021,9 @@ function getZhLang() {
 
         // 随机MAC地址工具
         generateCount: "生成数量",
-        vendor: "厂商",
         format: "格式",
         caseType: "大小写",
         random: "随机",
-        vendor1: "厂商1",
-        vendor2: "厂商2",
-        vendor3: "厂商3",
         colonFormat: "冒号分隔 (00:11:22)",
         hyphenFormat: "连字符分隔 (00-11-22)",
         noFormat: "无分隔 (001122)",
@@ -1093,7 +1047,6 @@ function getZhLang() {
 
         // UUID工具
         version: "版本",
-        defaultFormat: "默认",
 
         // WebSocket测试工具
         serverUrl: "服务器URL",
@@ -1166,7 +1119,6 @@ function getZhLang() {
         toolRegisterRange: "寄存器寻址范围",
         toolRegisterRangeDesc: "不同位数通用寄存器的寻址范围和最大值",
         registerInfo: "寄存器信息",
-        tips: "提示",
 
         // 国密加解密
         smCrypto: "国密加解密",
@@ -1209,7 +1161,6 @@ function getZhLang() {
         success: "成功",
         you: "你",
         aiThinking: "AI 正在回复...",
-        thinking: "思考中...",
         startChatHint: "输入消息开始对话",
         chatInputPlaceholder: "输入消息...",
         stop: "停止",
@@ -1233,7 +1184,6 @@ function getZhLang() {
         aiReducerRewritePlaceholder: "在此输入理解后的文本...",
 
         // 窗口组件选取
-        windowInspectorStart: "启动监听",
         windowInspectorPickAnchor: "选取锚点",
         windowInspectorCancel: "取消",
         windowInspectorHotkey: "全局热键",
@@ -1242,9 +1192,7 @@ function getZhLang() {
         windowInspectorHotkeyInactive: "快捷键未启用",
         windowInspectorDelay: "启动延迟（毫秒）",
         windowInspectorStatusIdle: "就绪",
-        windowInspectorStatusWaiting: "等待抓取中…",
         windowInspectorStatusPicking: "单击目标组件，Esc 取消",
-        windowInspectorStatusCaptured: "已抓取",
         windowInspectorStatusDenied: "辅助功能权限未授权",
         windowInspectorStatusWayland: "检测到 Wayland：全局热键不可用",
         windowInspectorPermTitle: "需要辅助功能权限",

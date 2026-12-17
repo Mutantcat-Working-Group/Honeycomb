@@ -8,7 +8,7 @@ Window {
     id: aesCryptoWindow
     width: 700
     height: 750
-    title: I18n.t("toolAESCrypto")
+    title: I18n.t("toolAESCrypto", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -24,7 +24,7 @@ Window {
     Dialog {
         id: errorDialog
         property string text: ""
-        title: I18n.t("error")
+        title: I18n.t("error", appSettings.language)
         standardButtons: Dialog.Ok
         anchors.centerIn: parent
         modal: true
@@ -47,7 +47,7 @@ Window {
 
             // 标题
             Text {
-                text: I18n.t("toolAESCrypto")
+                text: I18n.t("toolAESCrypto", appSettings.language)
                 font.pixelSize: 24
                 font.bold: true
                 color: "#333"
@@ -55,7 +55,7 @@ Window {
             }
 
             Text {
-                text: I18n.t("aesCryptoDesc")
+                text: I18n.t("aesCryptoDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666"
                 Layout.alignment: Qt.AlignHCenter
@@ -73,7 +73,7 @@ Window {
                 spacing: 20
 
                 Text {
-                    text: I18n.t("aesKeySize") + ":"
+                    text: I18n.t("aesKeySize", appSettings.language) + ":"
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -113,7 +113,7 @@ Window {
                 spacing: 20
 
                 Text {
-                    text: I18n.t("mode") + ":"
+                    text: I18n.t("mode", appSettings.language) + ":"
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -140,7 +140,7 @@ Window {
 
                 CheckBox {
                     id: uppercaseCheck
-                    text: I18n.t("uppercase")
+                    text: I18n.t("uppercase", appSettings.language)
                     onCheckedChanged: crypto.uppercase = checked
                 }
             }
@@ -155,7 +155,7 @@ Window {
 
                     Text {
                         id: keyLabel
-                        text: I18n.t("key") + " (" + (aes128Radio.checked ? "32" : (aes192Radio.checked ? "48" : "64")) + " Hex):"
+                        text: I18n.t("key", appSettings.language) + " (" + (aes128Radio.checked ? "32" : (aes192Radio.checked ? "48" : "64")) + " Hex):"
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -164,7 +164,7 @@ Window {
                     Item { Layout.fillWidth: true }
 
                     Button {
-                        text: I18n.t("generateKey")
+                        text: I18n.t("generateKey", appSettings.language)
 
                         contentItem: Text {
                             text: parent.text
@@ -193,10 +193,10 @@ Window {
                     id: keyInput
                     Layout.fillWidth: true
                     placeholderText: aes128Radio.checked ? 
-                        I18n.t("aesKeyPlaceholder128") :
+                        I18n.t("aesKeyPlaceholder128", appSettings.language) :
                         (aes192Radio.checked ? 
-                            I18n.t("aesKeyPlaceholder192") :
-                            I18n.t("aesKeyPlaceholder256"))
+                            I18n.t("aesKeyPlaceholder192", appSettings.language) :
+                            I18n.t("aesKeyPlaceholder256", appSettings.language))
                     font.family: "Consolas"
                     font.pixelSize: 14
                     maximumLength: aes128Radio.checked ? 32 : (aes192Radio.checked ? 48 : 64)
@@ -231,7 +231,7 @@ Window {
                     Item { Layout.fillWidth: true }
 
                     Button {
-                        text: I18n.t("generateIV")
+                        text: I18n.t("generateIV", appSettings.language)
 
                         contentItem: Text {
                             text: parent.text
@@ -259,7 +259,7 @@ Window {
                 TextField {
                     id: ivInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("enterIVHex")
+                    placeholderText: I18n.t("enterIVHex", appSettings.language)
                     font.family: "Consolas"
                     font.pixelSize: 14
                     maximumLength: 32
@@ -282,7 +282,7 @@ Window {
                 spacing: 8
 
                 Text {
-                    text: I18n.t("inputText") + ":"
+                    text: I18n.t("inputText", appSettings.language) + ":"
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -295,7 +295,7 @@ Window {
 
                     TextArea {
                         id: inputText
-                        placeholderText: I18n.t("aesInputPlaceholder")
+                        placeholderText: I18n.t("aesInputPlaceholder", appSettings.language)
                         wrapMode: TextArea.Wrap
                         font.pixelSize: 14
                         color: "#333"
@@ -321,7 +321,7 @@ Window {
                 Item { Layout.fillWidth: true }
 
                 Button {
-                    text: I18n.t("encrypt")
+                    text: I18n.t("encrypt", appSettings.language)
 
                     contentItem: Text {
                         text: parent.text
@@ -344,7 +344,7 @@ Window {
                 }
 
                 Button {
-                    text: I18n.t("decrypt")
+                    text: I18n.t("decrypt", appSettings.language)
 
                     contentItem: Text {
                         text: parent.text
@@ -367,7 +367,7 @@ Window {
                 }
 
                 Button {
-                    text: I18n.t("clearBtn")
+                    text: I18n.t("clearBtn", appSettings.language)
 
                     contentItem: Text {
                         text: parent.text
@@ -413,7 +413,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("resultLabel") + ":"
+                            text: I18n.t("resultLabel", appSettings.language) + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -422,7 +422,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("copyBtn")
+                            text: I18n.t("copyBtn", appSettings.language)
                             visible: crypto.result.length > 0
 
                             contentItem: Text {
@@ -470,7 +470,7 @@ Window {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("resultWillAppear")
+                                text: I18n.t("resultWillAppear", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#999"
                                 visible: crypto.result.length === 0
@@ -490,7 +490,7 @@ Window {
                 Text {
                     anchors.fill: parent
                     anchors.margins: 10
-                    text: "AES: " + I18n.t("aesDesc")
+                    text: "AES: " + I18n.t("aesDesc", appSettings.language)
                     font.pixelSize: 12
                     color: "#666"
                     wrapMode: Text.Wrap

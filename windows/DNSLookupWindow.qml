@@ -10,7 +10,7 @@ Window {
     height: 560
     minimumWidth: 680
     minimumHeight: 480
-    title: I18n.t("toolDNSLookup")
+    title: I18n.t("toolDNSLookup", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -28,7 +28,7 @@ Window {
             spacing: 15
 
             Text {
-                text: I18n.t("toolDNSLookup")
+                text: I18n.t("toolDNSLookup", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -36,7 +36,7 @@ Window {
             }
 
             Text {
-                text: I18n.t("toolDNSLookupDesc")
+                text: I18n.t("toolDNSLookupDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -55,7 +55,7 @@ Window {
                     spacing: 12
 
                     Text {
-                        text: I18n.t("dnsSettings")
+                        text: I18n.t("dnsSettings", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -99,7 +99,7 @@ Window {
                         }
 
                         Button {
-                            text: dnsTool.isLoading ? I18n.t("querying") : I18n.t("searchBtn")
+                            text: dnsTool.isLoading ? I18n.t("querying", appSettings.language) : I18n.t("searchBtn", appSettings.language)
                             enabled: !dnsTool.isLoading
                             Layout.preferredWidth: 96
                             Layout.preferredHeight: 36
@@ -121,7 +121,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("clearBtn")
+                            text: I18n.t("clearBtn", appSettings.language)
                             Layout.preferredWidth: 82
                             Layout.preferredHeight: 36
                             onClicked: dnsTool.clear()
@@ -144,7 +144,7 @@ Window {
                     }
 
                     Text {
-                        text: I18n.t("dnsSupportTip")
+                        text: I18n.t("dnsSupportTip", appSettings.language)
                         font.pixelSize: 12
                         color: "#777777"
                     }
@@ -167,7 +167,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("dnsResult")
+                            text: I18n.t("dnsResult", appSettings.language)
                             font.pixelSize: 16
                             font.bold: true
                             color: "#333333"
@@ -213,7 +213,7 @@ Window {
                             wrapMode: TextArea.Wrap
                             font.family: "Menlo"
                             font.pixelSize: 13
-                            placeholderText: I18n.t("dnsResultPlaceholder")
+                            placeholderText: I18n.t("dnsResultPlaceholder", appSettings.language)
                         }
                     }
                 }

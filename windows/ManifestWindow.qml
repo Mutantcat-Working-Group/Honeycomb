@@ -9,7 +9,7 @@ Window {
     height: 700
     minimumWidth: 900
     minimumHeight: 600
-    title: I18n.t("toolManifest")
+    title: I18n.t("toolManifest", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -110,14 +110,14 @@ Window {
                 spacing: 5
                 
                 Text {
-                    text: I18n.t("toolManifest")
+                    text: I18n.t("toolManifest", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 Text {
-                    text: I18n.t("toolManifestDesc")
+                    text: I18n.t("toolManifestDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -189,7 +189,7 @@ Window {
                                             spacing: 15
                                             
                                             Text {
-                                                text: I18n.t("permissionName")
+                                                text: I18n.t("permissionName", appSettings.language)
                                                 Layout.preferredWidth: 200
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -197,7 +197,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("permissionDesc")
+                                                text: I18n.t("permissionDesc", appSettings.language)
                                                 Layout.fillWidth: true
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -205,7 +205,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("permissionString")
+                                                text: I18n.t("permissionString", appSettings.language)
                                                 Layout.preferredWidth: 300
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -213,7 +213,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("operation")
+                                                text: I18n.t("operation", appSettings.language)
                                                 Layout.preferredWidth: 80
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -289,7 +289,7 @@ Window {
                                                     Button {
                                                         Layout.preferredWidth: 70
                                                         Layout.preferredHeight: 28
-                                                        text: I18n.t("copy")
+                                                        text: I18n.t("copy", appSettings.language)
                                                         onClicked: {
                                                             copyToClipboard(modelData.permission)
                                                         }
@@ -337,7 +337,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copied")
+            text: I18n.t("copied", appSettings.language)
             font.pixelSize: 14
             color: "white"
         }

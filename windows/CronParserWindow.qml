@@ -9,19 +9,19 @@ Window {
     height: 620
     minimumWidth: 720
     minimumHeight: 520
-    title: I18n.t("toolCronParser")
+    title: I18n.t("toolCronParser", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
     property var monthNames: ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     property var weekNames: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
     property var cronPresets: [
-        { label: I18n.t("cronPresetWorkHours"), value: "*/5 9-18 * * MON-FRI" },
-        { label: I18n.t("cronPresetHourly"), value: "@hourly" },
-        { label: I18n.t("cronPresetDaily"), value: "@daily" },
-        { label: I18n.t("cronPresetWeekly"), value: "0 0 * * MON" },
-        { label: I18n.t("cronPresetMonthly"), value: "@monthly" },
-        { label: I18n.t("cronPresetYearly"), value: "@yearly" }
+        { label: I18n.t("cronPresetWorkHours", appSettings.language), value: "*/5 9-18 * * MON-FRI" },
+        { label: I18n.t("cronPresetHourly", appSettings.language), value: "@hourly" },
+        { label: I18n.t("cronPresetDaily", appSettings.language), value: "@daily" },
+        { label: I18n.t("cronPresetWeekly", appSettings.language), value: "0 0 * * MON" },
+        { label: I18n.t("cronPresetMonthly", appSettings.language), value: "@monthly" },
+        { label: I18n.t("cronPresetYearly", appSettings.language), value: "@yearly" }
     ]
     property var runCounts: [10, 20, 50]
 
@@ -182,7 +182,7 @@ Window {
             spacing: 15
 
             Text {
-                text: I18n.t("toolCronParser")
+                text: I18n.t("toolCronParser", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -190,7 +190,7 @@ Window {
             }
 
             Text {
-                text: I18n.t("toolCronParserDesc")
+                text: I18n.t("toolCronParserDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -209,7 +209,7 @@ Window {
                     spacing: 12
 
                     Text {
-                        text: I18n.t("cronExpression")
+                        text: I18n.t("cronExpression", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -234,7 +234,7 @@ Window {
                             id: cronInput
                             Layout.fillWidth: true
                             text: "*/5 9-18 * * MON-FRI"
-                            placeholderText: I18n.t("cronPlaceholder")
+                            placeholderText: I18n.t("cronPlaceholder", appSettings.language)
                             font.pixelSize: 14
                             selectByMouse: true
                             onAccepted: parseCron()
@@ -248,7 +248,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("parseBtn")
+                            text: I18n.t("parseBtn", appSettings.language)
                             Layout.preferredWidth: 96
                             Layout.preferredHeight: 36
                             onClicked: parseCron()
@@ -279,7 +279,7 @@ Window {
                     }
 
                     Text {
-                        text: I18n.t("cronSupportTip")
+                        text: I18n.t("cronSupportTip", appSettings.language)
                         font.pixelSize: 12
                         color: "#777777"
                     }
@@ -306,14 +306,14 @@ Window {
                         RowLayout {
                             Layout.fillWidth: true
                             Text {
-                                text: I18n.t("cronRecentRuns")
+                                text: I18n.t("cronRecentRuns", appSettings.language)
                                 font.pixelSize: 16
                                 font.bold: true
                                 color: "#333333"
                             }
                             Item { Layout.fillWidth: true }
                             Button {
-                                text: I18n.t("copyBtn")
+                                text: I18n.t("copyBtn", appSettings.language)
                                 Layout.preferredWidth: 70
                                 onClicked: {
                                     resultText.selectAll()
@@ -353,14 +353,14 @@ Window {
                         RowLayout {
                             Layout.fillWidth: true
                             Text {
-                                text: I18n.t("cronFieldDetails")
+                                text: I18n.t("cronFieldDetails", appSettings.language)
                                 font.pixelSize: 16
                                 font.bold: true
                                 color: "#333333"
                             }
                             Item { Layout.fillWidth: true }
                             Button {
-                                text: I18n.t("copyBtn")
+                                text: I18n.t("copyBtn", appSettings.language)
                                 Layout.preferredWidth: 70
                                 onClicked: {
                                     detailText.selectAll()

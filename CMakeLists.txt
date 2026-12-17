@@ -150,7 +150,6 @@ qt_add_qml_module(appHoneycomb
         windows/WinEncryptWindow.qml
         windows/MD5Window.qml
         windows/FileChecksumWindow.qml
-        windows/FileHashWindow.qml
         windows/FileMD5Window.qml
         windows/FileSHA1Window.qml
         windows/FileSHA256Window.qml
@@ -270,8 +269,6 @@ qt_add_qml_module(appHoneycomb
         src/EnvironmentPathTool.cpp
         src/ProcessManagerTool.h
         src/ProcessManagerTool.cpp
-        src/FileHashCalculator.h
-        src/FileHashCalculator.cpp
         src/FileUtilityTool.h
         src/FileUtilityTool.cpp
         src/UpdateChecker.h
@@ -399,6 +396,23 @@ if(BUILD_TESTING)
         )
     endif()
     add_test(NAME AppSettingsTest COMMAND app_settings_test)
+    # 语言切换必须让已存在的绑定当场重算（打开着的工具窗口跟着变）。
+    qt_add_executable(i18n_reactive_test
+        tests/I18nReactiveTest.cpp
+        src/AppSettings.h
+        src/AppSettings.cpp
+    )
+    target_link_libraries(i18n_reactive_test PRIVATE Qt6::Core Qt6::Qml)
+    if(APPLE)
+        set_target_properties(i18n_reactive_test PROPERTIES
+            BUILD_RPATH "${HONEYCOMB_QT_LIB_DIR}"
+        )
+    endif()
+    add_test(
+        NAME I18nReactiveTest
+        COMMAND i18n_reactive_test
+            ${CMAKE_CURRENT_SOURCE_DIR}/tests/I18nReactiveProbe.qml
+    )
     # 界面文案必须走 i18n；用 Python 是因为 CMake 正则无法可靠区分
     # 中文、emoji 与纯图标，只有 Unicode 感知的匹配才不误报。
     find_package(Python3 COMPONENTS Interpreter QUIET)

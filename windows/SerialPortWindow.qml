@@ -10,7 +10,7 @@ Window {
     height: 720
     minimumWidth: 680
     minimumHeight: 560
-    title: I18n.t("toolSerialPort")
+    title: I18n.t("toolSerialPort", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -28,7 +28,7 @@ Window {
             spacing: 15
 
             Text {
-                text: I18n.t("toolSerialPort")
+                text: I18n.t("toolSerialPort", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -36,7 +36,7 @@ Window {
             }
 
             Text {
-                text: I18n.t("toolSerialPortDesc")
+                text: I18n.t("toolSerialPortDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -63,7 +63,7 @@ Window {
                     spacing: 12
 
                     Text {
-                        text: I18n.t("serialConnSettings")
+                        text: I18n.t("serialConnSettings", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -75,7 +75,7 @@ Window {
                         spacing: 10
 
                         Text {
-                            text: I18n.t("serialPort")
+                            text: I18n.t("serialPort", appSettings.language)
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 50
@@ -95,7 +95,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("serialRefresh")
+                            text: I18n.t("serialRefresh", appSettings.language)
                             Layout.preferredWidth: 60
                             Layout.preferredHeight: 36
                             enabled: !serial.isOpen
@@ -117,7 +117,7 @@ Window {
                         }
 
                         Text {
-                            text: I18n.t("serialBaud")
+                            text: I18n.t("serialBaud", appSettings.language)
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 60
@@ -150,7 +150,7 @@ Window {
                         spacing: 10
 
                         Text {
-                            text: I18n.t("serialDataBits")
+                            text: I18n.t("serialDataBits", appSettings.language)
                             font.pixelSize: 14
                             color: "#333333"
                         }
@@ -166,7 +166,7 @@ Window {
                         }
 
                         Text {
-                            text: I18n.t("serialStopBits")
+                            text: I18n.t("serialStopBits", appSettings.language)
                             font.pixelSize: 14
                             color: "#333333"
                         }
@@ -182,7 +182,7 @@ Window {
                         }
 
                         Text {
-                            text: I18n.t("serialParity")
+                            text: I18n.t("serialParity", appSettings.language)
                             font.pixelSize: 14
                             color: "#333333"
                         }
@@ -216,7 +216,7 @@ Window {
                         }
 
                         Button {
-                            text: serial.isOpen ? I18n.t("serialClose") : I18n.t("serialOpen")
+                            text: serial.isOpen ? I18n.t("serialClose", appSettings.language) : I18n.t("serialOpen", appSettings.language)
                             Layout.preferredWidth: 88
                             Layout.minimumWidth: 88
                             Layout.preferredHeight: 36
@@ -258,7 +258,7 @@ Window {
                         spacing: 12
 
                         Text {
-                            text: I18n.t("serialReceiveArea")
+                            text: I18n.t("serialReceiveArea", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -273,7 +273,7 @@ Window {
 
                         CheckBox {
                             id: timestampCheck
-                            text: I18n.t("serialTimestamp")
+                            text: I18n.t("serialTimestamp", appSettings.language)
                             checked: serial.showTimestamp
                             onToggled: serial.showTimestamp = checked
                         }
@@ -287,7 +287,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("serialClearLog")
+                            text: I18n.t("serialClearLog", appSettings.language)
                             Layout.preferredWidth: 60
                             Layout.preferredHeight: 28
                             background: Rectangle {
@@ -332,7 +332,7 @@ Window {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("serialNoData")
+                                text: I18n.t("serialNoData", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#999999"
                                 visible: serial.receiveLog.length === 0
@@ -366,7 +366,7 @@ Window {
                         spacing: 12
 
                         Text {
-                            text: I18n.t("serialSendArea")
+                            text: I18n.t("serialSendArea", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -379,14 +379,14 @@ Window {
 
                         CheckBox {
                             id: newlineCheck
-                            text: I18n.t("serialAppendNewline")
+                            text: I18n.t("serialAppendNewline", appSettings.language)
                         }
 
                         Item { Layout.fillWidth: true }
 
                         CheckBox {
                             id: autoSendCheck
-                            text: I18n.t("serialAutoSend")
+                            text: I18n.t("serialAutoSend", appSettings.language)
                             enabled: serial.isOpen
                             onToggled: {
                                 if (checked) {
@@ -435,8 +435,8 @@ Window {
                             TextArea {
                                 id: sendInput
                                 placeholderText: hexSendCheck.checked
-                                    ? I18n.t("serialHexHint")
-                                    : I18n.t("serialTextHint")
+                                    ? I18n.t("serialHexHint", appSettings.language)
+                                    : I18n.t("serialTextHint", appSettings.language)
                                 wrapMode: TextArea.WrapAnywhere
                                 font.pixelSize: 13
                                 font.family: "Consolas, Monaco, monospace"
@@ -453,7 +453,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("serialSend")
+                            text: I18n.t("serialSend", appSettings.language)
                             Layout.preferredWidth: 80
                             Layout.fillHeight: true
                             enabled: serial.isOpen

@@ -9,16 +9,16 @@ Window {
     height: 450
     minimumWidth: 450
     minimumHeight: 400
-    title: I18n.t("toolRadix")
+    title: I18n.t("toolRadix", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
     // 进制列表
     property var radixList: [
-        {name: I18n.t("radixBinary"), value: 2},
-        {name: I18n.t("radixOctal"), value: 8},
-        {name: I18n.t("radixDecimal"), value: 10},
-        {name: I18n.t("radixHex"), value: 16}
+        {name: I18n.t("radixBinary", appSettings.language), value: 2},
+        {name: I18n.t("radixOctal", appSettings.language), value: 8},
+        {name: I18n.t("radixDecimal", appSettings.language), value: 10},
+        {name: I18n.t("radixHex", appSettings.language), value: 16}
     ]
     
     property int fromRadix: 10
@@ -38,14 +38,14 @@ Window {
             var decimal = parseInt(input, fromRadix)
             
             if (isNaN(decimal)) {
-                resultText = I18n.t("radixInvalidInput")
+                resultText = I18n.t("radixInvalidInput", appSettings.language)
                 return
             }
             
             // 再转为目标进制
             resultText = decimal.toString(toRadix).toUpperCase()
         } catch(e) {
-            resultText = I18n.t("radixError")
+            resultText = I18n.t("radixError", appSettings.language)
         }
     }
     
@@ -73,7 +73,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("toolRadix")
+                text: I18n.t("toolRadix", appSettings.language)
                 font.pixelSize: 24
                 font.bold: true
                 color: "#333"
@@ -81,7 +81,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolRadixDesc")
+                text: I18n.t("toolRadixDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666"
                 Layout.alignment: Qt.AlignHCenter
@@ -100,7 +100,7 @@ Window {
                 spacing: 15
                 
                 Text {
-                    text: I18n.t("radixInput") + ":"
+                    text: I18n.t("radixInput", appSettings.language) + ":"
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -108,7 +108,7 @@ Window {
                 TextField {
                     id: inputField
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("radixInputPlaceholder")
+                    placeholderText: I18n.t("radixInputPlaceholder", appSettings.language)
                     font.pixelSize: 14
                     font.family: "Consolas, Microsoft YaHei"
                     
@@ -127,7 +127,7 @@ Window {
                 spacing: 15
                 
                 Text {
-                    text: I18n.t("radixFrom") + ":"
+                    text: I18n.t("radixFrom", appSettings.language) + ":"
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -168,7 +168,7 @@ Window {
                 }
                 
                 Text {
-                    text: I18n.t("radixTo") + ":"
+                    text: I18n.t("radixTo", appSettings.language) + ":"
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -205,7 +205,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("convertBtn")
+                    text: I18n.t("convertBtn", appSettings.language)
                     
                     contentItem: Text {
                         text: parent.text
@@ -244,7 +244,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("resultLabel") + ":"
+                            text: I18n.t("resultLabel", appSettings.language) + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -254,8 +254,8 @@ Window {
                         
                         Button {
                             id: copyBtn
-                            text: I18n.t("copyBtn")
-                            visible: resultText.length > 0 && resultText !== I18n.t("radixInvalidInput") && resultText !== I18n.t("radixError")
+                            text: I18n.t("copyBtn", appSettings.language)
+                            visible: resultText.length > 0 && resultText !== I18n.t("radixInvalidInput", appSettings.language) && resultText !== I18n.t("radixError", appSettings.language)
                             
                             contentItem: Text {
                                 text: parent.text
@@ -276,14 +276,14 @@ Window {
                             
                             onClicked: {
                                 copyResult()
-                                text = I18n.t("copied")
+                                text = I18n.t("copied", appSettings.language)
                                 copyTimer.start()
                             }
                             
                             Timer {
                                 id: copyTimer
                                 interval: 1500
-                                onTriggered: copyBtn.text = I18n.t("copyBtn")
+                                onTriggered: copyBtn.text = I18n.t("copyBtn", appSettings.language)
                             }
                         }
                     }
@@ -310,11 +310,11 @@ Window {
                             Text {
                                 id: resultDisplay
                                 width: parent.width
-                                text: resultText.length > 0 ? resultText : I18n.t("radixPlaceholder")
+                                text: resultText.length > 0 ? resultText : I18n.t("radixPlaceholder", appSettings.language)
                                 font.pixelSize: resultText.length > 0 ? 18 : 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 font.bold: resultText.length > 0
-                                color: resultText.length > 0 ? (resultText === I18n.t("radixInvalidInput") || resultText === I18n.t("radixError") ? "#e74c3c" : "#333") : "#999"
+                                color: resultText.length > 0 ? (resultText === I18n.t("radixInvalidInput", appSettings.language) || resultText === I18n.t("radixError", appSettings.language) ? "#e74c3c" : "#333") : "#999"
                                 wrapMode: Text.Wrap
                                 horizontalAlignment: Text.AlignHCenter
                             }
@@ -326,7 +326,7 @@ Window {
             // 提示信息
             Text {
                 Layout.fillWidth: true
-                text: I18n.t("radixTip")
+                text: I18n.t("radixTip", appSettings.language)
                 font.pixelSize: 11
                 color: "#999"
                 wrapMode: Text.Wrap

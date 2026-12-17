@@ -8,7 +8,7 @@ Window {
     id: resistorWindow
     width: 800
     height: 735
-    title: I18n.t("resistorTitle")
+    title: I18n.t("resistorTitle", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -26,7 +26,7 @@ Window {
             spacing: 15
             
             Text {
-                text: I18n.t("resistorTitle")
+                text: I18n.t("resistorTitle", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -34,7 +34,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("resistorDesc")
+                text: I18n.t("resistorDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -51,7 +51,7 @@ Window {
                 spacing: 10
                 
                 Text {
-                    text: I18n.t("resistorBandCount")
+                    text: I18n.t("resistorBandCount", appSettings.language)
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -162,7 +162,7 @@ Window {
                 rowSpacing: 10
                 
                 Text {
-                    text: I18n.t("resistorBand1")
+                    text: I18n.t("resistorBand1", appSettings.language)
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -207,7 +207,7 @@ Window {
                 }
                 
                 Text {
-                    text: I18n.t("resistorBand2")
+                    text: I18n.t("resistorBand2", appSettings.language)
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -252,7 +252,7 @@ Window {
                 }
                 
                 Text {
-                    text: calculator.bandCount == 3 || calculator.bandCount == 4 ? I18n.t("resistorMultiplier") : I18n.t("resistorBand3")
+                    text: calculator.bandCount == 3 || calculator.bandCount == 4 ? I18n.t("resistorMultiplier", appSettings.language) : I18n.t("resistorBand3", appSettings.language)
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -301,7 +301,7 @@ Window {
                 }
                 
                 Text {
-                    text: calculator.bandCount == 4 ? I18n.t("resistorTolerance") : I18n.t("resistorMultiplier")
+                    text: calculator.bandCount == 4 ? I18n.t("resistorTolerance", appSettings.language) : I18n.t("resistorMultiplier", appSettings.language)
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -361,7 +361,7 @@ Window {
                 }
                 
                 Text {
-                    text: I18n.t("resistorTolerance")
+                    text: I18n.t("resistorTolerance", appSettings.language)
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -411,7 +411,7 @@ Window {
                 }
                 
                 Text {
-                    text: I18n.t("resistorTempCoef")
+                    text: I18n.t("resistorTempCoef", appSettings.language)
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -480,7 +480,7 @@ Window {
                     spacing: 5
                     
                     Text {
-                        text: I18n.t("resistorResult")
+                        text: I18n.t("resistorResult", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#4CAF50"

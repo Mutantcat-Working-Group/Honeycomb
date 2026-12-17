@@ -7,7 +7,7 @@ Window {
     id: registerRangeWindow
     width: 950
     height: 650
-    title: I18n.t("toolRegisterRange")
+    title: I18n.t("toolRegisterRange", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -56,7 +56,7 @@ Window {
             spacing: 15
             
             Text {
-                text: I18n.t("toolRegisterRange")
+                text: I18n.t("toolRegisterRange", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -64,7 +64,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolRegisterRangeDesc")
+                text: I18n.t("toolRegisterRangeDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -90,7 +90,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("registerInfo")
+                        text: I18n.t("registerInfo", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -163,7 +163,7 @@ Window {
                                             columnSpacing: 20
                                             
                                             Text {
-                                                text: I18n.t("regRangeUnsigned")
+                                                text: I18n.t("regRangeUnsigned", appSettings.language)
                                                 font.pixelSize: 13
                                                 color: "#495057"
                                                 font.bold: true
@@ -178,7 +178,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("regRangeSigned")
+                                                text: I18n.t("regRangeSigned", appSettings.language)
                                                 font.pixelSize: 13
                                                 color: "#495057"
                                                 font.bold: true
@@ -193,7 +193,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("regRangeMax")
+                                                text: I18n.t("regRangeMax", appSettings.language)
                                                 font.pixelSize: 13
                                                 color: "#495057"
                                                 font.bold: true
@@ -208,7 +208,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("regRangeAppScope")
+                                                text: I18n.t("regRangeAppScope", appSettings.language)
                                                 font.pixelSize: 13
                                                 color: "#495057"
                                                 font.bold: true

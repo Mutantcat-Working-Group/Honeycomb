@@ -8,7 +8,7 @@ Window {
     id: randomIpv4Window
     width: 600
     height: 500
-    title: I18n.t("toolRandomIpv4")
+    title: I18n.t("toolRandomIpv4", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -30,7 +30,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("toolRandomIpv4")
+                text: I18n.t("toolRandomIpv4", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -38,7 +38,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolRandomIpv4Desc")
+                text: I18n.t("toolRandomIpv4Desc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -61,7 +61,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("generateCount")
+                        text: I18n.t("generateCount", appSettings.language)
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -85,7 +85,7 @@ Window {
                     }
                     
                     Text {
-                        text: I18n.t("unitCount")
+                        text: I18n.t("unitCount", appSettings.language)
                         font.pixelSize: 14
                         color: "#666666"
                     }
@@ -98,7 +98,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("ipType")
+                        text: I18n.t("ipType", appSettings.language)
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -109,11 +109,11 @@ Window {
                         id: ipTypeComboBox
                         Layout.preferredWidth: 200
                         model: [
-                            { text: I18n.t("random"), value: "random" },
-                            { text: I18n.t("privateIp"), value: "private" },
-                            { text: I18n.t("publicIp"), value: "public" },
-                            { text: I18n.t("loopbackIp"), value: "loopback" },
-                            { text: I18n.t("multicastIp"), value: "multicast" }
+                            { text: I18n.t("random", appSettings.language), value: "random" },
+                            { text: I18n.t("privateIp", appSettings.language), value: "private" },
+                            { text: I18n.t("publicIp", appSettings.language), value: "public" },
+                            { text: I18n.t("loopbackIp", appSettings.language), value: "loopback" },
+                            { text: I18n.t("multicastIp", appSettings.language), value: "multicast" }
                         ]
                         textRole: "text"
                         valueRole: "value"
@@ -137,7 +137,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("generateBtn")
+                    text: I18n.t("generateBtn", appSettings.language)
                     Layout.preferredWidth: 80
                     Layout.preferredHeight: 32
                     
@@ -162,7 +162,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("clearBtn")
+                    text: I18n.t("clearBtn", appSettings.language)
                     Layout.preferredWidth: 60
                     Layout.preferredHeight: 32
                     
@@ -205,7 +205,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("resultLabel")
+                            text: I18n.t("resultLabel", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -214,7 +214,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("copyBtn")
+                            text: I18n.t("copyBtn", appSettings.language)
                             visible: generator.result.length > 0
                             Layout.preferredWidth: 60
                             Layout.preferredHeight: 28
@@ -263,7 +263,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("clickToGenerate")
+                                text: I18n.t("clickToGenerate", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#999999"
                                 visible: generator.result.length === 0

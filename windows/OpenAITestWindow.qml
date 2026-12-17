@@ -8,7 +8,7 @@ Window {
     id: openaiWindow
     width: 900
     height: 700
-    title: I18n.t("toolOpenAITest")
+    title: I18n.t("toolOpenAITest", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -48,7 +48,7 @@ Window {
     Dialog {
         id: errorDialog
         property string text: ""
-        title: I18n.t("error")
+        title: I18n.t("error", appSettings.language)
         standardButtons: Dialog.Ok
         anchors.centerIn: parent
         modal: true
@@ -63,7 +63,7 @@ Window {
     Dialog {
         id: successDialog
         property string text: ""
-        title: I18n.t("success")
+        title: I18n.t("success", appSettings.language)
         standardButtons: Dialog.Ok
         anchors.centerIn: parent
         modal: true
@@ -97,7 +97,7 @@ Window {
                     spacing: 15
                     
                     Text {
-                        text: I18n.t("apiSettings")
+                        text: I18n.t("apiSettings", appSettings.language)
                         font.pixelSize: 18
                         font.bold: true
                         color: "#333"
@@ -115,7 +115,7 @@ Window {
                         spacing: 5
                         
                         Text {
-                            text: I18n.t("apiUrl")
+                            text: I18n.t("apiUrl", appSettings.language)
                             font.pixelSize: 13
                             color: "#666"
                         }
@@ -145,7 +145,7 @@ Window {
                         spacing: 5
                         
                         Text {
-                            text: I18n.t("apiKey")
+                            text: I18n.t("apiKey", appSettings.language)
                             font.pixelSize: 13
                             color: "#666"
                         }
@@ -174,7 +174,7 @@ Window {
                         spacing: 5
                         
                         Text {
-                            text: I18n.t("model")
+                            text: I18n.t("model", appSettings.language)
                             font.pixelSize: 13
                             color: "#666"
                         }
@@ -183,7 +183,7 @@ Window {
                             id: modelInput
                             Layout.fillWidth: true
                             text: "gpt-3.5-turbo"
-                            placeholderText: I18n.t("enterModel")
+                            placeholderText: I18n.t("enterModel", appSettings.language)
                             font.pixelSize: 12
                             
                             background: Rectangle {
@@ -240,7 +240,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("temperature")
+                                text: I18n.t("temperature", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#666"
                             }
@@ -276,7 +276,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("maxTokens")
+                                text: I18n.t("maxTokens", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#666"
                             }
@@ -312,7 +312,7 @@ Window {
                         
                         Button {
                             Layout.fillWidth: true
-                            text: I18n.t("testConnection")
+                            text: I18n.t("testConnection", appSettings.language)
                             enabled: !client.isLoading
                             
                             contentItem: Text {
@@ -334,7 +334,7 @@ Window {
                         
                         Button {
                             Layout.fillWidth: true
-                            text: I18n.t("clearChat")
+                            text: I18n.t("clearChat", appSettings.language)
                             
                             contentItem: Text {
                                 text: parent.text
@@ -385,7 +385,7 @@ Window {
                             // 空状态提示
                             Text {
                                 Layout.alignment: Qt.AlignHCenter
-                                text: I18n.t("startChatHint")
+                                text: I18n.t("startChatHint", appSettings.language)
                                 font.pixelSize: 16
                                 color: "#999"
                                 visible: client.chatHistory.length === 0 && !client.isLoading
@@ -419,7 +419,7 @@ Window {
                                         spacing: 5
                                         
                                         Text {
-                                            text: parent.parent.isUser ? I18n.t("you") : "AI"
+                                            text: parent.parent.isUser ? I18n.t("you", appSettings.language) : "AI"
                                             font.pixelSize: 12
                                             font.bold: true
                                             color: parent.parent.isUser ? "#1976d2" : "#666"
@@ -457,7 +457,7 @@ Window {
                                     spacing: 5
                                     
                                     Text {
-                                        text: I18n.t("aiThinking")
+                                        text: I18n.t("aiThinking", appSettings.language)
                                         font.pixelSize: 12
                                         font.bold: true
                                         color: "#f57c00"
@@ -503,7 +503,7 @@ Window {
                                 
                                 TextArea {
                                     id: messageInput
-                                    placeholderText: I18n.t("chatInputPlaceholder")
+                                    placeholderText: I18n.t("chatInputPlaceholder", appSettings.language)
                                     wrapMode: TextArea.Wrap
                                     font.pixelSize: 14
                                     
@@ -527,7 +527,7 @@ Window {
                             Button {
                                 Layout.preferredWidth: 70
                                 Layout.fillHeight: true
-                                text: client.isLoading ? I18n.t("stop") : I18n.t("send")
+                                text: client.isLoading ? I18n.t("stop", appSettings.language) : I18n.t("send", appSettings.language)
                                 
                                 contentItem: Text {
                                     text: parent.text

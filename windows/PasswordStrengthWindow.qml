@@ -10,7 +10,7 @@ Window {
     height: 550
     minimumWidth: 600
     minimumHeight: 550
-    title: I18n.t("toolPwdStrength")
+    title: I18n.t("toolPwdStrength", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -43,7 +43,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("toolPwdStrength")
+                text: I18n.t("toolPwdStrength", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -51,7 +51,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolPwdStrengthDesc")
+                text: I18n.t("toolPwdStrengthDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -70,7 +70,7 @@ Window {
                 spacing: 8
                 
                 Text {
-                    text: I18n.t("inputPassword")
+                    text: I18n.t("inputPassword", appSettings.language)
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -83,7 +83,7 @@ Window {
                     TextField {
                         id: passwordInput
                         Layout.fillWidth: true
-                        placeholderText: I18n.t("enterPasswordHere")
+                        placeholderText: I18n.t("enterPasswordHere", appSettings.language)
                         echoMode: TextInput.Password
                         font.pixelSize: 14
                         
@@ -99,7 +99,7 @@ Window {
                     
                     CheckBox {
                         id: showPasswordCheck
-                        text: I18n.t("showPassword")
+                        text: I18n.t("showPassword", appSettings.language)
                         checked: false
                         
                         onCheckedChanged: {
@@ -127,7 +127,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("strengthScore")
+                            text: I18n.t("strengthScore", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -191,7 +191,7 @@ Window {
                     spacing: 12
                     
                     Text {
-                        text: I18n.t("passwordFeatures")
+                        text: I18n.t("passwordFeatures", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -224,7 +224,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("length") + ": " + 
+                                text: I18n.t("length", appSettings.language) + ": " + 
                                       (generator.length > 0 ? generator.length : "未输入")
                                 font.pixelSize: 14
                                 color: "#333333"
@@ -254,7 +254,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("containsLowercase")
+                                text: I18n.t("containsLowercase", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#333333"
                                 anchors.verticalCenter: parent.verticalCenter
@@ -283,7 +283,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("containsUppercase")
+                                text: I18n.t("containsUppercase", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#333333"
                                 anchors.verticalCenter: parent.verticalCenter
@@ -312,7 +312,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("containsDigits")
+                                text: I18n.t("containsDigits", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#333333"
                                 anchors.verticalCenter: parent.verticalCenter
@@ -341,7 +341,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("containsSpecialChars")
+                                text: I18n.t("containsSpecialChars", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#333333"
                                 anchors.verticalCenter: parent.verticalCenter
@@ -360,7 +360,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("analyzeBtn")
+                    text: I18n.t("analyzeBtn", appSettings.language)
                     Layout.preferredWidth: 80
                     Layout.preferredHeight: 32
                     
@@ -381,7 +381,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("clearBtn")
+                    text: I18n.t("clearBtn", appSettings.language)
                     Layout.preferredWidth: 60
                     Layout.preferredHeight: 32
                     

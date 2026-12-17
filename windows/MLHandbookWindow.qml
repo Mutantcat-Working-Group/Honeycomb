@@ -9,7 +9,7 @@ Window {
     height: 720
     minimumWidth: 850
     minimumHeight: 600
-    title: I18n.t("toolMLHandbook")
+    title: I18n.t("toolMLHandbook", appSettings.language)
     flags: Qt.Window
 
     // 分类数据
@@ -699,7 +699,7 @@ Window {
                 spacing: 16
 
                 Text {
-                    text: I18n.t("toolMLHandbook")
+                    text: I18n.t("toolMLHandbook", appSettings.language)
                     font.pixelSize: 20
                     font.bold: true
                     color: "#333"
@@ -735,7 +735,7 @@ Window {
 
                             Text {
                                 anchors.fill: parent
-                                text: I18n.t("mlSearchPlaceholder")
+                                text: I18n.t("mlSearchPlaceholder", appSettings.language)
                                 color: "#999"
                                 font.pixelSize: 13
                                 visible: !parent.text && !parent.activeFocus
@@ -797,14 +797,14 @@ Window {
                                 anchors.rightMargin: 12
 
                                 Text {
-                                    text: I18n.t("mlAlgorithmName")
+                                    text: I18n.t("mlAlgorithmName", appSettings.language)
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: "#666"
                                     Layout.preferredWidth: 140
                                 }
                                 Text {
-                                    text: I18n.t("mlCategory")
+                                    text: I18n.t("mlCategory", appSettings.language)
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: "#666"
@@ -901,7 +901,7 @@ Window {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("mlAlgorithmCount").replace("{0}", filteredAlgorithms.length)
+                                text: I18n.t("mlAlgorithmCount", appSettings.language).replace("{0}", filteredAlgorithms.length)
                                 font.pixelSize: 12
                                 color: "#888"
                             }
@@ -951,7 +951,7 @@ Window {
 
                                     Text {
                                         anchors.horizontalCenter: parent.horizontalCenter
-                                        text: I18n.t("mlSelectAlgorithm")
+                                        text: I18n.t("mlSelectAlgorithm", appSettings.language)
                                         font.pixelSize: 14
                                         color: "#888"
                                     }
@@ -1026,7 +1026,7 @@ Window {
 
                                 // 核心原理
                                 DetailSection {
-                                    title: I18n.t("mlCorePrinciple")
+                                    title: I18n.t("mlCorePrinciple", appSettings.language)
                                     icon: "\u{1F9E0}"
                                     content: selectedAlgorithmIndex >= 0 && selectedAlgorithmIndex < filteredAlgorithms.length ? filteredAlgorithms[selectedAlgorithmIndex].principle : ""
                                     bgColor: "#fff3e0"
@@ -1035,7 +1035,7 @@ Window {
 
                                 // 关键公式
                                 DetailSection {
-                                    title: I18n.t("mlKeyFormula")
+                                    title: I18n.t("mlKeyFormula", appSettings.language)
                                     icon: "\u{1F4DD}"
                                     content: selectedAlgorithmIndex >= 0 && selectedAlgorithmIndex < filteredAlgorithms.length ? filteredAlgorithms[selectedAlgorithmIndex].formula : ""
                                     bgColor: "#e3f2fd"
@@ -1045,7 +1045,7 @@ Window {
 
                                 // 优点
                                 DetailSection {
-                                    title: I18n.t("mlPros")
+                                    title: I18n.t("mlPros", appSettings.language)
                                     icon: "\u{2705}"
                                     content: selectedAlgorithmIndex >= 0 && selectedAlgorithmIndex < filteredAlgorithms.length ? filteredAlgorithms[selectedAlgorithmIndex].pros : ""
                                     bgColor: "#e8f5e9"
@@ -1054,7 +1054,7 @@ Window {
 
                                 // 缺点
                                 DetailSection {
-                                    title: I18n.t("mlCons")
+                                    title: I18n.t("mlCons", appSettings.language)
                                     icon: "\u{26A0}"
                                     content: selectedAlgorithmIndex >= 0 && selectedAlgorithmIndex < filteredAlgorithms.length ? filteredAlgorithms[selectedAlgorithmIndex].cons : ""
                                     bgColor: "#ffebee"
@@ -1063,7 +1063,7 @@ Window {
 
                                 // 应用场景
                                 DetailSection {
-                                    title: I18n.t("mlApplications")
+                                    title: I18n.t("mlApplications", appSettings.language)
                                     icon: "\u{1F3AF}"
                                     content: selectedAlgorithmIndex >= 0 && selectedAlgorithmIndex < filteredAlgorithms.length ? filteredAlgorithms[selectedAlgorithmIndex].applications : ""
                                     bgColor: "#f3e5f5"
@@ -1086,7 +1086,7 @@ Window {
                                         spacing: 4
 
                                         Text {
-                                            text: "\u{1F4E6} " + I18n.t("mlLibraries")
+                                            text: "\u{1F4E6} " + I18n.t("mlLibraries", appSettings.language)
                                             font.pixelSize: 12
                                             color: "#90a4ae"
                                         }
@@ -1113,7 +1113,7 @@ Window {
                                         }
 
                                         ToolTip.visible: containsMouse
-                                        ToolTip.text: I18n.t("mlClickToCopy")
+                                        ToolTip.text: I18n.t("mlClickToCopy", appSettings.language)
                                         ToolTip.delay: 500
                                     }
                                 }

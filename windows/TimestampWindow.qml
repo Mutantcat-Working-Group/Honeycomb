@@ -9,7 +9,7 @@ Window {
     height: 650
     minimumWidth: 650
     minimumHeight: 550
-    title: I18n.t("toolTimestamp")
+    title: I18n.t("toolTimestamp", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -128,13 +128,13 @@ Window {
                 spacing: 5
                 
                 Text {
-                    text: I18n.t("toolTimestamp")
+                    text: I18n.t("toolTimestamp", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                 }
                 Text {
-                    text: I18n.t("toolTimestampDesc")
+                    text: I18n.t("toolTimestampDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -168,7 +168,7 @@ Window {
                             spacing: 4
                             
                             Text {
-                                text: I18n.t("currentTime")
+                                text: I18n.t("currentTime", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#d9ffffff"
                             }
@@ -183,7 +183,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("useCurrentTime")
+                            text: I18n.t("useCurrentTime", appSettings.language)
                             height: 36
                             onClicked: {
                                 selectedTimestamp = currentTimestamp
@@ -203,7 +203,7 @@ Window {
                     }
                     
                     Text {
-                        text: I18n.t("timestamp") + ": " + Math.floor(currentTimestamp)
+                        text: I18n.t("timestamp", appSettings.language) + ": " + Math.floor(currentTimestamp)
                         font.pixelSize: 12
                         color: "#d9ffffff"
                         font.family: "Consolas, Microsoft YaHei"
@@ -223,70 +223,70 @@ Window {
                     
                     // 时间戳格式列表
                     TimestampItem {
-                        label: I18n.t("timestampMs")
+                        label: I18n.t("timestampMs", appSettings.language)
                         value: Math.floor(selectedTimestamp).toString()
                         format: "ms"
                         desc: "1733820123456"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampSec")
+                        label: I18n.t("timestampSec", appSettings.language)
                         value: Math.floor(selectedTimestamp / 1000).toString()
                         format: "sec"
                         desc: "1733820123"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampISO")
+                        label: I18n.t("timestampISO", appSettings.language)
                         value: formatDateTime(selectedTimestamp, "iso")
                         format: "iso"
                         desc: "2024-12-10T12:00:00.000Z"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampUTC")
+                        label: I18n.t("timestampUTC", appSettings.language)
                         value: formatDateTime(selectedTimestamp, "utc")
                         format: "utc"
                         desc: "Mon, 10 Dec 2024 12:00:00 GMT"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampLocal")
+                        label: I18n.t("timestampLocal", appSettings.language)
                         value: formatDateTime(selectedTimestamp, "local")
                         format: "local"
                         desc: "2024-12-10 20:00:00"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampDate")
+                        label: I18n.t("timestampDate", appSettings.language)
                         value: formatDateTime(selectedTimestamp, "date")
                         format: "date"
                         desc: "2024-12-10"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampTime")
+                        label: I18n.t("timestampTime", appSettings.language)
                         value: formatDateTime(selectedTimestamp, "time")
                         format: "time"
                         desc: "20:00:00"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampFull")
+                        label: I18n.t("timestampFull", appSettings.language)
                         value: formatDateTime(selectedTimestamp, "full")
                         format: "full"
                         desc: "2024-12-10 20:00:00.123"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampCompact")
+                        label: I18n.t("timestampCompact", appSettings.language)
                         value: formatDateTime(selectedTimestamp, "compact")
                         format: "compact"
                         desc: "20241210200000"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampChinese")
+                        label: I18n.t("timestampChinese", appSettings.language)
                         value: formatDateTime(selectedTimestamp, "chinese")
                         format: "chinese"
                         desc: "2024年12月10日 20时00分00秒"
@@ -358,7 +358,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("sync")
+                    text: I18n.t("sync", appSettings.language)
                     width: 60
                     height: 32
                     onClicked: {
@@ -378,12 +378,12 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("copy")
+                    text: I18n.t("copy", appSettings.language)
                     width: 60
                     height: 32
                     onClicked: {
                         copyToClipboard(value)
-                        text = I18n.t("copied")
+                        text = I18n.t("copied", appSettings.language)
                         copyResetTimer.start()
                     }
                     background: Rectangle {
@@ -403,13 +403,13 @@ Window {
                     Timer {
                         id: copyResetTimer
                         interval: 1500
-                        onTriggered: parent.text = I18n.t("copy")
+                        onTriggered: parent.text = I18n.t("copy", appSettings.language)
                     }
                 }
             }
             
             Text {
-                text: I18n.t("example") + ": " + desc
+                text: I18n.t("example", appSettings.language) + ": " + desc
                 font.pixelSize: 11
                 color: "#999"
                 Layout.fillWidth: true

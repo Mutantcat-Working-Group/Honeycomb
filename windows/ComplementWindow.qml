@@ -9,7 +9,7 @@ Window {
     height: 550
     minimumWidth: 500
     minimumHeight: 500
-    title: I18n.t("toolComplement")
+    title: I18n.t("toolComplement", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -42,7 +42,7 @@ Window {
         var dec = parseInt(decStr)
         if (isNaN(dec)) {
             hasError = true
-            errorMsg = I18n.t("complementInvalidInput")
+            errorMsg = I18n.t("complementInvalidInput", appSettings.language)
             clearResults()
             return
         }
@@ -52,7 +52,7 @@ Window {
         
         if (dec > maxPositive || dec < minNegative) {
             hasError = true
-            errorMsg = I18n.t("complementOverflow") + " [" + minNegative + ", " + maxPositive + "]"
+            errorMsg = I18n.t("complementOverflow", appSettings.language) + " [" + minNegative + ", " + maxPositive + "]"
             clearResults()
             return
         }
@@ -106,7 +106,7 @@ Window {
         binStr = binStr.replace(/\s/g, "")
         if (!/^[01]+$/.test(binStr)) {
             hasError = true
-            errorMsg = I18n.t("complementInvalidBinary")
+            errorMsg = I18n.t("complementInvalidBinary", appSettings.language)
             clearResults()
             return
         }
@@ -149,7 +149,7 @@ Window {
         binStr = binStr.replace(/\s/g, "")
         if (!/^[01]+$/.test(binStr)) {
             hasError = true
-            errorMsg = I18n.t("complementInvalidBinary")
+            errorMsg = I18n.t("complementInvalidBinary", appSettings.language)
             clearResults()
             return
         }
@@ -187,7 +187,7 @@ Window {
         binStr = binStr.replace(/\s/g, "")
         if (!/^[01]+$/.test(binStr)) {
             hasError = true
-            errorMsg = I18n.t("complementInvalidBinary")
+            errorMsg = I18n.t("complementInvalidBinary", appSettings.language)
             clearResults()
             return
         }
@@ -271,14 +271,14 @@ Window {
                 spacing: 5
                 
                 Text {
-                    text: I18n.t("toolComplement")
+                    text: I18n.t("toolComplement", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 Text {
-                    text: I18n.t("toolComplementDesc")
+                    text: I18n.t("toolComplementDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -298,7 +298,7 @@ Window {
                 spacing: 15
                 
                 Text {
-                    text: I18n.t("bitWidth") + ":"
+                    text: I18n.t("bitWidth", appSettings.language) + ":"
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -367,7 +367,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: I18n.t("decimal") + ":"
+                            text: I18n.t("decimal", appSettings.language) + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -379,7 +379,7 @@ Window {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             text: decimalValue
-                            placeholderText: I18n.t("decimalPlaceholder")
+                            placeholderText: I18n.t("decimalPlaceholder", appSettings.language)
                             font.pixelSize: 14
                             font.family: "Consolas, Microsoft YaHei"
                             verticalAlignment: Text.AlignVCenter
@@ -393,7 +393,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("convertBtn")
+                            text: I18n.t("convertBtn", appSettings.language)
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             onClicked: calculateFromDecimal(decInput.text)
@@ -428,7 +428,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: I18n.t("originalCode") + ":"
+                            text: I18n.t("originalCode", appSettings.language) + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -440,7 +440,7 @@ Window {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             text: originalCode
-                            placeholderText: I18n.t("binaryPlaceholder")
+                            placeholderText: I18n.t("binaryPlaceholder", appSettings.language)
                             font.pixelSize: 14
                             font.family: "Consolas"
                             verticalAlignment: Text.AlignVCenter
@@ -454,7 +454,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("convertBtn")
+                            text: I18n.t("convertBtn", appSettings.language)
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             onClicked: calculateFromOriginal(origInput.text)
@@ -473,7 +473,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("copy")
+                            text: I18n.t("copy", appSettings.language)
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             enabled: originalCode.length > 0
@@ -511,7 +511,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: I18n.t("inverseCode") + ":"
+                            text: I18n.t("inverseCode", appSettings.language) + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -523,7 +523,7 @@ Window {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             text: inverseCode
-                            placeholderText: I18n.t("binaryPlaceholder")
+                            placeholderText: I18n.t("binaryPlaceholder", appSettings.language)
                             font.pixelSize: 14
                             font.family: "Consolas"
                             verticalAlignment: Text.AlignVCenter
@@ -537,7 +537,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("convertBtn")
+                            text: I18n.t("convertBtn", appSettings.language)
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             onClicked: calculateFromInverse(invInput.text)
@@ -556,7 +556,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("copy")
+                            text: I18n.t("copy", appSettings.language)
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             enabled: inverseCode.length > 0
@@ -594,7 +594,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: I18n.t("complementCode") + ":"
+                            text: I18n.t("complementCode", appSettings.language) + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -606,7 +606,7 @@ Window {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             text: complementCode
-                            placeholderText: I18n.t("binaryPlaceholder")
+                            placeholderText: I18n.t("binaryPlaceholder", appSettings.language)
                             font.pixelSize: 14
                             font.family: "Consolas"
                             verticalAlignment: Text.AlignVCenter
@@ -620,7 +620,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("convertBtn")
+                            text: I18n.t("convertBtn", appSettings.language)
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             onClicked: calculateFromComplement(compInput.text)
@@ -639,7 +639,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("copy")
+                            text: I18n.t("copy", appSettings.language)
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             enabled: complementCode.length > 0
@@ -682,19 +682,19 @@ Window {
                     spacing: 4
                     
                     Text {
-                        text: I18n.t("complementTip1")
+                        text: I18n.t("complementTip1", appSettings.language)
                         font.pixelSize: 11
                         color: "#666"
                         anchors.horizontalCenter: parent.horizontalCenter
                     }
                     Text {
-                        text: I18n.t("complementTip2")
+                        text: I18n.t("complementTip2", appSettings.language)
                         font.pixelSize: 11
                         color: "#666"
                         anchors.horizontalCenter: parent.horizontalCenter
                     }
                     Text {
-                        text: I18n.t("complementTip3")
+                        text: I18n.t("complementTip3", appSettings.language)
                         font.pixelSize: 11
                         color: "#666"
                         anchors.horizontalCenter: parent.horizontalCenter

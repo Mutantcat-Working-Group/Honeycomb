@@ -273,12 +273,8 @@ function getEnLang() {
         toolFileSha256Desc: "Drop file to calculate SHA256",
         toolFileInfo: "File Info",
         toolFileInfoDesc: "View file metadata and hashes",
-        fileHash: "File Hash",
-        fileHashDesc: "Drop a file or enter path to calculate file hash",
         filePath: "File Path",
         filePathPlaceholder: "Enter full file path, or drop a file...",
-        fileHashDropTip: "Drop to calculate file hash",
-        fileHashResultPlaceholder: "Drop a file or click calculate to show result",
         toolSha1: "SHA1 Hash",
         toolSha1Desc: "String to SHA1",
         toolSha256: "SHA256 Hash",
@@ -411,26 +407,18 @@ function getEnLang() {
         settingsLanguageDesc: "Select interface language. Changes take effect after reopening windows.",
         currentLanguage: "Current Language",
         settingsTip: "Tip",
-        settingsTipDesc: "After switching languages, the main interface will update immediately. Opened tool windows need to be closed and reopened to see the new language.",
-        settingsAbout: "About",
+        settingsTipDesc: "Switching languages updates the main window and any open tool windows immediately, no restart needed.",
         
         // Agent Prompt
         agentWorkspace: "Workspace",
         agentSelectFolder: "Select Folder",
-        agentRefresh: "Refresh",
-        agentNewFile: "New File",
-        agentNewFolder: "New Folder",
         agentRename: "Rename",
         agentDelete: "Delete",
         agentSave: "Save",
         agentOpenInExplorer: "Open in Explorer",
         agentCopyAbsPath: "Copy Absolute Path",
         agentCopyRelPath: "Copy Relative Path",
-        agentPasteImage: "Paste from Clipboard",
-        agentDragHint: "or drag images to the area below",
         agentImageCount: "{0} images",
-        agentEmptyFolder: "No folder selected",
-        agentSelectFileHint: "Select a file to view content",
         agentDropImageHint: "Drop images here\nor click the button above to paste",
         agentPromptGenerateTitle: "Generate Prompt",
         agentPromptSelectFiles: "Select files to include in the prompt:",
@@ -441,20 +429,11 @@ function getEnLang() {
         agentPreviewMarkdown: "MD Preview",
         agentSpecCheatsheet: "📋 Spec Cheatsheet",
         agentSpecCheatsheetTitle: "Spec Cheatsheet - OpenSpec Workflow",
-        agentSpecStepExplore: "1. Explore",
-        agentSpecStepExploreDesc: "Run /explore to describe the current behavior, constraints, related code, and unknowns before touching anything.",
-        agentSpecStepPropose: "2. Propose",
-        agentSpecStepProposeDesc: "Run /propose to write a structured change proposal: Why / What / Impact, listing added/changed/removed scope.",
-        agentSpecStepApply: "3. Apply",
-        agentSpecStepApplyDesc: "Run /apply to implement requirements one by one; tick each Requirement off as it is verified.",
-        agentSpecStepArchive: "4. Archive",
-        agentSpecStepArchiveDesc: "Run /archive to move shipped capabilities from changes/ into archive/ and keep the workspace clean.",
         agentSpecFlowTip: "Tip: pause at each phase and let the Agent report current status before moving on — do not skip steps.",
         agentSpecClose: "Close",
         
         // ML Handbook/NN Table/Layer Table UI Text
         mlSearchPlaceholder: "Search algorithm name or description...",
-        mlAllCategories: "All",
         mlAlgorithmName: "Algorithm",
         mlCategory: "Category",
         mlSelectAlgorithm: "Select an algorithm from the list",
@@ -541,8 +520,6 @@ function getEnLang() {
         contextFloatPaste: "Paste",
         contextFloatDelete: "Delete",
         contextFloatSelectAll: "Select All",
-        contextFloatUndoSteps: "Undo",
-        contextFloatRedoSteps: "Redo",
         contextFloatCharCount: "Characters",
         contextFloatTip: "Write AI context prompts, pin to float, Ctrl+Z(Command+z) undo, Ctrl+Y(Command+Shift+z) redo",
         contextFloatPlaceholder: "Enter context prompts here...",
@@ -569,9 +546,6 @@ function getEnLang() {
         
         // Changelog window
         changelogTitle: "Changelog",
-        changelogVersion: "Version",
-        changelogDate: "Date",
-        changelogDescription: "Description",
         changelog20261113: "First Public Release: Install, Offline Use and Checksums",
         changelog20261113Desc: "The first release aimed at users outside the team: the README now documents the three-platform installers, how to verify them with the published checksums, how to build from source, and how the toolbox works offline; the version scheme becomes major.minor.release-date with CMake as the single source; the About and Changelog windows are updated to 1.1.20261113",
         changelog20260929: "New Game Development Section",
@@ -631,7 +605,6 @@ function getEnLang() {
         jsonInputPlaceholder: "Enter or paste JSON data here...",
         jsonFormatError: "JSON format error: ",
         jsonCharCount: "Characters",
-        jsonClickToFormat: "Click to format",
         jsonCopyResult: "Copy Result",
         jsonClearInput: "Clear",
         randomNumLength: "Length",
@@ -657,13 +630,8 @@ function getEnLang() {
         batchBarcodeCountPreview: "Will generate %1 files: %2 ~ %3",
         batchBarcodeStartBtn: "Start",
         batchBarcodeCancelBtn: "Cancel",
-        batchBarcodeCompleted: "Done %1/%2, saved to %3",
         batchBarcodeInvalidRange: "Start must be less than or equal to end",
-        batchBarcodeInvalidInput: "Please enter valid start and end numbers",
-        batchBarcodeInvalidDir: "Output folder is invalid",
         batchBarcodeEmptyHint: "Enter start and end numbers above",
-        batchBarcodeSuccessTitle: "Completed",
-        batchBarcodePartialTitle: "Partial",
         batchBarcodeRetry: "Run again",
         batchBarcodeProgressLabel: "Progress",
 
@@ -677,7 +645,6 @@ function getEnLang() {
         qrScanClipboard: "From Clipboard",
         qrScanScreenshot: "Screenshot",
         qrScanResult: "Scan Result",
-        qrScanFormat: "Format",
         qrScanNoResult: "No QR code or barcode detected",
         qrScanNoImage: "Click buttons above to load or capture image",
         
@@ -692,13 +659,9 @@ function getEnLang() {
         outputPlaceholder: "The result will be displayed here...",
         clearInput: "Clear",
         copyResult: "Copy Result",
-        process: "Process",
-        removedChars: "Removed",
         spaceCount: "Spaces",
         currentMode: "Current Mode",
         clickToProcess: "Click to process",
-        textTooLong: "Text too long, please process in parts (max 100k chars)",
-        processError: "Processing error, please check the text",
         
         // Trim Newline tool
         trimAllNewlines: "All Newlines",
@@ -745,8 +708,6 @@ function getEnLang() {
         wordCountAnalyzeBtn: "Analyze",
         wordCountPlaceholder: "Paste or enter the text to analyze...",
         statsResult: "Statistics",
-        charStats: "📝 Character Stats",
-        textStats: "📄 Text Stats",
         totalChars: "Total Characters",
         charsNoSpace: "Chars (no spaces)",
         chineseChars: "Chinese Chars",
@@ -787,7 +748,6 @@ function getEnLang() {
         
         // Color Converter tool
         randomColor: "Random Color",
-        colorTip: "Click the button above to generate a random color, or modify the color values below",
         colorHex: "HEX (#RRGGBB)",
         colorHexNoHash: "HEX (RRGGBB)",
         colorRGB: "RGB",
@@ -913,7 +873,6 @@ function getEnLang() {
         casePlaceholder: "Enter text to convert...",
         caseTips: "Tips",
         caseTipsContent: "• UPPERCASE: hello → HELLO  • lowercase: HELLO → hello  • Capitalize: hello world → Hello world  • Title Case: hello world → Hello World  • tOGGLE: HeLLo → hEllO",
-        convert: "Convert",
         outputText: "Output Result",
         
         // Help Window
@@ -1036,7 +995,6 @@ function getEnLang() {
         winEncryptAlgorithm: "Hash Algorithm",
         winEncryptPowerShell: "PowerShell Command",
         winEncryptCmd: "CMD Command",
-        winEncryptEnterFile: "Please enter file path first",
         winEncryptTip: "Tip: PowerShell supports all algorithms, CMD may not support SHA384 and SHA512 in some Windows versions",
         
         // MD5 Encrypt tool
@@ -1063,13 +1021,9 @@ function getEnLang() {
         
         // Random MAC Address tool
         generateCount: "Generate Count",
-        vendor: "Vendor",
         format: "Format",
         caseType: "Case",
         random: "Random",
-        vendor1: "Vendor 1",
-        vendor2: "Vendor 2",
-        vendor3: "Vendor 3",
         colonFormat: "Colon separated (00:11:22)",
         hyphenFormat: "Hyphen separated (00-11-22)",
         noFormat: "No separator (001122)",
@@ -1093,7 +1047,6 @@ function getEnLang() {
         
         // UUID tool
         version: "Version",
-        defaultFormat: "Default",
         
         // WebSocket Test tool
         serverUrl: "Server URL",
@@ -1166,7 +1119,6 @@ function getEnLang() {
         toolRegisterRange: "Register Address Range",
         toolRegisterRangeDesc: "Address range and max values for different bit-width registers",
         registerInfo: "Register Information",
-        tips: "Tips",
         
         // SM Crypto
         smCrypto: "SM Crypto",
@@ -1209,7 +1161,6 @@ function getEnLang() {
         success: "Success",
         you: "You",
         aiThinking: "AI is responding...",
-        thinking: "Thinking...",
         startChatHint: "Enter a message to start chatting",
         chatInputPlaceholder: "Enter message...",
         stop: "Stop",
@@ -1233,7 +1184,6 @@ function getEnLang() {
         aiReducerRewritePlaceholder: "Enter your rewritten text here...",
 
         // Window Element Picker
-        windowInspectorStart: "Start Capture",
         windowInspectorPickAnchor: "Pick Anchor",
         windowInspectorCancel: "Cancel",
         windowInspectorHotkey: "Global Hotkey",
@@ -1242,9 +1192,7 @@ function getEnLang() {
         windowInspectorHotkeyInactive: "Hotkey inactive",
         windowInspectorDelay: "Start Delay (ms)",
         windowInspectorStatusIdle: "Ready",
-        windowInspectorStatusWaiting: "Waiting for capture…",
         windowInspectorStatusPicking: "Click a target component; Esc to cancel",
-        windowInspectorStatusCaptured: "Captured",
         windowInspectorStatusDenied: "Accessibility permission not granted",
         windowInspectorStatusWayland: "Wayland detected: global hotkey unavailable",
         windowInspectorPermTitle: "Accessibility Permission Required",

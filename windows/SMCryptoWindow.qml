@@ -8,7 +8,7 @@ Window {
     id: smCryptoWindow
     width: 700
     height: 720
-    title: I18n.t("smCrypto")
+    title: I18n.t("smCrypto", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -24,7 +24,7 @@ Window {
     Dialog {
         id: errorDialog
         property string text: ""
-        title: I18n.t("error")
+        title: I18n.t("error", appSettings.language)
         standardButtons: Dialog.Ok
         anchors.centerIn: parent
         modal: true
@@ -47,7 +47,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("smCrypto")
+                text: I18n.t("smCrypto", appSettings.language)
                 font.pixelSize: 24
                 font.bold: true
                 color: "#333"
@@ -55,7 +55,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("smCryptoDesc")
+                text: I18n.t("smCryptoDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666"
                 Layout.alignment: Qt.AlignHCenter
@@ -73,7 +73,7 @@ Window {
                 spacing: 20
                 
                 Text {
-                    text: I18n.t("algorithm") + ":"
+                    text: I18n.t("algorithm", appSettings.language) + ":"
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -81,7 +81,7 @@ Window {
                 
                 RadioButton {
                     id: sm3Radio
-                    text: "SM3 (" + I18n.t("hash") + ")"
+                    text: "SM3 (" + I18n.t("hash", appSettings.language) + ")"
                     checked: true
                     onCheckedChanged: {
                         if (checked) crypto.algorithm = "SM3"
@@ -90,7 +90,7 @@ Window {
                 
                 RadioButton {
                     id: sm4Radio
-                    text: "SM4 (" + I18n.t("symmetric") + ")"
+                    text: "SM4 (" + I18n.t("symmetric", appSettings.language) + ")"
                     onCheckedChanged: {
                         if (checked) crypto.algorithm = "SM4"
                     }
@@ -106,7 +106,7 @@ Window {
                 visible: sm4Radio.checked
                 
                 Text {
-                    text: I18n.t("mode") + ":"
+                    text: I18n.t("mode", appSettings.language) + ":"
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -133,7 +133,7 @@ Window {
                 
                 CheckBox {
                     id: uppercaseCheck
-                    text: I18n.t("uppercase")
+                    text: I18n.t("uppercase", appSettings.language)
                     onCheckedChanged: crypto.uppercase = checked
                 }
             }
@@ -148,7 +148,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("key") + " (32 Hex):"
+                        text: I18n.t("key", appSettings.language) + " (32 Hex):"
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -157,7 +157,7 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Button {
-                        text: I18n.t("generateKey")
+                        text: I18n.t("generateKey", appSettings.language)
                         
                         contentItem: Text {
                             text: parent.text
@@ -185,7 +185,7 @@ Window {
                 TextField {
                     id: keyInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("enterKeyHex")
+                    placeholderText: I18n.t("enterKeyHex", appSettings.language)
                     font.family: "Consolas"
                     font.pixelSize: 14
                     maximumLength: 32
@@ -220,7 +220,7 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Button {
-                        text: I18n.t("generateIV")
+                        text: I18n.t("generateIV", appSettings.language)
                         
                         contentItem: Text {
                             text: parent.text
@@ -248,7 +248,7 @@ Window {
                 TextField {
                     id: ivInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("enterIVHex")
+                    placeholderText: I18n.t("enterIVHex", appSettings.language)
                     font.family: "Consolas"
                     font.pixelSize: 14
                     maximumLength: 32
@@ -271,7 +271,7 @@ Window {
                 spacing: 8
                 
                 Text {
-                    text: I18n.t("inputText") + ":"
+                    text: I18n.t("inputText", appSettings.language) + ":"
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -285,8 +285,8 @@ Window {
                     TextArea {
                         id: inputText
                         placeholderText: sm3Radio.checked ? 
-                            I18n.t("enterTextToHash") :
-                            I18n.t("enterTextOrCipher")
+                            I18n.t("enterTextToHash", appSettings.language) :
+                            I18n.t("enterTextOrCipher", appSettings.language)
                         wrapMode: TextArea.Wrap
                         font.pixelSize: 14
                         color: "#333"
@@ -311,7 +311,7 @@ Window {
                 
                 CheckBox {
                     id: uppercaseSM3Check
-                    text: I18n.t("uppercase")
+                    text: I18n.t("uppercase", appSettings.language)
                     visible: sm3Radio.checked
                     onCheckedChanged: crypto.uppercase = checked
                 }
@@ -319,7 +319,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: sm3Radio.checked ? I18n.t("hash") : I18n.t("encrypt")
+                    text: sm3Radio.checked ? I18n.t("hash", appSettings.language) : I18n.t("encrypt", appSettings.language)
                     
                     contentItem: Text {
                         text: parent.text
@@ -346,7 +346,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("decrypt")
+                    text: I18n.t("decrypt", appSettings.language)
                     visible: sm4Radio.checked
                     
                     contentItem: Text {
@@ -370,7 +370,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("clearBtn")
+                    text: I18n.t("clearBtn", appSettings.language)
                     
                     contentItem: Text {
                         text: parent.text
@@ -416,7 +416,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("resultLabel") + ":"
+                            text: I18n.t("resultLabel", appSettings.language) + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -425,7 +425,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("copyBtn")
+                            text: I18n.t("copyBtn", appSettings.language)
                             visible: crypto.result.length > 0
                             
                             contentItem: Text {
@@ -473,7 +473,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("resultWillAppear")
+                                text: I18n.t("resultWillAppear", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#999"
                                 visible: crypto.result.length === 0
@@ -494,8 +494,8 @@ Window {
                     anchors.fill: parent
                     anchors.margins: 10
                     text: sm3Radio.checked ? 
-                        "SM3: " + I18n.t("sm3Desc") :
-                        "SM4: " + I18n.t("sm4Desc")
+                        "SM3: " + I18n.t("sm3Desc", appSettings.language) :
+                        "SM4: " + I18n.t("sm4Desc", appSettings.language)
                     font.pixelSize: 12
                     color: "#666"
                     wrapMode: Text.Wrap

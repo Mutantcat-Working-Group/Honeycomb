@@ -9,7 +9,7 @@ Window {
     height: 600
     minimumWidth: 700
     minimumHeight: 500
-    title: I18n.t("toolUtf8")
+    title: I18n.t("toolUtf8", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -81,14 +81,14 @@ Window {
                 spacing: 5
 
                 Text {
-                    text: I18n.t("toolUtf8")
+                    text: I18n.t("toolUtf8", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                 }
 
                 Text {
-                    text: I18n.t("toolUtf8Desc")
+                    text: I18n.t("toolUtf8Desc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -114,7 +114,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("plainText")
+                            text: I18n.t("plainText", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -123,7 +123,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Text {
-                            text: I18n.t("charCount") + ": " + leftText.length
+                            text: I18n.t("charCount", appSettings.language) + ": " + leftText.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -149,7 +149,7 @@ Window {
                                 id: leftArea
                                 text: leftText
                                 onTextChanged: leftText = text
-                                placeholderText: I18n.t("utf8PlaceholderText")
+                                placeholderText: I18n.t("utf8PlaceholderText", appSettings.language)
                                 font.pixelSize: 14
                                 font.family: "Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -168,13 +168,13 @@ Window {
 
                         Button {
                             id: copyLeftBtn
-                            text: I18n.t("copy")
+                            text: I18n.t("copy", appSettings.language)
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 36
                             enabled: leftText.length > 0
                             onClicked: {
                                 copyToClipboard(leftText)
-                                text = I18n.t("copied")
+                                text = I18n.t("copied", appSettings.language)
                                 copyLeftTimer.start()
                             }
                             background: Rectangle {
@@ -193,12 +193,12 @@ Window {
                             Timer {
                                 id: copyLeftTimer
                                 interval: 1500
-                                onTriggered: copyLeftBtn.text = I18n.t("copy")
+                                onTriggered: copyLeftBtn.text = I18n.t("copy", appSettings.language)
                             }
                         }
 
                         Button {
-                            text: I18n.t("clearBtn")
+                            text: I18n.t("clearBtn", appSettings.language)
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 36
                             onClicked: leftText = ""
@@ -227,7 +227,7 @@ Window {
                     spacing: 15
 
                     Button {
-                        text: "→\n" + I18n.t("toUtf8")
+                        text: "→\n" + I18n.t("toUtf8", appSettings.language)
                         Layout.fillWidth: true
                         Layout.preferredHeight: 70
                         enabled: leftText.length > 0
@@ -246,7 +246,7 @@ Window {
                     }
 
                     Button {
-                        text: "←\n" + I18n.t("fromUtf8")
+                        text: "←\n" + I18n.t("fromUtf8", appSettings.language)
                         Layout.fillWidth: true
                         Layout.preferredHeight: 70
                         enabled: rightText.length > 0
@@ -274,7 +274,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("utf8Text")
+                            text: I18n.t("utf8Text", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -283,7 +283,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Text {
-                            text: I18n.t("charCount") + ": " + rightText.length
+                            text: I18n.t("charCount", appSettings.language) + ": " + rightText.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -309,7 +309,7 @@ Window {
                                 id: rightArea
                                 text: rightText
                                 onTextChanged: rightText = text
-                                placeholderText: I18n.t("utf8PlaceholderCode")
+                                placeholderText: I18n.t("utf8PlaceholderCode", appSettings.language)
                                 font.pixelSize: 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -328,13 +328,13 @@ Window {
 
                         Button {
                             id: copyRightBtn
-                            text: I18n.t("copy")
+                            text: I18n.t("copy", appSettings.language)
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 36
                             enabled: rightText.length > 0
                             onClicked: {
                                 copyToClipboard(rightText)
-                                text = I18n.t("copied")
+                                text = I18n.t("copied", appSettings.language)
                                 copyRightTimer.start()
                             }
                             background: Rectangle {
@@ -353,12 +353,12 @@ Window {
                             Timer {
                                 id: copyRightTimer
                                 interval: 1500
-                                onTriggered: copyRightBtn.text = I18n.t("copy")
+                                onTriggered: copyRightBtn.text = I18n.t("copy", appSettings.language)
                             }
                         }
 
                         Button {
-                            text: I18n.t("clearBtn")
+                            text: I18n.t("clearBtn", appSettings.language)
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 36
                             onClicked: rightText = ""

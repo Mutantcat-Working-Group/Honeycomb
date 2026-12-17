@@ -8,7 +8,7 @@ Window {
     id: restfulTestWindow
     width: 900
     height: 750
-    title: I18n.t("toolRestfulTest")
+    title: I18n.t("toolRestfulTest", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -28,7 +28,7 @@ Window {
 
             // 标题
             Text {
-                text: I18n.t("toolRestfulTest")
+                text: I18n.t("toolRestfulTest", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -36,7 +36,7 @@ Window {
             }
 
             Text {
-                text: I18n.t("toolRestfulTestDesc")
+                text: I18n.t("toolRestfulTestDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -68,7 +68,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("httpMethod")
+                            text: I18n.t("httpMethod", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -94,7 +94,7 @@ Window {
                         }
 
                         Text {
-                            text: I18n.t("requestUrl")
+                            text: I18n.t("requestUrl", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -105,7 +105,7 @@ Window {
                             id: urlInput
                             Layout.fillWidth: true
                             text: "https://httpbin.org/get"
-                            placeholderText: I18n.t("enterRequestUrl")
+                            placeholderText: I18n.t("enterRequestUrl", appSettings.language)
                             font.pixelSize: 14
 
                             background: Rectangle {
@@ -130,7 +130,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("contentType")
+                            text: I18n.t("contentType", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -166,7 +166,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("sendRequest")
+                            text: I18n.t("sendRequest", appSettings.language)
                             Layout.preferredWidth: 100
                             Layout.preferredHeight: 32
                             enabled: !restfulTest.isLoading
@@ -207,7 +207,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("requestHeaders")
+                            text: I18n.t("requestHeaders", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -256,7 +256,7 @@ Window {
                     spacing: 10
 
                     Text {
-                        text: I18n.t("requestBody")
+                        text: I18n.t("requestBody", appSettings.language)
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -270,7 +270,7 @@ Window {
                         TextArea {
                             id: bodyInput
                             text: ""
-                            placeholderText: I18n.t("enterRequestBody")
+                            placeholderText: I18n.t("enterRequestBody", appSettings.language)
                             font.pixelSize: 12
                             font.family: "Consolas, Monaco, monospace"
 
@@ -308,7 +308,7 @@ Window {
                                             Layout.fillWidth: true
 
                                             Text {
-                                                text: I18n.t("responseStatus")
+                                                text: I18n.t("responseStatus", appSettings.language)
                                                 font.pixelSize: 14
                                                 font.bold: true
                                                 color: "#333333"
@@ -340,8 +340,8 @@ Window {
                                                 id: responseComboBox
                                                 Layout.preferredWidth: 120
                                                 model: [
-                                                    { text: I18n.t("responseBody"), value: "body" },
-                                                    { text: I18n.t("responseHeaders"), value: "headers" }
+                                                    { text: I18n.t("responseBody", appSettings.language), value: "body" },
+                                                    { text: I18n.t("responseHeaders", appSettings.language), value: "headers" }
                                                 ]
                                                 textRole: "text"
                                                 valueRole: "value"
@@ -356,7 +356,7 @@ Window {
                                             }
 
                                             Button {
-                                                text: I18n.t("clearResponse")
+                                                text: I18n.t("clearResponse", appSettings.language)
                                                 Layout.preferredWidth: 80
                                                 Layout.preferredHeight: 28
 
@@ -410,7 +410,7 @@ Window {
 
                                 Text {
                                     anchors.centerIn: parent
-                                    text: I18n.t("noResponse")
+                                    text: I18n.t("noResponse", appSettings.language)
                                     font.pixelSize: 14
                                     color: "#999999"
                                     visible: restfulTest.response.length === 0
@@ -441,7 +441,7 @@ Window {
 
                                 Text {
                                     anchors.centerIn: parent
-                                    text: I18n.t("noHeaders")
+                                    text: I18n.t("noHeaders", appSettings.language)
                                     font.pixelSize: 14
                                     color: "#999999"
                                     visible: restfulTest.responseHeaders.length === 0

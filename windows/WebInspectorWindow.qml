@@ -10,7 +10,7 @@ Window {
     height: 820
     minimumWidth: 900
     minimumHeight: 600
-    title: I18n.t("toolWebInspector")
+    title: I18n.t("toolWebInspector", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -366,27 +366,27 @@ Window {
                         enabled: webView.canGoBack
                         onClicked: webView.goBack()
                         ToolTip.visible: hovered
-                        ToolTip.text: I18n.t("webInspectorBack")
+                        ToolTip.text: I18n.t("webInspectorBack", appSettings.language)
                     }
                     NavButton {
                         text: "▶"
                         enabled: webView.canGoForward
                         onClicked: webView.goForward()
                         ToolTip.visible: hovered
-                        ToolTip.text: I18n.t("webInspectorForward")
+                        ToolTip.text: I18n.t("webInspectorForward", appSettings.language)
                     }
                     NavButton {
                         text: webView.loading ? "✕" : "⟳"
                         onClicked: webView.loading ? webView.stop() : webView.reload()
                         ToolTip.visible: hovered
-                        ToolTip.text: webView.loading ? I18n.t("webInspectorStop") : I18n.t("webInspectorReload")
+                        ToolTip.text: webView.loading ? I18n.t("webInspectorStop", appSettings.language) : I18n.t("webInspectorReload", appSettings.language)
                     }
 
                     TextField {
                         id: urlBar
                         Layout.fillWidth: true
                         Layout.preferredHeight: 34
-                        placeholderText: I18n.t("webInspectorUrlPlaceholder")
+                        placeholderText: I18n.t("webInspectorUrlPlaceholder", appSettings.language)
                         selectByMouse: true
                         font.pixelSize: 13
                         color: "#333333"
@@ -405,7 +405,7 @@ Window {
 
                     // 前往（主按钮）
                     Button {
-                        text: I18n.t("webInspectorGo")
+                        text: I18n.t("webInspectorGo", appSettings.language)
                         implicitHeight: 34
                         implicitWidth: 64
                         onClicked: rootWindow.navigate(urlBar.text)
@@ -443,8 +443,8 @@ Window {
                                 anchors.verticalCenter: parent.verticalCenter
                             }
                             Text {
-                                text: rootWindow.pickMode ? I18n.t("webInspectorPicking")
-                                                          : I18n.t("webInspectorPick")
+                                text: rootWindow.pickMode ? I18n.t("webInspectorPicking", appSettings.language)
+                                                          : I18n.t("webInspectorPick", appSettings.language)
                                 color: rootWindow.pickMode ? "#ffffff" : "#0078d4"
                                 font.pixelSize: 13
                                 font.bold: true
@@ -459,7 +459,7 @@ Window {
                             border.width: 1
                         }
                         ToolTip.visible: hovered
-                        ToolTip.text: I18n.t("webInspectorPickToggleHint")
+                        ToolTip.text: I18n.t("webInspectorPickToggleHint", appSettings.language)
                     }
                 }
             }
@@ -557,7 +557,7 @@ Window {
                         Text {
                             id: hintText
                             anchors.centerIn: parent
-                            text: I18n.t("webInspectorPickHint")
+                            text: I18n.t("webInspectorPickHint", appSettings.language)
                             color: "#ffffff"
                             font.pixelSize: 12
                         }
@@ -581,7 +581,7 @@ Window {
                             Layout.fillWidth: true
                             spacing: 8
                             Text {
-                                text: I18n.t("webInspectorPanelTitle")
+                                text: I18n.t("webInspectorPanelTitle", appSettings.language)
                                 font.pixelSize: 16
                                 font.bold: true
                                 color: "#333333"
@@ -589,7 +589,7 @@ Window {
                             }
                             // 复制（主按钮）
                             Button {
-                                text: I18n.t("webInspectorCopy")
+                                text: I18n.t("webInspectorCopy", appSettings.language)
                                 enabled: infoArea.text.length > 0
                                 implicitHeight: 32
                                 implicitWidth: 60
@@ -613,7 +613,7 @@ Window {
                             }
                             // 清空（次按钮）
                             Button {
-                                text: I18n.t("webInspectorClear")
+                                text: I18n.t("webInspectorClear", appSettings.language)
                                 enabled: infoArea.text.length > 0
                                 implicitHeight: 32
                                 implicitWidth: 60
@@ -673,7 +673,7 @@ Window {
 
                                 Text {
                                     Layout.alignment: Qt.AlignHCenter
-                                    text: I18n.t("webInspectorEmptyTitle")
+                                    text: I18n.t("webInspectorEmptyTitle", appSettings.language)
                                     font.pixelSize: 15
                                     font.bold: true
                                     color: "#333333"
@@ -683,7 +683,7 @@ Window {
                                     Layout.fillWidth: true
                                     horizontalAlignment: Text.AlignHCenter
                                     wrapMode: Text.WordWrap
-                                    text: I18n.t("webInspectorPanelHint")
+                                    text: I18n.t("webInspectorPanelHint", appSettings.language)
                                     color: "#999999"
                                     font.pixelSize: 12
                                     lineHeight: 1.4
@@ -737,7 +737,7 @@ Window {
             Text {
                 id: toastLabel
                 anchors.centerIn: parent
-                text: I18n.t("webInspectorCopied")
+                text: I18n.t("webInspectorCopied", appSettings.language)
                 color: "#ffffff"
                 font.pixelSize: 14
                 font.bold: true
@@ -755,8 +755,8 @@ Window {
     Dialog {
         id: authDialog
         title: authDialog.isProxy
-               ? I18n.t("webInspectorProxyAuth")
-               : I18n.t("webInspectorHttpAuth")
+               ? I18n.t("webInspectorProxyAuth", appSettings.language)
+               : I18n.t("webInspectorHttpAuth", appSettings.language)
         modal: true
         anchors.centerIn: Overlay.overlay
         width: 380
@@ -789,13 +789,13 @@ Window {
             padding: 12
             background: Rectangle { color: "transparent" }
             Button {
-                text: I18n.t("webInspectorAuthCancel")
+                text: I18n.t("webInspectorAuthCancel", appSettings.language)
                 DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
                 flat: true
                 onClicked: authDialog.cancel()
             }
             Button {
-                text: I18n.t("webInspectorAuthLogin")
+                text: I18n.t("webInspectorAuthLogin", appSettings.language)
                 DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
                 highlighted: true
                 onClicked: authDialog.submit()
@@ -811,8 +811,8 @@ Window {
                 font.pixelSize: 12
                 color: "#666666"
                 text: authDialog.isProxy
-                      ? I18n.t("webInspectorProxyAuthDesc")
-                      : I18n.t("webInspectorHttpAuthDesc")
+                      ? I18n.t("webInspectorProxyAuthDesc", appSettings.language)
+                      : I18n.t("webInspectorHttpAuthDesc", appSettings.language)
             }
 
             // URL 区域
@@ -821,8 +821,8 @@ Window {
                 spacing: 3
                 Text {
                     text: authDialog.isProxy
-                          ? I18n.t("webInspectorProxyHost")
-                          : I18n.t("webInspectorAuthUrl")
+                          ? I18n.t("webInspectorProxyHost", appSettings.language)
+                          : I18n.t("webInspectorAuthUrl", appSettings.language)
                     font.pixelSize: 12
                     color: "#333333"
                 }
@@ -842,7 +842,7 @@ Window {
                 spacing: 3
                 visible: authDialog.realmText.length > 0
                 Text {
-                    text: I18n.t("webInspectorAuthRealm")
+                    text: I18n.t("webInspectorAuthRealm", appSettings.language)
                     font.pixelSize: 12
                     color: "#333333"
                 }
@@ -860,7 +860,7 @@ Window {
                 Layout.fillWidth: true
                 spacing: 3
                 Text {
-                    text: I18n.t("webInspectorAuthUser")
+                    text: I18n.t("webInspectorAuthUser", appSettings.language)
                     font.pixelSize: 12
                     color: "#333333"
                 }
@@ -887,7 +887,7 @@ Window {
                 Layout.fillWidth: true
                 spacing: 3
                 Text {
-                    text: I18n.t("webInspectorAuthPass")
+                    text: I18n.t("webInspectorAuthPass", appSettings.language)
                     font.pixelSize: 12
                     color: "#333333"
                 }

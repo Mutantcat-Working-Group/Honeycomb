@@ -10,84 +10,84 @@ Window {
     height: 600
     minimumWidth: 600
     minimumHeight: 500
-    title: I18n.t("toolHttpStatus")
+    title: I18n.t("toolHttpStatus", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
     // HTTP状态码数据
     property var httpStatusData: [
         // 1xx 信息响应
-        { code: "100", name: "Continue", desc: I18n.t("httpStatus100") },
-        { code: "101", name: "Switching Protocols", desc: I18n.t("httpStatus101") },
-        { code: "102", name: "Processing", desc: I18n.t("httpStatus102") },
-        { code: "103", name: "Early Hints", desc: I18n.t("httpStatus103") },
+        { code: "100", name: "Continue", desc: I18n.t("httpStatus100", appSettings.language) },
+        { code: "101", name: "Switching Protocols", desc: I18n.t("httpStatus101", appSettings.language) },
+        { code: "102", name: "Processing", desc: I18n.t("httpStatus102", appSettings.language) },
+        { code: "103", name: "Early Hints", desc: I18n.t("httpStatus103", appSettings.language) },
         
         // 2xx 成功响应
-        { code: "200", name: "OK", desc: I18n.t("httpStatus200") },
-        { code: "201", name: "Created", desc: I18n.t("httpStatus201") },
-        { code: "202", name: "Accepted", desc: I18n.t("httpStatus202") },
-        { code: "203", name: "Non-Authoritative Information", desc: I18n.t("httpStatus203") },
-        { code: "204", name: "No Content", desc: I18n.t("httpStatus204") },
-        { code: "205", name: "Reset Content", desc: I18n.t("httpStatus205") },
-        { code: "206", name: "Partial Content", desc: I18n.t("httpStatus206") },
-        { code: "207", name: "Multi-Status", desc: I18n.t("httpStatus207") },
-        { code: "208", name: "Already Reported", desc: I18n.t("httpStatus208") },
-        { code: "226", name: "IM Used", desc: I18n.t("httpStatus226") },
+        { code: "200", name: "OK", desc: I18n.t("httpStatus200", appSettings.language) },
+        { code: "201", name: "Created", desc: I18n.t("httpStatus201", appSettings.language) },
+        { code: "202", name: "Accepted", desc: I18n.t("httpStatus202", appSettings.language) },
+        { code: "203", name: "Non-Authoritative Information", desc: I18n.t("httpStatus203", appSettings.language) },
+        { code: "204", name: "No Content", desc: I18n.t("httpStatus204", appSettings.language) },
+        { code: "205", name: "Reset Content", desc: I18n.t("httpStatus205", appSettings.language) },
+        { code: "206", name: "Partial Content", desc: I18n.t("httpStatus206", appSettings.language) },
+        { code: "207", name: "Multi-Status", desc: I18n.t("httpStatus207", appSettings.language) },
+        { code: "208", name: "Already Reported", desc: I18n.t("httpStatus208", appSettings.language) },
+        { code: "226", name: "IM Used", desc: I18n.t("httpStatus226", appSettings.language) },
         
         // 3xx 重定向响应
-        { code: "300", name: "Multiple Choices", desc: I18n.t("httpStatus300") },
-        { code: "301", name: "Moved Permanently", desc: I18n.t("httpStatus301") },
-        { code: "302", name: "Found", desc: I18n.t("httpStatus302") },
-        { code: "303", name: "See Other", desc: I18n.t("httpStatus303") },
-        { code: "304", name: "Not Modified", desc: I18n.t("httpStatus304") },
-        { code: "305", name: "Use Proxy", desc: I18n.t("httpStatus305") },
-        { code: "306", name: "unused", desc: I18n.t("httpStatus306") },
-        { code: "307", name: "Temporary Redirect", desc: I18n.t("httpStatus307") },
-        { code: "308", name: "Permanent Redirect", desc: I18n.t("httpStatus308") },
+        { code: "300", name: "Multiple Choices", desc: I18n.t("httpStatus300", appSettings.language) },
+        { code: "301", name: "Moved Permanently", desc: I18n.t("httpStatus301", appSettings.language) },
+        { code: "302", name: "Found", desc: I18n.t("httpStatus302", appSettings.language) },
+        { code: "303", name: "See Other", desc: I18n.t("httpStatus303", appSettings.language) },
+        { code: "304", name: "Not Modified", desc: I18n.t("httpStatus304", appSettings.language) },
+        { code: "305", name: "Use Proxy", desc: I18n.t("httpStatus305", appSettings.language) },
+        { code: "306", name: "unused", desc: I18n.t("httpStatus306", appSettings.language) },
+        { code: "307", name: "Temporary Redirect", desc: I18n.t("httpStatus307", appSettings.language) },
+        { code: "308", name: "Permanent Redirect", desc: I18n.t("httpStatus308", appSettings.language) },
         
         // 4xx 客户端错误响应
-        { code: "400", name: "Bad Request", desc: I18n.t("httpStatus400") },
-        { code: "401", name: "Unauthorized", desc: I18n.t("httpStatus401") },
-        { code: "402", name: "Payment Required", desc: I18n.t("httpStatus402") },
-        { code: "403", name: "Forbidden", desc: I18n.t("httpStatus403") },
-        { code: "404", name: "Not Found", desc: I18n.t("httpStatus404") },
-        { code: "405", name: "Method Not Allowed", desc: I18n.t("httpStatus405") },
-        { code: "406", name: "Not Acceptable", desc: I18n.t("httpStatus406") },
-        { code: "407", name: "Proxy Authentication Required", desc: I18n.t("httpStatus407") },
-        { code: "408", name: "Request Timeout", desc: I18n.t("httpStatus408") },
-        { code: "409", name: "Conflict", desc: I18n.t("httpStatus409") },
-        { code: "410", name: "Gone", desc: I18n.t("httpStatus410") },
-        { code: "411", name: "Length Required", desc: I18n.t("httpStatus411") },
-        { code: "412", name: "Precondition Failed", desc: I18n.t("httpStatus412") },
-        { code: "413", name: "Payload Too Large", desc: I18n.t("httpStatus413") },
-        { code: "414", name: "URI Too Long", desc: I18n.t("httpStatus414") },
-        { code: "415", name: "Unsupported Media Type", desc: I18n.t("httpStatus415") },
-        { code: "416", name: "Range Not Satisfiable", desc: I18n.t("httpStatus416") },
-        { code: "417", name: "Expectation Failed", desc: I18n.t("httpStatus417") },
-        { code: "418", name: "I'm a teapot", desc: I18n.t("httpStatus418") },
-        { code: "421", name: "Misdirected Request", desc: I18n.t("httpStatus421") },
-        { code: "422", name: "Unprocessable Entity", desc: I18n.t("httpStatus422") },
-        { code: "423", name: "Locked", desc: I18n.t("httpStatus423") },
-        { code: "424", name: "Failed Dependency", desc: I18n.t("httpStatus424") },
-        { code: "425", name: "Too Early", desc: I18n.t("httpStatus425") },
-        { code: "426", name: "Upgrade Required", desc: I18n.t("httpStatus426") },
-        { code: "428", name: "Precondition Required", desc: I18n.t("httpStatus428") },
-        { code: "429", name: "Too Many Requests", desc: I18n.t("httpStatus429") },
-        { code: "431", name: "Request Header Fields Too Large", desc: I18n.t("httpStatus431") },
-        { code: "451", name: "Unavailable For Legal Reasons", desc: I18n.t("httpStatus451") },
+        { code: "400", name: "Bad Request", desc: I18n.t("httpStatus400", appSettings.language) },
+        { code: "401", name: "Unauthorized", desc: I18n.t("httpStatus401", appSettings.language) },
+        { code: "402", name: "Payment Required", desc: I18n.t("httpStatus402", appSettings.language) },
+        { code: "403", name: "Forbidden", desc: I18n.t("httpStatus403", appSettings.language) },
+        { code: "404", name: "Not Found", desc: I18n.t("httpStatus404", appSettings.language) },
+        { code: "405", name: "Method Not Allowed", desc: I18n.t("httpStatus405", appSettings.language) },
+        { code: "406", name: "Not Acceptable", desc: I18n.t("httpStatus406", appSettings.language) },
+        { code: "407", name: "Proxy Authentication Required", desc: I18n.t("httpStatus407", appSettings.language) },
+        { code: "408", name: "Request Timeout", desc: I18n.t("httpStatus408", appSettings.language) },
+        { code: "409", name: "Conflict", desc: I18n.t("httpStatus409", appSettings.language) },
+        { code: "410", name: "Gone", desc: I18n.t("httpStatus410", appSettings.language) },
+        { code: "411", name: "Length Required", desc: I18n.t("httpStatus411", appSettings.language) },
+        { code: "412", name: "Precondition Failed", desc: I18n.t("httpStatus412", appSettings.language) },
+        { code: "413", name: "Payload Too Large", desc: I18n.t("httpStatus413", appSettings.language) },
+        { code: "414", name: "URI Too Long", desc: I18n.t("httpStatus414", appSettings.language) },
+        { code: "415", name: "Unsupported Media Type", desc: I18n.t("httpStatus415", appSettings.language) },
+        { code: "416", name: "Range Not Satisfiable", desc: I18n.t("httpStatus416", appSettings.language) },
+        { code: "417", name: "Expectation Failed", desc: I18n.t("httpStatus417", appSettings.language) },
+        { code: "418", name: "I'm a teapot", desc: I18n.t("httpStatus418", appSettings.language) },
+        { code: "421", name: "Misdirected Request", desc: I18n.t("httpStatus421", appSettings.language) },
+        { code: "422", name: "Unprocessable Entity", desc: I18n.t("httpStatus422", appSettings.language) },
+        { code: "423", name: "Locked", desc: I18n.t("httpStatus423", appSettings.language) },
+        { code: "424", name: "Failed Dependency", desc: I18n.t("httpStatus424", appSettings.language) },
+        { code: "425", name: "Too Early", desc: I18n.t("httpStatus425", appSettings.language) },
+        { code: "426", name: "Upgrade Required", desc: I18n.t("httpStatus426", appSettings.language) },
+        { code: "428", name: "Precondition Required", desc: I18n.t("httpStatus428", appSettings.language) },
+        { code: "429", name: "Too Many Requests", desc: I18n.t("httpStatus429", appSettings.language) },
+        { code: "431", name: "Request Header Fields Too Large", desc: I18n.t("httpStatus431", appSettings.language) },
+        { code: "451", name: "Unavailable For Legal Reasons", desc: I18n.t("httpStatus451", appSettings.language) },
         
         // 5xx 服务器错误响应
-        { code: "500", name: "Internal Server Error", desc: I18n.t("httpStatus500") },
-        { code: "501", name: "Not Implemented", desc: I18n.t("httpStatus501") },
-        { code: "502", name: "Bad Gateway", desc: I18n.t("httpStatus502") },
-        { code: "503", name: "Service Unavailable", desc: I18n.t("httpStatus503") },
-        { code: "504", name: "Gateway Timeout", desc: I18n.t("httpStatus504") },
-        { code: "505", name: "HTTP Version Not Supported", desc: I18n.t("httpStatus505") },
-        { code: "506", name: "Variant Also Negotiates", desc: I18n.t("httpStatus506") },
-        { code: "507", name: "Insufficient Storage", desc: I18n.t("httpStatus507") },
-        { code: "508", name: "Loop Detected", desc: I18n.t("httpStatus508") },
-        { code: "510", name: "Not Extended", desc: I18n.t("httpStatus510") },
-        { code: "511", name: "Network Authentication Required", desc: I18n.t("httpStatus511") }
+        { code: "500", name: "Internal Server Error", desc: I18n.t("httpStatus500", appSettings.language) },
+        { code: "501", name: "Not Implemented", desc: I18n.t("httpStatus501", appSettings.language) },
+        { code: "502", name: "Bad Gateway", desc: I18n.t("httpStatus502", appSettings.language) },
+        { code: "503", name: "Service Unavailable", desc: I18n.t("httpStatus503", appSettings.language) },
+        { code: "504", name: "Gateway Timeout", desc: I18n.t("httpStatus504", appSettings.language) },
+        { code: "505", name: "HTTP Version Not Supported", desc: I18n.t("httpStatus505", appSettings.language) },
+        { code: "506", name: "Variant Also Negotiates", desc: I18n.t("httpStatus506", appSettings.language) },
+        { code: "507", name: "Insufficient Storage", desc: I18n.t("httpStatus507", appSettings.language) },
+        { code: "508", name: "Loop Detected", desc: I18n.t("httpStatus508", appSettings.language) },
+        { code: "510", name: "Not Extended", desc: I18n.t("httpStatus510", appSettings.language) },
+        { code: "511", name: "Network Authentication Required", desc: I18n.t("httpStatus511", appSettings.language) }
     ]
     
     // 过滤后的数据
@@ -108,14 +108,14 @@ Window {
                 spacing: 5
                 
                 Text {
-                    text: I18n.t("toolHttpStatus")
+                    text: I18n.t("toolHttpStatus", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 Text {
-                    text: I18n.t("toolHttpStatusDesc")
+                    text: I18n.t("toolHttpStatusDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -135,7 +135,7 @@ Window {
                 spacing: 10
                 
                 Text {
-                    text: I18n.t("search") + ":"
+                    text: I18n.t("search", appSettings.language) + ":"
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -143,7 +143,7 @@ Window {
                 TextField {
                     id: searchInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("httpStatusSearchPlaceholder")
+                    placeholderText: I18n.t("httpStatusSearchPlaceholder", appSettings.language)
                     
                     background: Rectangle {
                         color: "white"
@@ -158,7 +158,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("clearBtn")
+                    text: I18n.t("clearBtn", appSettings.language)
                     visible: searchInput.text.length > 0
                     
                     contentItem: Text {
@@ -214,7 +214,7 @@ Window {
                         spacing: 10
                         
                         Text {
-                            text: I18n.t("httpStatusCode")
+                            text: I18n.t("httpStatusCode", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -222,7 +222,7 @@ Window {
                         }
                         
                         Text {
-                            text: I18n.t("httpStatusName")
+                            text: I18n.t("httpStatusName", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -230,7 +230,7 @@ Window {
                         }
                         
                         Text {
-                            text: I18n.t("httpStatusDesc")
+                            text: I18n.t("httpStatusDesc", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -384,7 +384,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess")
+            text: I18n.t("copySuccess", appSettings.language)
             color: "white"
             font.pixelSize: 14
         }

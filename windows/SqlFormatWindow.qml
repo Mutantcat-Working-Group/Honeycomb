@@ -9,7 +9,7 @@ Window {
     height: 680
     minimumWidth: 820
     minimumHeight: 560
-    title: I18n.t("toolSqlFormat")
+    title: I18n.t("toolSqlFormat", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -52,8 +52,8 @@ Window {
             Column {
                 Layout.fillWidth: true
                 spacing: 5
-                Text { text: I18n.t("toolSqlFormat"); font.pixelSize: 22; font.bold: true; color: "#333" }
-                Text { text: I18n.t("toolSqlFormatDesc"); font.pixelSize: 13; color: "#666" }
+                Text { text: I18n.t("toolSqlFormat", appSettings.language); font.pixelSize: 22; font.bold: true; color: "#333" }
+                Text { text: I18n.t("toolSqlFormatDesc", appSettings.language); font.pixelSize: 13; color: "#666" }
             }
 
             Rectangle { Layout.fillWidth: true; height: 1; color: "#e0e0e0" }
@@ -73,14 +73,14 @@ Window {
 
                     Text {
                         Layout.fillWidth: true
-                        text: I18n.t("sqlFormatDesc")
+                        text: I18n.t("sqlFormatDesc", appSettings.language)
                         font.pixelSize: 12
                         color: "#888"
                         wrapMode: Text.WordWrap
                     }
 
                     Button {
-                        text: I18n.t("formatBtn")
+                        text: I18n.t("formatBtn", appSettings.language)
                         Layout.preferredWidth: 86
                         Layout.preferredHeight: 34
                         onClicked: output.text = formatSql(input.text)
@@ -88,7 +88,7 @@ Window {
                         contentItem: Text { text: parent.text; color: "white"; font.pixelSize: 13; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                     }
                     Button {
-                        text: I18n.t("compressBtn")
+                        text: I18n.t("compressBtn", appSettings.language)
                         Layout.preferredWidth: 78
                         Layout.preferredHeight: 34
                         onClicked: output.text = compressSql(input.text)
@@ -96,7 +96,7 @@ Window {
                         contentItem: Text { text: parent.text; color: "white"; font.pixelSize: 13; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                     }
                     Button {
-                        text: I18n.t("copyBtn")
+                        text: I18n.t("copyBtn", appSettings.language)
                         Layout.preferredWidth: 72
                         Layout.preferredHeight: 34
                         onClicked: copyToClipboard(output.text)
@@ -104,7 +104,7 @@ Window {
                         contentItem: Text { text: parent.text; color: "#333"; font.pixelSize: 13; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                     }
                     Button {
-                        text: I18n.t("clearBtn")
+                        text: I18n.t("clearBtn", appSettings.language)
                         Layout.preferredWidth: 72
                         Layout.preferredHeight: 34
                         onClicked: {
@@ -133,7 +133,7 @@ Window {
                         anchors.fill: parent
                         anchors.margins: 14
                         spacing: 10
-                        Text { text: I18n.t("sqlFormatInputLabel"); font.pixelSize: 14; font.bold: true; color: "#333" }
+                        Text { text: I18n.t("sqlFormatInputLabel", appSettings.language); font.pixelSize: 14; font.bold: true; color: "#333" }
                         TextArea {
                             id: input
                             Layout.fillWidth: true
@@ -159,7 +159,7 @@ Window {
                         anchors.fill: parent
                         anchors.margins: 14
                         spacing: 10
-                        Text { text: I18n.t("sqlFormatOutputLabel"); font.pixelSize: 14; font.bold: true; color: "#333" }
+                        Text { text: I18n.t("sqlFormatOutputLabel", appSettings.language); font.pixelSize: 14; font.bold: true; color: "#333" }
                         TextArea {
                             id: output
                             Layout.fillWidth: true
@@ -181,7 +181,7 @@ Window {
         id: copyFeedback
         width: 150; height: 36; radius: 18; color: "#333"; opacity: 0
         anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom; anchors.bottomMargin: 25
-        Text { anchors.centerIn: parent; text: I18n.t("copySuccess"); color: "white"; font.pixelSize: 12 }
+        Text { anchors.centerIn: parent; text: I18n.t("copySuccess", appSettings.language); color: "white"; font.pixelSize: 12 }
         function show() { opacity = 0.9; feedbackTimer.restart() }
         Timer { id: feedbackTimer; interval: 1500; onTriggered: copyFeedback.opacity = 0 }
     }

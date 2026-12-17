@@ -9,7 +9,7 @@ Window {
     height: 700
     minimumWidth: 900
     minimumHeight: 600
-    title: I18n.t("toolGoCross")
+    title: I18n.t("toolGoCross", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -106,14 +106,14 @@ Window {
                 spacing: 5
                 
                 Text {
-                    text: I18n.t("toolGoCross")
+                    text: I18n.t("toolGoCross", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 Text {
-                    text: I18n.t("toolGoCrossDesc")
+                    text: I18n.t("toolGoCrossDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -201,7 +201,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("compileCommand")
+                                                text: I18n.t("compileCommand", appSettings.language)
                                                 Layout.fillWidth: true
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -209,7 +209,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("operation")
+                                                text: I18n.t("operation", appSettings.language)
                                                 Layout.preferredWidth: 220
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -395,7 +395,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copied")
+            text: I18n.t("copied", appSettings.language)
             font.pixelSize: 14
             color: "white"
         }

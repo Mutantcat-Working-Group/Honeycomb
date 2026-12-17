@@ -9,7 +9,7 @@ Window {
     height: 700
     minimumWidth: 650
     minimumHeight: 600
-    title: I18n.t("toolColor")
+    title: I18n.t("toolColor", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -165,13 +165,13 @@ Window {
                 spacing: 5
                 
                 Text {
-                    text: I18n.t("toolColor")
+                    text: I18n.t("toolColor", appSettings.language)
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                 }
                 Text {
-                    text: I18n.t("toolColorDesc")
+                    text: I18n.t("toolColorDesc", appSettings.language)
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -233,7 +233,7 @@ Window {
                     
                     // 按钮
                     Button {
-                        text: I18n.t("randomColor")
+                        text: I18n.t("randomColor", appSettings.language)
                         Layout.fillWidth: true
                         height: 40
                         onClicked: randomColor()
@@ -264,7 +264,7 @@ Window {
                     
                     // HEX 格式
                     ColorItem {
-                        label: I18n.t("colorHex")
+                        label: I18n.t("colorHex", appSettings.language)
                         value: getHex().toUpperCase()
                         desc: "#FF5733"
                         onSyncClicked: function(val) {
@@ -273,7 +273,7 @@ Window {
                     }
                     
                     ColorItem {
-                        label: I18n.t("colorHexNoHash")
+                        label: I18n.t("colorHexNoHash", appSettings.language)
                         value: getHexNoHash().toUpperCase()
                         desc: "FF5733"
                         onSyncClicked: function(val) {
@@ -283,7 +283,7 @@ Window {
                     
                     // RGB 格式
                     ColorRGBItem {
-                        label: I18n.t("colorRGB")
+                        label: I18n.t("colorRGB", appSettings.language)
                         rValue: getRGBValues().r
                         gValue: getRGBValues().g
                         bValue: getRGBValues().b
@@ -295,7 +295,7 @@ Window {
                     
                     // HSL 格式
                     ColorHSLItem {
-                        label: I18n.t("colorHSL")
+                        label: I18n.t("colorHSL", appSettings.language)
                         hValue: getHSLValues().h
                         sValue: getHSLValues().s
                         lValue: getHSLValues().l
@@ -307,7 +307,7 @@ Window {
                     
                     // HSV 格式
                     ColorHSVItem {
-                        label: I18n.t("colorHSV")
+                        label: I18n.t("colorHSV", appSettings.language)
                         hValue: getHSVValues().h
                         sValue: getHSVValues().s
                         vValue: getHSVValues().v
@@ -318,21 +318,21 @@ Window {
                     }
                     
                     ColorItem {
-                        label: I18n.t("colorRGBFunc")
+                        label: I18n.t("colorRGBFunc", appSettings.language)
                         value: getRGB()
                         desc: "rgb(255, 87, 51)"
                         readOnly: true
                     }
                     
                     ColorItem {
-                        label: I18n.t("colorHSLFunc")
+                        label: I18n.t("colorHSLFunc", appSettings.language)
                         value: getHSL()
                         desc: "hsl(9, 100%, 60%)"
                         readOnly: true
                     }
                     
                     ColorItem {
-                        label: I18n.t("colorHSVFunc")
+                        label: I18n.t("colorHSVFunc", appSettings.language)
                         value: getHSV()
                         desc: "hsv(9, 80%, 100%)"
                         readOnly: true
@@ -400,7 +400,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("sync")
+                    text: I18n.t("sync", appSettings.language)
                     width: 60
                     height: 32
                     visible: !readOnly
@@ -422,12 +422,12 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("copy")
+                    text: I18n.t("copy", appSettings.language)
                     width: 60
                     height: 32
                     onClicked: {
                         copyToClipboard(value)
-                        text = I18n.t("copied")
+                        text = I18n.t("copied", appSettings.language)
                         copyResetTimer.start()
                     }
                     background: Rectangle {
@@ -447,13 +447,13 @@ Window {
                     Timer {
                         id: copyResetTimer
                         interval: 1500
-                        onTriggered: parent.text = I18n.t("copy")
+                        onTriggered: parent.text = I18n.t("copy", appSettings.language)
                     }
                 }
             }
             
             Text {
-                text: I18n.t("example") + ": " + desc
+                text: I18n.t("example", appSettings.language) + ": " + desc
                 font.pixelSize: 11
                 color: "#999"
                 Layout.fillWidth: true
@@ -574,7 +574,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("sync")
+                    text: I18n.t("sync", appSettings.language)
                     width: 60
                     height: 32
                     onClicked: {
@@ -594,12 +594,12 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("copy")
+                    text: I18n.t("copy", appSettings.language)
                     width: 60
                     height: 32
                     onClicked: {
                         copyToClipboard("rgb(" + rValue + ", " + gValue + ", " + bValue + ")")
-                        text = I18n.t("copied")
+                        text = I18n.t("copied", appSettings.language)
                         copyTimer.start()
                     }
                     background: Rectangle {
@@ -618,13 +618,13 @@ Window {
                     Timer {
                         id: copyTimer
                         interval: 1500
-                        onTriggered: parent.text = I18n.t("copy")
+                        onTriggered: parent.text = I18n.t("copy", appSettings.language)
                     }
                 }
             }
             
             Text {
-                text: I18n.t("example") + ": " + desc
+                text: I18n.t("example", appSettings.language) + ": " + desc
                 font.pixelSize: 11
                 color: "#999"
             }
@@ -744,7 +744,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("sync")
+                    text: I18n.t("sync", appSettings.language)
                     width: 60
                     height: 32
                     onClicked: {
@@ -764,12 +764,12 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("copy")
+                    text: I18n.t("copy", appSettings.language)
                     width: 60
                     height: 32
                     onClicked: {
                         copyToClipboard("hsl(" + hValue + ", " + sValue + "%, " + lValue + "%)")
-                        text = I18n.t("copied")
+                        text = I18n.t("copied", appSettings.language)
                         copyTimer.start()
                     }
                     background: Rectangle {
@@ -788,13 +788,13 @@ Window {
                     Timer {
                         id: copyTimer
                         interval: 1500
-                        onTriggered: parent.text = I18n.t("copy")
+                        onTriggered: parent.text = I18n.t("copy", appSettings.language)
                     }
                 }
             }
             
             Text {
-                text: I18n.t("example") + ": " + desc
+                text: I18n.t("example", appSettings.language) + ": " + desc
                 font.pixelSize: 11
                 color: "#999"
             }
@@ -914,7 +914,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("sync")
+                    text: I18n.t("sync", appSettings.language)
                     width: 60
                     height: 32
                     onClicked: {
@@ -934,12 +934,12 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("copy")
+                    text: I18n.t("copy", appSettings.language)
                     width: 60
                     height: 32
                     onClicked: {
                         copyToClipboard("hsv(" + hValue + ", " + sValue + "%, " + vValue + "%)")
-                        text = I18n.t("copied")
+                        text = I18n.t("copied", appSettings.language)
                         copyTimer.start()
                     }
                     background: Rectangle {
@@ -958,13 +958,13 @@ Window {
                     Timer {
                         id: copyTimer
                         interval: 1500
-                        onTriggered: parent.text = I18n.t("copy")
+                        onTriggered: parent.text = I18n.t("copy", appSettings.language)
                     }
                 }
             }
             
             Text {
-                text: I18n.t("example") + ": " + desc
+                text: I18n.t("example", appSettings.language) + ": " + desc
                 font.pixelSize: 11
                 color: "#999"
             }

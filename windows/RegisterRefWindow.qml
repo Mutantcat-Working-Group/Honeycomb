@@ -7,7 +7,7 @@ Window {
     id: registerRefWindow
     width: 1200
     height: 750
-    title: I18n.t("regRefTitle")
+    title: I18n.t("regRefTitle", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -327,7 +327,7 @@ Window {
                     spacing: 5
                     
                     Text {
-                        text: I18n.t("regRefArch")
+                        text: I18n.t("regRefArch", appSettings.language)
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -418,7 +418,7 @@ Window {
                     spacing: 15
                     
                     Text {
-                        text: I18n.t("regRefTitle")
+                        text: I18n.t("regRefTitle", appSettings.language)
                         font.pixelSize: 22
                         font.bold: true
                         color: "#333333"
@@ -451,7 +451,7 @@ Window {
                                 RowLayout {
                                     spacing: 5
                                     Text {
-                                        text: I18n.t("regRefBitWidth")
+                                        text: I18n.t("regRefBitWidth", appSettings.language)
                                         font.pixelSize: 13
                                         font.bold: true
                                         color: "#666666"
@@ -466,7 +466,7 @@ Window {
                                 RowLayout {
                                     spacing: 5
                                     Text {
-                                        text: I18n.t("regRefCount")
+                                        text: I18n.t("regRefCount", appSettings.language)
                                         font.pixelSize: 13
                                         font.bold: true
                                         color: "#666666"
@@ -482,7 +482,7 @@ Window {
                             RowLayout {
                                 spacing: 5
                                 Text {
-                                    text: I18n.t("regRefDomain")
+                                    text: I18n.t("regRefDomain", appSettings.language)
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: "#666666"
@@ -523,7 +523,7 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: I18n.t("regRefColName")
+                                        text: I18n.t("regRefColName", appSettings.language)
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#ffffff"
@@ -538,7 +538,7 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: I18n.t("regRefColType")
+                                        text: I18n.t("regRefColType", appSettings.language)
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#ffffff"
@@ -553,7 +553,7 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: I18n.t("regRefColDesc")
+                                        text: I18n.t("regRefColDesc", appSettings.language)
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#ffffff"

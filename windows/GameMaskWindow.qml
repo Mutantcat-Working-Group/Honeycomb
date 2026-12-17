@@ -12,7 +12,7 @@ Window {
     height: 660
     minimumWidth: 720
     minimumHeight: 560
-    title: I18n.t("toolGameMask")
+    title: I18n.t("toolGameMask", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -45,9 +45,9 @@ Window {
         var ok = generator.saveMask(path, blackW, blackH, whiteW, whiteH, clearW, clearH)
         if (ok) {
             savedPath = path
-            toast.text = I18n.t("gameMaskSavedTo").replace("{0}", path)
+            toast.text = I18n.t("gameMaskSavedTo", appSettings.language).replace("{0}", path)
         } else {
-            toast.text = I18n.t("gameMaskSaveFailed")
+            toast.text = I18n.t("gameMaskSaveFailed", appSettings.language)
         }
         toast.show()
     }
@@ -93,7 +93,7 @@ Window {
 
     FileDialog {
         id: saveDialog
-        title: I18n.t("gameMaskSelectSave")
+        title: I18n.t("gameMaskSelectSave", appSettings.language)
         fileMode: FileDialog.SaveFile
         nameFilters: ["PNG Image (*.png)", "All files (*)"]
         currentFolder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
@@ -118,8 +118,8 @@ Window {
             Column {
                 Layout.fillWidth: true
                 spacing: 4
-                Text { text: I18n.t("toolGameMask"); font.pixelSize: 22; font.bold: true; color: "#333" }
-                Text { text: I18n.t("toolGameMaskDesc"); font.pixelSize: 13; color: "#666" }
+                Text { text: I18n.t("toolGameMask", appSettings.language); font.pixelSize: 22; font.bold: true; color: "#333" }
+                Text { text: I18n.t("toolGameMaskDesc", appSettings.language); font.pixelSize: 13; color: "#666" }
             }
 
             // ===== 配置卡片 =====
@@ -138,7 +138,7 @@ Window {
 
                     // 黑色矩形
                     MaskRectRow {
-                        title: I18n.t("gameMaskBlack")
+                        title: I18n.t("gameMaskBlack", appSettings.language)
                         swatchColor: "#000000"
                         widthValue: maskWindow.blackW
                         heightValue: maskWindow.blackH
@@ -147,7 +147,7 @@ Window {
                     }
                     // 白色矩形
                     MaskRectRow {
-                        title: I18n.t("gameMaskWhite")
+                        title: I18n.t("gameMaskWhite", appSettings.language)
                         swatchColor: "#ffffff"
                         widthValue: maskWindow.whiteW
                         heightValue: maskWindow.whiteH
@@ -156,7 +156,7 @@ Window {
                     }
                     // 透明矩形
                     MaskRectRow {
-                        title: I18n.t("gameMaskClear")
+                        title: I18n.t("gameMaskClear", appSettings.language)
                         swatchColor: "transparent"
                         checker: true
                         widthValue: maskWindow.clearW
@@ -183,10 +183,10 @@ Window {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        Text { text: I18n.t("gameMaskPreview"); font.pixelSize: 14; font.bold: true; color: "#333" }
+                        Text { text: I18n.t("gameMaskPreview", appSettings.language); font.pixelSize: 14; font.bold: true; color: "#333" }
                         Item { Layout.fillWidth: true }
                         Text {
-                            text: I18n.t("gameMaskTotalSize") + ": " + maskWindow.totalW + " × " + maskWindow.totalH + " px"
+                            text: I18n.t("gameMaskTotalSize", appSettings.language) + ": " + maskWindow.totalW + " × " + maskWindow.totalH + " px"
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -239,14 +239,14 @@ Window {
                 Text {
                     Layout.fillWidth: true
                     text: maskWindow.savedPath.length > 0
-                          ? I18n.t("gameMaskSavedTo").replace("{0}", maskWindow.savedPath)
-                          : I18n.t("gameMaskSaveTip")
+                          ? I18n.t("gameMaskSavedTo", appSettings.language).replace("{0}", maskWindow.savedPath)
+                          : I18n.t("gameMaskSaveTip", appSettings.language)
                     font.pixelSize: 12
                     color: "#666"
                     elide: Text.ElideMiddle
                 }
                 Button {
-                    text: I18n.t("gameMaskRefresh")
+                    text: I18n.t("gameMaskRefresh", appSettings.language)
                     Layout.preferredWidth: 96
                     Layout.preferredHeight: 36
                     onClicked: maskWindow.refreshPreview()
@@ -254,7 +254,7 @@ Window {
                     contentItem: Text { text: parent.text; color: "#333"; font.pixelSize: 13; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                 }
                 Button {
-                    text: I18n.t("gameMaskSave")
+                    text: I18n.t("gameMaskSave", appSettings.language)
                     Layout.preferredWidth: 110
                     Layout.preferredHeight: 36
                     onClicked: saveDialog.open()
@@ -352,7 +352,7 @@ Window {
             Layout.preferredWidth: 88
         }
 
-        Text { text: I18n.t("gameMaskWidth"); font.pixelSize: 12; color: "#666" }
+        Text { text: I18n.t("gameMaskWidth", appSettings.language); font.pixelSize: 12; color: "#666" }
         SpinBox {
             Layout.preferredWidth: 108
             from: 1
@@ -360,7 +360,7 @@ Window {
             value: rectRow.widthValue
             onValueChanged: rectRow.widthEdited(value)
         }
-        Text { text: I18n.t("gameMaskHeight"); font.pixelSize: 12; color: "#666" }
+        Text { text: I18n.t("gameMaskHeight", appSettings.language); font.pixelSize: 12; color: "#666" }
         SpinBox {
             Layout.preferredWidth: 108
             from: 1

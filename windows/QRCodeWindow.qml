@@ -9,7 +9,7 @@ Window {
     id: qrcodeWindow
     width: 550
     height: 550
-    title: I18n.t("toolQrcode")
+    title: I18n.t("toolQrcode", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -19,7 +19,7 @@ Window {
         moduleSize: 8
         
         onSaveSuccess: function(path) {
-            statusText.text = I18n.t("saveSuccess") + ": " + path
+            statusText.text = I18n.t("saveSuccess", appSettings.language) + ": " + path
             statusText.color = "#4caf50"
         }
         
@@ -29,7 +29,7 @@ Window {
         }
         
         onCopySuccess: {
-            statusText.text = I18n.t("copySuccess")
+            statusText.text = I18n.t("copySuccess", appSettings.language)
             statusText.color = "#4caf50"
         }
     }
@@ -37,7 +37,7 @@ Window {
     // 保存文件对话框
     FileDialog {
         id: saveDialog
-        title: I18n.t("saveQRCode")
+        title: I18n.t("saveQRCode", appSettings.language)
         fileMode: FileDialog.SaveFile
         nameFilters: ["PNG Image (*.png)", "JPEG Image (*.jpg)", "All files (*)"]
         currentFolder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
@@ -58,7 +58,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("toolQrcode")
+                text: I18n.t("toolQrcode", appSettings.language)
                 font.pixelSize: 24
                 font.bold: true
                 color: "#333"
@@ -66,7 +66,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolQrcodeDesc")
+                text: I18n.t("toolQrcodeDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666"
                 Layout.alignment: Qt.AlignHCenter
@@ -85,7 +85,7 @@ Window {
                 spacing: 10
                 
                 Text {
-                    text: I18n.t("qrcodeInput") + ":"
+                    text: I18n.t("qrcodeInput", appSettings.language) + ":"
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -97,7 +97,7 @@ Window {
                     TextField {
                         id: textInput
                         Layout.fillWidth: true
-                        placeholderText: I18n.t("qrcodeInputHint")
+                        placeholderText: I18n.t("qrcodeInputHint", appSettings.language)
                         horizontalAlignment: TextInput.AlignLeft
                         
                         background: Rectangle {
@@ -109,7 +109,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("generateBtn")
+                        text: I18n.t("generateBtn", appSettings.language)
                         
                         contentItem: Text {
                             text: parent.text
@@ -154,7 +154,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("resultLabel") + ":"
+                            text: I18n.t("resultLabel", appSettings.language) + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -163,7 +163,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("copyBtn")
+                            text: I18n.t("copyBtn", appSettings.language)
                             visible: generator.hasQRCode
                             
                             contentItem: Text {
@@ -189,7 +189,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("saveBtn")
+                            text: I18n.t("saveBtn", appSettings.language)
                             visible: generator.hasQRCode
                             
                             contentItem: Text {
@@ -233,7 +233,7 @@ Window {
                         
                         Text {
                             anchors.centerIn: parent
-                            text: I18n.t("clickToGenerate")
+                            text: I18n.t("clickToGenerate", appSettings.language)
                             font.pixelSize: 14
                             color: "#999"
                             visible: !generator.hasQRCode

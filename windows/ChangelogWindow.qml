@@ -7,7 +7,7 @@ Window {
     id: changelogWindow
     width: 700
     height: 500
-    title: I18n.t("changelogTitle")
+    title: I18n.t("changelogTitle", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     readonly property var tagColors: [
@@ -26,7 +26,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("changelogTitle")
+                text: I18n.t("changelogTitle", appSettings.language)
                 font.pixelSize: 24
                 font.bold: true
                 color: "#333"
@@ -84,14 +84,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20261113")
+                                    text: I18n.t("changelog20261113", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20261113Desc")
+                                    text: I18n.t("changelog20261113Desc", appSettings.language)
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -135,14 +135,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260929")
+                                    text: I18n.t("changelog20260929", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260929Desc")
+                                    text: I18n.t("changelog20260929Desc", appSettings.language)
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -186,14 +186,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260924")
+                                    text: I18n.t("changelog20260924", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260924Desc")
+                                    text: I18n.t("changelog20260924Desc", appSettings.language)
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -237,14 +237,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260923")
+                                    text: I18n.t("changelog20260923", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260923Desc")
+                                    text: I18n.t("changelog20260923Desc", appSettings.language)
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -288,14 +288,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260920")
+                                    text: I18n.t("changelog20260920", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260920Desc")
+                                    text: I18n.t("changelog20260920Desc", appSettings.language)
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -339,14 +339,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260723")
+                                    text: I18n.t("changelog20260723", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260723Desc")
+                                    text: I18n.t("changelog20260723Desc", appSettings.language)
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -390,14 +390,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260722")
+                                    text: I18n.t("changelog20260722", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260722Desc")
+                                    text: I18n.t("changelog20260722Desc", appSettings.language)
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -443,14 +443,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260718")
+                                    text: I18n.t("changelog20260718", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260718Desc")
+                                    text: I18n.t("changelog20260718Desc", appSettings.language)
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -496,14 +496,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260714")
+                                    text: I18n.t("changelog20260714", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260714Desc")
+                                    text: I18n.t("changelog20260714Desc", appSettings.language)
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -549,14 +549,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260712")
+                                    text: I18n.t("changelog20260712", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260712Desc")
+                                    text: I18n.t("changelog20260712Desc", appSettings.language)
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -602,14 +602,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260711")
+                                    text: I18n.t("changelog20260711", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260711Desc")
+                                    text: I18n.t("changelog20260711Desc", appSettings.language)
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -655,14 +655,14 @@ Window {
                                 spacing: 5
                                 
                                 Text {
-                                    text: I18n.t("changelog20260707")
+                                    text: I18n.t("changelog20260707", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
                                 
                                 Text {
-                                    text: I18n.t("changelog20260707Desc")
+                                    text: I18n.t("changelog20260707Desc", appSettings.language)
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -708,14 +708,14 @@ Window {
                                 spacing: 5
                                 
                                 Text {
-                                    text: I18n.t("changelogNewTools")
+                                    text: I18n.t("changelogNewTools", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
                                 
                                 Text {
-                                    text: I18n.t("changelogNewToolsDesc")
+                                    text: I18n.t("changelogNewToolsDesc", appSettings.language)
                                     font.pixelSize: 14
                                     color: "#666"
                                     wrapMode: Text.WordWrap
@@ -761,14 +761,14 @@ Window {
                                 spacing: 5
                                 
                                 Text {
-                                    text: I18n.t("changelogAIFeature")
+                                    text: I18n.t("changelogAIFeature", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
                                 
                                 Text {
-                                    text: I18n.t("changelogAIFeatureDesc")
+                                    text: I18n.t("changelogAIFeatureDesc", appSettings.language)
                                     font.pixelSize: 14
                                     color: "#666"
                                     wrapMode: Text.WordWrap
@@ -814,14 +814,14 @@ Window {
                                 spacing: 5
                                 
                                 Text {
-                                    text: I18n.t("changelogQtMigration")
+                                    text: I18n.t("changelogQtMigration", appSettings.language)
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
                                 
                                 Text {
-                                    text: I18n.t("changelogQtMigrationDesc")
+                                    text: I18n.t("changelogQtMigrationDesc", appSettings.language)
                                     font.pixelSize: 14
                                     color: "#666"
                                     wrapMode: Text.WordWrap

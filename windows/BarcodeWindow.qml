@@ -9,7 +9,7 @@ Window {
     id: barcodeWindow
     width: 600
     height: 500
-    title: I18n.t("toolBarcode")
+    title: I18n.t("toolBarcode", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -18,7 +18,7 @@ Window {
         id: generator
         
         onSaveSuccess: function(path) {
-            statusText.text = I18n.t("saveSuccess") + ": " + path
+            statusText.text = I18n.t("saveSuccess", appSettings.language) + ": " + path
             statusText.color = "#4caf50"
         }
         
@@ -28,7 +28,7 @@ Window {
         }
         
         onCopySuccess: {
-            statusText.text = I18n.t("copySuccess")
+            statusText.text = I18n.t("copySuccess", appSettings.language)
             statusText.color = "#4caf50"
         }
     }
@@ -36,7 +36,7 @@ Window {
     // 保存文件对话框
     FileDialog {
         id: saveDialog
-        title: I18n.t("saveBarcode")
+        title: I18n.t("saveBarcode", appSettings.language)
         fileMode: FileDialog.SaveFile
         nameFilters: ["PNG Image (*.png)", "JPEG Image (*.jpg)", "All files (*)"]
         currentFolder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
@@ -57,7 +57,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("toolBarcode")
+                text: I18n.t("toolBarcode", appSettings.language)
                 font.pixelSize: 24
                 font.bold: true
                 color: "#333"
@@ -65,7 +65,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolBarcodeDesc")
+                text: I18n.t("toolBarcodeDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666"
                 Layout.alignment: Qt.AlignHCenter
@@ -84,7 +84,7 @@ Window {
                 spacing: 15
                 
                 Text {
-                    text: I18n.t("barcodeInput") + ":"
+                    text: I18n.t("barcodeInput", appSettings.language) + ":"
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -92,7 +92,7 @@ Window {
                 TextField {
                     id: textInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("barcodeInputHint")
+                    placeholderText: I18n.t("barcodeInputHint", appSettings.language)
                     horizontalAlignment: TextInput.AlignLeft
                     
                     background: Rectangle {
@@ -104,7 +104,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("generateBtn")
+                    text: I18n.t("generateBtn", appSettings.language)
                     
                     contentItem: Text {
                         text: parent.text
@@ -148,7 +148,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("resultLabel") + ":"
+                            text: I18n.t("resultLabel", appSettings.language) + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -157,7 +157,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("copyBtn")
+                            text: I18n.t("copyBtn", appSettings.language)
                             visible: generator.hasBarcode
                             
                             contentItem: Text {
@@ -183,7 +183,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("saveBtn")
+                            text: I18n.t("saveBtn", appSettings.language)
                             visible: generator.hasBarcode
                             
                             contentItem: Text {
@@ -228,7 +228,7 @@ Window {
                         
                         Text {
                             anchors.centerIn: parent
-                            text: I18n.t("clickToGenerate")
+                            text: I18n.t("clickToGenerate", appSettings.language)
                             font.pixelSize: 14
                             color: "#999"
                             visible: !generator.hasBarcode

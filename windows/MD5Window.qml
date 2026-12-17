@@ -10,7 +10,7 @@ Window {
     height: 600
     minimumWidth: 600
     minimumHeight: 600
-    title: "MD5 " + I18n.t("encrypt")
+    title: "MD5 " + I18n.t("encrypt", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -46,7 +46,7 @@ Window {
             
             // 标题
             Text {
-                text: "MD5 " + I18n.t("encrypt")
+                text: "MD5 " + I18n.t("encrypt", appSettings.language)
                 font.pixelSize: 24
                 font.bold: true
                 color: "#333"
@@ -54,7 +54,7 @@ Window {
             }
             
             Text {
-                text: "MD5 " + I18n.t("encryptDesc")
+                text: "MD5 " + I18n.t("encryptDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666"
                 Layout.alignment: Qt.AlignHCenter
@@ -76,7 +76,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("inputText") + ":"
+                        text: I18n.t("inputText", appSettings.language) + ":"
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -86,7 +86,7 @@ Window {
                     
                     CheckBox {
                         id: autoGenerate
-                        text: I18n.t("autoGenerate")
+                        text: I18n.t("autoGenerate", appSettings.language)
                         checked: true
                     }
                 }
@@ -98,7 +98,7 @@ Window {
                     
                     TextArea {
                         id: inputText
-                        placeholderText: I18n.t("enterTextHere")
+                        placeholderText: I18n.t("enterTextHere", appSettings.language)
                         wrapMode: TextArea.Wrap
                         font.pixelSize: 14
                         color: "#333"
@@ -125,7 +125,7 @@ Window {
                 
                 CheckBox {
                     id: uppercaseCheck
-                    text: I18n.t("uppercase")
+                    text: I18n.t("uppercase", appSettings.language)
                     checked: false
                     
                     onCheckedChanged: {
@@ -136,7 +136,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("generateBtn")
+                    text: I18n.t("generateBtn", appSettings.language)
                     
                     contentItem: Text {
                         text: parent.text
@@ -159,7 +159,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("clearBtn")
+                    text: I18n.t("clearBtn", appSettings.language)
                     
                     contentItem: Text {
                         text: parent.text
@@ -203,7 +203,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: "MD5 " + I18n.t("resultLabel") + ":"
+                            text: "MD5 " + I18n.t("resultLabel", appSettings.language) + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -212,7 +212,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("copyBtn")
+                            text: I18n.t("copyBtn", appSettings.language)
                             visible: generator.result.length > 0
                             
                             contentItem: Text {
@@ -262,7 +262,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("enterTextToGenerate")
+                                text: I18n.t("enterTextToGenerate", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#999"
                                 visible: generator.result.length === 0

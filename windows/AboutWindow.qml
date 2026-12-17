@@ -10,7 +10,7 @@ Window {
     height: 530
     minimumWidth: 420
     minimumHeight: 530
-    title: I18n.t("aboutTitle")
+    title: I18n.t("aboutTitle", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -46,7 +46,7 @@ Window {
             // 描述文字
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                text: I18n.t("aboutDesc")
+                text: I18n.t("aboutDesc", appSettings.language)
                 font.pixelSize: 16
                 color: "#333"
                 wrapMode: Text.WordWrap
@@ -57,7 +57,7 @@ Window {
             // 官网
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                text: I18n.t("aboutWebsite")
+                text: I18n.t("aboutWebsite", appSettings.language)
                 font.pixelSize: 14
                 color: "#666"
             }
@@ -65,7 +65,7 @@ Window {
             // 版本号
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                text: I18n.t("aboutVersion").replace("{0}", appVersion)
+                text: I18n.t("aboutVersion", appSettings.language).replace("{0}", appVersion)
                 font.pixelSize: 14
                 color: "#666"
             }
@@ -73,14 +73,14 @@ Window {
             // 发行方与源码地址
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                text: I18n.t("aboutPublisher")
+                text: I18n.t("aboutPublisher", appSettings.language)
                 font.pixelSize: 13
                 color: "#666"
             }
 
             Text {
                 Layout.alignment: Qt.AlignHCenter
-                text: I18n.t("aboutGithub")
+                text: I18n.t("aboutGithub", appSettings.language)
                 font.pixelSize: 13
                 color: "#666"
             }
@@ -102,12 +102,12 @@ Window {
                 visible: updateChecker.status !== "idle"
                 text: {
                     if (updateChecker.status === "checking")
-                        return I18n.t("aboutChecking")
+                        return I18n.t("aboutChecking", appSettings.language)
                     if (updateChecker.status === "available")
-                        return I18n.t("aboutUpdateAvailable").replace("{0}", updateChecker.latestVersion)
+                        return I18n.t("aboutUpdateAvailable", appSettings.language).replace("{0}", updateChecker.latestVersion)
                     if (updateChecker.status === "latest")
-                        return I18n.t("aboutLatest")
-                    return I18n.t("aboutCheckFailed")
+                        return I18n.t("aboutLatest", appSettings.language)
+                    return I18n.t("aboutCheckFailed", appSettings.language)
                 }
                 font.pixelSize: 14
                 color: updateChecker.status === "available" ? "#0078d4" : "#666"
@@ -120,7 +120,7 @@ Window {
                 Layout.preferredWidth: 110
                 Layout.preferredHeight: 36
                 visible: updateChecker.status === "available" && updateChecker.downloadUrl.toString() !== ""
-                text: I18n.t("aboutOpenDownload")
+                text: I18n.t("aboutOpenDownload", appSettings.language)
                 onClicked: Qt.openUrlExternally(updateChecker.downloadUrl)
 
                 background: Rectangle {
@@ -143,7 +143,7 @@ Window {
                 Layout.alignment: Qt.AlignHCenter
                 Layout.preferredWidth: 110
                 Layout.preferredHeight: 36
-                text: updateChecker.checking ? I18n.t("aboutChecking") : I18n.t("aboutCheckUpdate")
+                text: updateChecker.checking ? I18n.t("aboutChecking", appSettings.language) : I18n.t("aboutCheckUpdate", appSettings.language)
                 enabled: !updateChecker.checking
                 onClicked: updateChecker.checkForUpdates()
 

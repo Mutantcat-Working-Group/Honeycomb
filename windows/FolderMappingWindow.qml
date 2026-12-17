@@ -9,7 +9,7 @@ Window {
     id: folderMappingWindow
     width: 700
     height: 600
-    title: I18n.t("toolFolderMapping")
+    title: I18n.t("toolFolderMapping", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -43,7 +43,7 @@ Window {
     // 文件夹选择对话框
     FolderDialog {
         id: folderDialog
-        title: I18n.t("selectFolder")
+        title: I18n.t("selectFolder", appSettings.language)
         onAccepted: {
             httpServer.folderPath = selectedFolder
         }
@@ -60,7 +60,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("toolFolderMapping")
+                text: I18n.t("toolFolderMapping", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -68,7 +68,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolFolderMappingDesc")
+                text: I18n.t("toolFolderMappingDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -101,7 +101,7 @@ Window {
                         spacing: 10
                         
                         Text {
-                            text: I18n.t("folderPath")
+                            text: I18n.t("folderPath", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -112,7 +112,7 @@ Window {
                             id: folderInput
                             Layout.fillWidth: true
                             text: httpServer.folderPath
-                            placeholderText: I18n.t("selectFolderPlaceholder")
+                            placeholderText: I18n.t("selectFolderPlaceholder", appSettings.language)
                             font.pixelSize: 13
                             readOnly: httpServer.isRunning
                             
@@ -131,7 +131,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("browse")
+                            text: I18n.t("browse", appSettings.language)
                             enabled: !httpServer.isRunning
                             Layout.preferredWidth: 80
                             
@@ -162,7 +162,7 @@ Window {
                         spacing: 10
                         
                         Text {
-                            text: I18n.t("portNumber")
+                            text: I18n.t("portNumber", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -297,20 +297,20 @@ Window {
                         }
                         
                         Text {
-                            text: I18n.t("portRange")
+                            text: I18n.t("portRange", appSettings.language)
                             font.pixelSize: 12
                             color: "#888"
                         }
 
                         CheckBox {
                             id: allowLanBox
-                            text: I18n.t("allowLan")
+                            text: I18n.t("allowLan", appSettings.language)
                             font.pixelSize: 12
                             checked: httpServer.allowLan
                             enabled: !httpServer.isRunning
                             onToggled: httpServer.allowLan = checked
                             ToolTip.visible: hovered
-                            ToolTip.text: I18n.t("allowLanHint")
+                            ToolTip.text: I18n.t("allowLanHint", appSettings.language)
                         }
 
                         Item { Layout.fillWidth: true }
@@ -323,7 +323,7 @@ Window {
                         
                         Button {
                             id: startBtn
-                            text: httpServer.isRunning ? I18n.t("stopServer") : I18n.t("startServer")
+                            text: httpServer.isRunning ? I18n.t("stopServer", appSettings.language) : I18n.t("startServer", appSettings.language)
                             Layout.preferredWidth: 120
                             Layout.preferredHeight: 36
                             
@@ -386,7 +386,7 @@ Window {
                                 }
                                 
                                 Text {
-                                    text: httpServer.statusMessage || I18n.t("serverStopped")
+                                    text: httpServer.statusMessage || I18n.t("serverStopped", appSettings.language)
                                     font.pixelSize: 12
                                     color: httpServer.isRunning ? "#2e7d32" : "#e65100"
                                     elide: Text.ElideRight
@@ -396,7 +396,7 @@ Window {
                                 // 请求计数
                                 Text {
                                     visible: httpServer.isRunning
-                                    text: I18n.t("requestCount") + " " + httpServer.requestCount
+                                    text: I18n.t("requestCount", appSettings.language) + " " + httpServer.requestCount
                                     font.pixelSize: 12
                                     color: "#666"
                                 }
@@ -431,7 +431,7 @@ Window {
                         spacing: 4
                         
                         Text {
-                            text: I18n.t("accessUrl")
+                            text: I18n.t("accessUrl", appSettings.language)
                             font.pixelSize: 12
                             color: "#666"
                         }
@@ -454,7 +454,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("openInBrowser")
+                        text: I18n.t("openInBrowser", appSettings.language)
                         Layout.preferredHeight: 32
                         
                         background: Rectangle {
@@ -476,7 +476,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("copyUrl")
+                        text: I18n.t("copyUrl", appSettings.language)
                         Layout.preferredHeight: 32
                         
                         background: Rectangle {
@@ -515,7 +515,7 @@ Window {
                 spacing: 10
                 
                 Text {
-                    text: I18n.t("serverLog")
+                    text: I18n.t("serverLog", appSettings.language)
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -524,7 +524,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("clearLog")
+                    text: I18n.t("clearLog", appSettings.language)
                     Layout.preferredHeight: 28
                     
                     background: Rectangle {
@@ -589,7 +589,7 @@ Window {
                     Text {
                         visible: logModel.count === 0
                         anchors.centerIn: parent
-                        text: I18n.t("noLogs")
+                        text: I18n.t("noLogs", appSettings.language)
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -617,7 +617,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copied")
+            text: I18n.t("copied", appSettings.language)
             font.pixelSize: 13
             color: "white"
         }

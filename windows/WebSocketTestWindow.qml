@@ -8,7 +8,7 @@ Window {
     id: webSocketTestWindow
     width: 700
     height: 610
-    title: I18n.t("toolWebSocketTest")
+    title: I18n.t("toolWebSocketTest", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -28,7 +28,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("toolWebSocketTest")
+                text: I18n.t("toolWebSocketTest", appSettings.language)
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -36,7 +36,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolWebSocketTestDesc")
+                text: I18n.t("toolWebSocketTestDesc", appSettings.language)
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -68,7 +68,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("serverUrl")
+                            text: I18n.t("serverUrl", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -79,7 +79,7 @@ Window {
                             id: urlInput
                             Layout.fillWidth: true
                             text: "wss://echo.websocket.org"
-                            placeholderText: I18n.t("enterServerUrl")
+                            placeholderText: I18n.t("enterServerUrl", appSettings.language)
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -104,7 +104,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("connectionStatus") + " " + webSocket.connectionStatus
+                            text: I18n.t("connectionStatus", appSettings.language) + " " + webSocket.connectionStatus
                             font.pixelSize: 14
                             font.bold: true
                             color: webSocket.isConnected ? "#27ae60" : "#e74c3c"
@@ -120,7 +120,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("connectBtn")
+                            text: I18n.t("connectBtn", appSettings.language)
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 32
                             enabled: !webSocket.isConnected
@@ -145,7 +145,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("disconnectBtn")
+                            text: I18n.t("disconnectBtn", appSettings.language)
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 32
                             enabled: webSocket.isConnected
@@ -187,7 +187,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("sendMessage")
+                        text: I18n.t("sendMessage", appSettings.language)
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -199,7 +199,7 @@ Window {
                         TextField {
                             id: messageInput
                             Layout.fillWidth: true
-                            placeholderText: I18n.t("enterMessage")
+                            placeholderText: I18n.t("enterMessage", appSettings.language)
                             font.pixelSize: 14
                             enabled: webSocket.isConnected
                             
@@ -222,7 +222,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("sendBtn")
+                            text: I18n.t("sendBtn", appSettings.language)
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 32
                             enabled: webSocket.isConnected && messageInput.text.length > 0
@@ -267,7 +267,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("communicationLog")
+                            text: I18n.t("communicationLog", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -276,7 +276,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("clearLogBtn")
+                            text: I18n.t("clearLogBtn", appSettings.language)
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 28
                             
@@ -324,7 +324,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("noLogMessages")
+                                text: I18n.t("noLogMessages", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#999999"
                                 visible: webSocket.messageLog.length === 0

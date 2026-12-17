@@ -9,9 +9,7 @@ Window {
     height: 300
     minimumWidth: 400
     minimumHeight: 300
-    title: I18n.t("toolSettings")
-    
-    signal languageChanged(string lang)
+    title: I18n.t("toolSettings", appSettings.language)
     
     Rectangle {
         anchors.fill: parent
@@ -47,7 +45,7 @@ Window {
                         spacing: 16
                         
                         Text {
-                            text: "🌐 " + I18n.t("settingsLanguage")
+                            text: "🌐 " + I18n.t("settingsLanguage", appSettings.language)
                             font.pixelSize: 16
                             font.bold: true
                             color: "#333"
@@ -55,7 +53,7 @@ Window {
                         
                         Text {
                             Layout.fillWidth: true
-                            text: I18n.t("settingsLanguageDesc")
+                            text: I18n.t("settingsLanguageDesc", appSettings.language)
                             font.pixelSize: 13
                             color: "#666"
                             wrapMode: Text.Wrap
@@ -66,7 +64,7 @@ Window {
                             spacing: 12
                             
                             Text {
-                                text: I18n.t("currentLanguage")
+                                text: I18n.t("currentLanguage", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#333"
                             }
@@ -82,7 +80,9 @@ Window {
                                 }
                                 textRole: "text"
                                 
-                                currentIndex: I18n.currentLang === "en_US" ? 1 : 0
+                                // 读 appSettings 而不是 I18n.currentLang：
+                                // 前者是可观察属性，语言从别处变更时下拉框也会跟上。
+                                currentIndex: appSettings.language === "en_US" ? 1 : 0
                                 
                                 delegate: ItemDelegate {
                                     width: langComboBox.width
@@ -116,12 +116,13 @@ Window {
                                 // 造成的索引变化当成一次语言选择写回配置。
                                 onActivated: {
                                     var selectedLang = model.get(currentIndex).value
-                                    if (I18n.currentLang !== selectedLang) {
+                                    if (appSettings.language !== selectedLang) {
+                                        // appSettings 是可观察属性，这一句就会让所有
+                                        // 带 appSettings.language 实参的绑定重算，
+                                        // 包括已经打开的工具窗口标题和正文。
                                         appSettings.language = selectedLang
+                                        // 命令式代码（状态栏、提示）读的是 currentLang。
                                         I18n.setLanguage(selectedLang)
-                                        settingsWindow.languageChanged(selectedLang)
-                                        // 更新当前窗口标题
-                                        settingsWindow.title = I18n.t("toolSettings")
                                     }
                                 }
                             }
@@ -147,7 +148,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: "💡 " + I18n.t("settingsTip")
+                            text: "💡 " + I18n.t("settingsTip", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#f57c00"
@@ -155,7 +156,7 @@ Window {
                         
                         Text {
                             Layout.fillWidth: true
-                            text: I18n.t("settingsTipDesc")
+                            text: I18n.t("settingsTipDesc", appSettings.language)
                             font.pixelSize: 13
                             color: "#666"
                             wrapMode: Text.Wrap

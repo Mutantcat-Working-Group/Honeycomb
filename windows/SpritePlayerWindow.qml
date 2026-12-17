@@ -12,7 +12,7 @@ Window {
     height: 720
     minimumWidth: 780
     minimumHeight: 620
-    title: I18n.t("toolSpritePlayer")
+    title: I18n.t("toolSpritePlayer", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -194,7 +194,7 @@ Window {
 
     FileDialog {
         id: openDialog
-        title: I18n.t("spriteSelectImage")
+        title: I18n.t("spriteSelectImage", appSettings.language)
         fileMode: FileDialog.OpenFile
         nameFilters: ["Image (*.png *.jpg *.jpeg *.bmp *.gif *.webp)", "All files (*)"]
         currentFolder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
@@ -218,8 +218,8 @@ Window {
             Column {
                 Layout.fillWidth: true
                 spacing: 4
-                Text { text: I18n.t("toolSpritePlayer"); font.pixelSize: 22; font.bold: true; color: "#333" }
-                Text { text: I18n.t("toolSpritePlayerDesc"); font.pixelSize: 13; color: "#666" }
+                Text { text: I18n.t("toolSpritePlayer", appSettings.language); font.pixelSize: 22; font.bold: true; color: "#333" }
+                Text { text: I18n.t("toolSpritePlayerDesc", appSettings.language); font.pixelSize: 13; color: "#666" }
             }
 
             // ===== 文件选择 =====
@@ -238,8 +238,8 @@ Window {
                         anchors.fill: parent
                         anchors.margins: 1
                         placeholderText: spriteDropArea.containsDrag
-                                         ? I18n.t("spriteDropTip")
-                                         : I18n.t("spritePathPlaceholder")
+                                         ? I18n.t("spriteDropTip", appSettings.language)
+                                         : I18n.t("spritePathPlaceholder", appSettings.language)
                         font.pixelSize: 14
                         selectByMouse: true
                         background: null
@@ -258,7 +258,7 @@ Window {
                     }
                 }
                 Button {
-                    text: I18n.t("spriteSelectImage")
+                    text: I18n.t("spriteSelectImage", appSettings.language)
                     Layout.preferredWidth: 96
                     Layout.preferredHeight: 38
                     onClicked: openDialog.open()
@@ -289,15 +289,15 @@ Window {
                             width: 252
                             spacing: 10
 
-                            Text { text: I18n.t("spriteSegment"); font.pixelSize: 15; font.bold: true; color: "#333" }
+                            Text { text: I18n.t("spriteSegment", appSettings.language); font.pixelSize: 15; font.bold: true; color: "#333" }
 
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteLayoutMode"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteLayoutMode", appSettings.language); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 ComboBox {
                                     Layout.fillWidth: true
-                                    model: [I18n.t("spriteModeGrid"), I18n.t("spriteModeSize")]
+                                    model: [I18n.t("spriteModeGrid", appSettings.language), I18n.t("spriteModeSize", appSettings.language)]
                                     currentIndex: spriteWindow.layoutMode
                                     onCurrentIndexChanged: spriteWindow.layoutMode = currentIndex
                                 }
@@ -308,14 +308,14 @@ Window {
                                 Layout.fillWidth: true
                                 spacing: 8
                                 visible: spriteWindow.layoutMode === 0
-                                Text { text: I18n.t("spriteColumns"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteColumns", appSettings.language); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 1; to: 4096; value: spriteWindow.gridColumns; onValueChanged: spriteWindow.gridColumns = value }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
                                 visible: spriteWindow.layoutMode === 0
-                                Text { text: I18n.t("spriteRows"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteRows", appSettings.language); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 1; to: 4096; value: spriteWindow.gridRows; onValueChanged: spriteWindow.gridRows = value }
                             }
 
@@ -324,24 +324,24 @@ Window {
                                 Layout.fillWidth: true
                                 spacing: 8
                                 visible: spriteWindow.layoutMode === 1
-                                Text { text: I18n.t("spriteFrameWidth"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteFrameWidth", appSettings.language); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 1; to: 16384; value: spriteWindow.frameWidth; onValueChanged: spriteWindow.frameWidth = value }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
                                 visible: spriteWindow.layoutMode === 1
-                                Text { text: I18n.t("spriteFrameHeight"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteFrameHeight", appSettings.language); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 1; to: 16384; value: spriteWindow.frameHeight; onValueChanged: spriteWindow.frameHeight = value }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
                                 visible: spriteWindow.layoutMode === 1
-                                Text { text: I18n.t("spriteDirection"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteDirection", appSettings.language); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 ComboBox {
                                     Layout.fillWidth: true
-                                    model: [I18n.t("spriteDirHorizontal"), I18n.t("spriteDirVertical")]
+                                    model: [I18n.t("spriteDirHorizontal", appSettings.language), I18n.t("spriteDirVertical", appSettings.language)]
                                     currentIndex: spriteWindow.direction
                                     onCurrentIndexChanged: spriteWindow.direction = currentIndex
                                 }
@@ -351,25 +351,25 @@ Window {
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteSpacingX"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteSpacingX", appSettings.language); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 0; to: 4096; value: spriteWindow.spacingX; onValueChanged: spriteWindow.spacingX = value }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteSpacingY"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteSpacingY", appSettings.language); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 0; to: 4096; value: spriteWindow.spacingY; onValueChanged: spriteWindow.spacingY = value }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteOffsetX"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteOffsetX", appSettings.language); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 0; to: 16384; value: spriteWindow.offsetX; onValueChanged: spriteWindow.offsetX = value }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteOffsetY"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteOffsetY", appSettings.language); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 0; to: 16384; value: spriteWindow.offsetY; onValueChanged: spriteWindow.offsetY = value }
                             }
 
@@ -377,21 +377,21 @@ Window {
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteFrameCount"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteFrameCount", appSettings.language); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 0; to: 100000; value: spriteWindow.frameCount; onValueChanged: spriteWindow.frameCount = value }
                             }
-                            Text { text: I18n.t("spriteFrameCountAuto"); font.pixelSize: 11; color: "#999" }
+                            Text { text: I18n.t("spriteFrameCountAuto", appSettings.language); font.pixelSize: 11; color: "#999" }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteFps"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteFps", appSettings.language); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 1; to: 60; value: spriteWindow.fps; onValueChanged: spriteWindow.fps = value }
                             }
 
                             // 镜像
-                            Text { text: I18n.t("spriteMirror"); font.pixelSize: 13; color: "#666" }
-                            CheckBox { text: I18n.t("spriteMirrorH"); checked: spriteWindow.mirrorHorizontal; onToggled: spriteWindow.mirrorHorizontal = checked }
-                            CheckBox { text: I18n.t("spriteMirrorV"); checked: spriteWindow.mirrorVertical; onToggled: spriteWindow.mirrorVertical = checked }
+                            Text { text: I18n.t("spriteMirror", appSettings.language); font.pixelSize: 13; color: "#666" }
+                            CheckBox { text: I18n.t("spriteMirrorH", appSettings.language); checked: spriteWindow.mirrorHorizontal; onToggled: spriteWindow.mirrorHorizontal = checked }
+                            CheckBox { text: I18n.t("spriteMirrorV", appSettings.language); checked: spriteWindow.mirrorVertical; onToggled: spriteWindow.mirrorVertical = checked }
                         }
                     }
                 }
@@ -472,8 +472,8 @@ Window {
                                 anchors.centerIn: parent
                                 visible: sheetImage.status !== Image.Ready
                                 text: sheetImage.status === Image.Loading
-                                      ? I18n.t("spriteLoading")
-                                      : I18n.t("spriteLoadFirst")
+                                      ? I18n.t("spriteLoading", appSettings.language)
+                                      : I18n.t("spriteLoadFirst", appSettings.language)
                                 font.pixelSize: 14
                                 color: "#888"
                             }
@@ -493,7 +493,7 @@ Window {
                                 contentItem: Text { text: parent.text; color: "#333"; font.pixelSize: 14; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                             }
                             Button {
-                                text: spriteWindow.playing ? I18n.t("spritePause") : I18n.t("spritePlay")
+                                text: spriteWindow.playing ? I18n.t("spritePause", appSettings.language) : I18n.t("spritePlay", appSettings.language)
                                 Layout.preferredWidth: 72
                                 Layout.preferredHeight: 34
                                 enabled: sheetImage.status === Image.Ready
@@ -512,12 +512,12 @@ Window {
                             }
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("spriteFrameInfo").replace("{0}", (spriteWindow.currentFrame + 1)).replace("{1}", spriteWindow.effectiveFrameCount())
+                                text: I18n.t("spriteFrameInfo", appSettings.language).replace("{0}", (spriteWindow.currentFrame + 1)).replace("{1}", spriteWindow.effectiveFrameCount())
                                 font.pixelSize: 13
                                 color: "#555"
                                 horizontalAlignment: Text.AlignHCenter
                             }
-                            Text { text: I18n.t("spriteZoom") + " " + spriteWindow.zoom.toFixed(1) + "×"; font.pixelSize: 12; color: "#666" }
+                            Text { text: I18n.t("spriteZoom", appSettings.language) + " " + spriteWindow.zoom.toFixed(1) + "×"; font.pixelSize: 12; color: "#666" }
                             Slider {
                                 Layout.preferredWidth: 120
                                 from: 0.5
@@ -532,8 +532,8 @@ Window {
                         Text {
                             Layout.fillWidth: true
                             visible: sheetImage.status === Image.Ready
-                            text: I18n.t("spriteSheetSize") + ": " + spriteWindow.sheetW + "×" + spriteWindow.sheetH
-                                  + "    " + I18n.t("spriteCellSize") + ": "
+                            text: I18n.t("spriteSheetSize", appSettings.language) + ": " + spriteWindow.sheetW + "×" + spriteWindow.sheetH
+                                  + "    " + I18n.t("spriteCellSize", appSettings.language) + ": "
                                   + spriteWindow.effectiveCellWidth() + "×" + spriteWindow.effectiveCellHeight()
                             font.pixelSize: 12
                             color: "#888"

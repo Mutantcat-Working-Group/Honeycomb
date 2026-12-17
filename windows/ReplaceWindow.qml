@@ -9,7 +9,7 @@ Window {
     height: 650
     minimumWidth: 750
     minimumHeight: 500
-    title: I18n.t("toolReplace")
+    title: I18n.t("toolReplace", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -49,7 +49,7 @@ Window {
             }
             outputArea.text = result
         } catch (e) {
-            outputArea.text = I18n.t("regexError") + ": " + e.message
+            outputArea.text = I18n.t("regexError", appSettings.language) + ": " + e.message
         }
     }
     
@@ -117,7 +117,7 @@ Window {
             outputArea.selectAll()
             outputArea.copy()
             outputArea.deselect()
-            copyBtn.text = I18n.t("copied")
+            copyBtn.text = I18n.t("copied", appSettings.language)
             copyTimer.start()
         }
     }
@@ -125,7 +125,7 @@ Window {
     Timer {
         id: copyTimer
         interval: 1500
-        onTriggered: copyBtn.text = I18n.t("copyResult")
+        onTriggered: copyBtn.text = I18n.t("copyResult", appSettings.language)
     }
     
     Rectangle {
@@ -145,13 +145,13 @@ Window {
                 Column {
                     spacing: 5
                     Text {
-                        text: I18n.t("toolReplace")
+                        text: I18n.t("toolReplace", appSettings.language)
                         font.pixelSize: 22
                         font.bold: true
                         color: "#333"
                     }
                     Text {
-                        text: I18n.t("toolReplaceDesc")
+                        text: I18n.t("toolReplaceDesc", appSettings.language)
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -164,7 +164,7 @@ Window {
                     spacing: 10
                     
                     Button {
-                        text: I18n.t("normalReplace")
+                        text: I18n.t("normalReplace", appSettings.language)
                         width: 90
                         height: 32
                         onClicked: replaceMode = 0
@@ -182,7 +182,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("regexReplace")
+                        text: I18n.t("regexReplace", appSettings.language)
                         width: 90
                         height: 32
                         onClicked: replaceMode = 1
@@ -200,7 +200,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("escapeConvert")
+                        text: I18n.t("escapeConvert", appSettings.language)
                         width: 90
                         height: 32
                         onClicked: replaceMode = 2
@@ -242,7 +242,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("searchFor")
+                                text: I18n.t("searchFor", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#333"
                                 Layout.preferredWidth: 40
@@ -252,8 +252,8 @@ Window {
                                 id: searchInput
                                 Layout.fillWidth: true
                                 placeholderText: replaceMode === 1 ? 
-                                    I18n.t("regexPlaceholder") :
-                                    I18n.t("searchPlaceholder")
+                                    I18n.t("regexPlaceholder", appSettings.language) :
+                                    I18n.t("searchPlaceholder", appSettings.language)
                                 font.pixelSize: 13
                                 
                                 background: Rectangle {
@@ -265,7 +265,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("matchCount") + ": " + countMatches()
+                                text: I18n.t("matchCount", appSettings.language) + ": " + countMatches()
                                 font.pixelSize: 12
                                 color: "#666"
                                 Layout.preferredWidth: 70
@@ -277,7 +277,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("replaceWith")
+                                text: I18n.t("replaceWith", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#333"
                                 Layout.preferredWidth: 40
@@ -286,7 +286,7 @@ Window {
                             TextField {
                                 id: replaceInput
                                 Layout.fillWidth: true
-                                placeholderText: I18n.t("replacePlaceholder")
+                                placeholderText: I18n.t("replacePlaceholder", appSettings.language)
                                 font.pixelSize: 13
                                 
                                 background: Rectangle {
@@ -308,7 +308,7 @@ Window {
                         spacing: 15
                         
                         Text {
-                            text: I18n.t("escapeType")
+                            text: I18n.t("escapeType", appSettings.language)
                             font.pixelSize: 13
                             color: "#333"
                         }
@@ -317,12 +317,12 @@ Window {
                             id: escapeCombo
                             Layout.preferredWidth: 200
                             model: [
-                                I18n.t("escapeToChar"),
-                                I18n.t("charToEscape"),
-                                I18n.t("htmlEncode"),
-                                I18n.t("htmlDecode"),
-                                I18n.t("urlEncode"),
-                                I18n.t("urlDecode")
+                                I18n.t("escapeToChar", appSettings.language),
+                                I18n.t("charToEscape", appSettings.language),
+                                I18n.t("htmlEncode", appSettings.language),
+                                I18n.t("htmlDecode", appSettings.language),
+                                I18n.t("urlEncode", appSettings.language),
+                                I18n.t("urlDecode", appSettings.language)
                             ]
                             
                             background: Rectangle {
@@ -362,7 +362,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("inputText")
+                            text: I18n.t("inputText", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -371,7 +371,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: I18n.t("charCount") + ": " + inputArea.length
+                            text: I18n.t("charCount", appSettings.language) + ": " + inputArea.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -396,7 +396,7 @@ Window {
                             
                             TextArea.flickable: TextArea {
                                 id: inputArea
-                                placeholderText: I18n.t("inputPlaceholder")
+                                placeholderText: I18n.t("inputPlaceholder", appSettings.language)
                                 font.pixelSize: 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -416,7 +416,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("clearInput")
+                            text: I18n.t("clearInput", appSettings.language)
                             width: 70
                             height: 32
                             onClicked: {
@@ -466,14 +466,14 @@ Window {
                         
                         ToolTip.visible: hovered
                         ToolTip.text: replaceMode === 2 ? 
-                            I18n.t("clickToConvert") :
-                            I18n.t("clickToReplace")
+                            I18n.t("clickToConvert", appSettings.language) :
+                            I18n.t("clickToReplace", appSettings.language)
                     }
                     
                     Text {
                         text: replaceMode === 2 ? 
-                            I18n.t("clickToConvert") :
-                            I18n.t("clickToReplace")
+                            I18n.t("clickToConvert", appSettings.language) :
+                            I18n.t("clickToReplace", appSettings.language)
                         font.pixelSize: 11
                         color: "#888"
                         Layout.alignment: Qt.AlignHCenter
@@ -491,7 +491,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("outputResult")
+                            text: I18n.t("outputResult", appSettings.language)
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -500,7 +500,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: I18n.t("charCount") + ": " + outputArea.length
+                            text: I18n.t("charCount", appSettings.language) + ": " + outputArea.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -530,7 +530,7 @@ Window {
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
                                 selectByMouse: true
-                                placeholderText: I18n.t("outputPlaceholder")
+                                placeholderText: I18n.t("outputPlaceholder", appSettings.language)
                                 
                                 background: null
                             }
@@ -547,7 +547,7 @@ Window {
                         
                         Button {
                             id: copyBtn
-                            text: I18n.t("copyResult")
+                            text: I18n.t("copyResult", appSettings.language)
                             width: 90
                             height: 32
                             enabled: outputArea.length > 0
@@ -582,8 +582,8 @@ Window {
                     
                     Text {
                         text: replaceMode === 2 ?
-                            (I18n.t("escapeType") + ": " + escapeCombo.currentText) :
-                            (I18n.t("matchCount") + ": " + countMatches())
+                            (I18n.t("escapeType", appSettings.language) + ": " + escapeCombo.currentText) :
+                            (I18n.t("matchCount", appSettings.language) + ": " + countMatches())
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -591,10 +591,10 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Text {
-                        text: I18n.t("currentMode") + ": " + 
-                              (replaceMode === 0 ? I18n.t("normalReplace") :
-                               replaceMode === 1 ? I18n.t("regexReplace") :
-                                                  I18n.t("escapeConvert"))
+                        text: I18n.t("currentMode", appSettings.language) + ": " + 
+                              (replaceMode === 0 ? I18n.t("normalReplace", appSettings.language) :
+                               replaceMode === 1 ? I18n.t("regexReplace", appSettings.language) :
+                                                  I18n.t("escapeConvert", appSettings.language))
                         font.pixelSize: 13
                         color: "#666"
                     }

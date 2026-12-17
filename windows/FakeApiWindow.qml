@@ -9,7 +9,7 @@ Window {
     id: fakeApiWindow
     width: 950
     height: 700
-    title: I18n.t("toolFakeApi")
+    title: I18n.t("toolFakeApi", appSettings.language)
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -48,10 +48,10 @@ Window {
     // 响应类型选项
     property var responseTypes: [
         {value: "json", label: "JSON"},
-        {value: "text", label: I18n.t("fakeApiResponseText")},
+        {value: "text", label: I18n.t("fakeApiResponseText", appSettings.language)},
         {value: "html", label: "HTML"},
         {value: "xml", label: "XML"},
-        {value: "file", label: I18n.t("fakeApiResponseFile")}
+        {value: "file", label: I18n.t("fakeApiResponseFile", appSettings.language)}
     ]
     
     // 加载路由到编辑器
@@ -127,7 +127,7 @@ Window {
     // 文件选择对话框
     FileDialog {
         id: fileDialog
-        title: I18n.t("fakeApiSelectResponseFile")
+        title: I18n.t("fakeApiSelectResponseFile", appSettings.language)
         onAccepted: {
             responseBodyInput.text = selectedFile.toString().replace("file:///", "")
         }
@@ -157,7 +157,7 @@ Window {
                     spacing: 15
                     
                     Text {
-                        text: I18n.t("portNumber")
+                        text: I18n.t("portNumber", appSettings.language)
                         font.pixelSize: 13
                         font.bold: true
                         color: "#333"
@@ -289,18 +289,18 @@ Window {
 
                         CheckBox {
                             id: allowLanBox
-                            text: I18n.t("allowLan")
+                            text: I18n.t("allowLan", appSettings.language)
                             font.pixelSize: 12
                             checked: fakeServer.allowLan
                             enabled: !fakeServer.isRunning
                             onToggled: fakeServer.allowLan = checked
                             ToolTip.visible: hovered
-                            ToolTip.text: I18n.t("allowLanMockHint")
+                            ToolTip.text: I18n.t("allowLanMockHint", appSettings.language)
                         }
                     }
                     
                     Button {
-                        text: fakeServer.isRunning ? I18n.t("stopServer") : I18n.t("startServer")
+                        text: fakeServer.isRunning ? I18n.t("stopServer", appSettings.language) : I18n.t("startServer", appSettings.language)
                         Layout.preferredWidth: 100
                         Layout.preferredHeight: 32
                         
@@ -357,7 +357,7 @@ Window {
                             }
                             
                             Text {
-                                text: fakeServer.statusMessage || I18n.t("serverStopped")
+                                text: fakeServer.statusMessage || I18n.t("serverStopped", appSettings.language)
                                 font.pixelSize: 12
                                 color: fakeServer.isRunning ? "#2e7d32" : "#666"
                                 elide: Text.ElideRight
@@ -366,7 +366,7 @@ Window {
                             
                             Text {
                                 visible: fakeServer.isRunning
-                                text: I18n.t("requestCount") + " " + fakeServer.requestCount
+                                text: I18n.t("requestCount", appSettings.language) + " " + fakeServer.requestCount
                                 font.pixelSize: 11
                                 color: "#666"
                             }
@@ -400,7 +400,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("routeList")
+                                text: I18n.t("routeList", appSettings.language)
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -428,7 +428,7 @@ Window {
                                     cursorShape: Qt.PointingHandCursor
                                     
                                     ToolTip.visible: containsMouse
-                                    ToolTip.text: I18n.t("importConfig")
+                                    ToolTip.text: I18n.t("importConfig", appSettings.language)
                                     ToolTip.delay: 500
                                     
                                     onClicked: {
@@ -462,7 +462,7 @@ Window {
                                     cursorShape: Qt.PointingHandCursor
                                     
                                     ToolTip.visible: containsMouse
-                                    ToolTip.text: I18n.t("exportConfig")
+                                    ToolTip.text: I18n.t("exportConfig", appSettings.language)
                                     ToolTip.delay: 500
                                     
                                     onClicked: {
@@ -480,7 +480,7 @@ Window {
                             }
                             
                             Text {
-                                text: fakeServer.routes.length + " " + I18n.t("unitCount")
+                                text: fakeServer.routes.length + " " + I18n.t("unitCount", appSettings.language)
                                 font.pixelSize: 11
                                 color: "#888"
                                 Layout.leftMargin: 4
@@ -491,7 +491,7 @@ Window {
                         Button {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 32
-                            text: I18n.t("addRoute")
+                            text: I18n.t("addRoute", appSettings.language)
                             
                             background: Rectangle {
                                 color: parent.hovered ? "#e3f2fd" : "#f5f5f5"
@@ -640,7 +640,7 @@ Window {
                             Text {
                                 visible: fakeServer.routes.length === 0
                                 anchors.centerIn: parent
-                                text: I18n.t("noRoutes")
+                                text: I18n.t("noRoutes", appSettings.language)
                                 font.pixelSize: 13
                                 color: "#999"
                                 horizontalAlignment: Text.AlignHCenter
@@ -670,7 +670,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("routePath")
+                                text: I18n.t("routePath", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#333"
@@ -700,7 +700,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("httpMethods")
+                                text: I18n.t("httpMethods", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#333"
@@ -761,7 +761,7 @@ Window {
                                 spacing: 10
                                 
                                 Text {
-                                    text: I18n.t("statusCode")
+                                    text: I18n.t("statusCode", appSettings.language)
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: "#333"
@@ -880,7 +880,7 @@ Window {
                                 spacing: 10
                                 
                                 Text {
-                                    text: I18n.t("responseDelay")
+                                    text: I18n.t("responseDelay", appSettings.language)
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: "#333"
@@ -1014,7 +1014,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("responseType")
+                                text: I18n.t("responseType", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#333"
@@ -1045,7 +1045,7 @@ Window {
                             TextField {
                                 id: contentTypeInput
                                 Layout.fillWidth: true
-                                placeholderText: I18n.t("fakeApiContentTypeHint")
+                                placeholderText: I18n.t("fakeApiContentTypeHint", appSettings.language)
                                 font.pixelSize: 12
                                 
                                 background: Rectangle {
@@ -1065,7 +1065,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("fakeApiResponseBody")
+                                text: I18n.t("fakeApiResponseBody", appSettings.language)
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#333"
@@ -1080,7 +1080,7 @@ Window {
                                 // 文件选择按钮（仅文件类型显示）
                                 Button {
                                     visible: responseTypeCombo.currentIndex === 4 // file
-                                    text: I18n.t("selectFile")
+                                    text: I18n.t("selectFile", appSettings.language)
                                     Layout.preferredHeight: 28
                                     
                                     background: Rectangle {
@@ -1103,7 +1103,7 @@ Window {
                                 
                                 Text {
                                     visible: responseTypeCombo.currentIndex === 4
-                                    text: I18n.t("filePathTip")
+                                    text: I18n.t("filePathTip", appSettings.language)
                                     font.pixelSize: 11
                                     color: "#888"
                                 }
@@ -1146,7 +1146,7 @@ Window {
                     Text {
                         visible: fakeServer.selectedIndex < 0
                         anchors.centerIn: parent
-                        text: I18n.t("selectRouteToEdit")
+                        text: I18n.t("selectRouteToEdit", appSettings.language)
                         font.pixelSize: 14
                         color: "#999"
                     }
@@ -1169,7 +1169,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("serverLog")
+                            text: I18n.t("serverLog", appSettings.language)
                             font.pixelSize: 12
                             font.bold: true
                             color: "#888"
@@ -1178,7 +1178,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: I18n.t("clearLog")
+                            text: I18n.t("clearLog", appSettings.language)
                             font.pixelSize: 11
                             color: "#888"
                             
@@ -1222,7 +1222,7 @@ Window {
                         Text {
                             visible: logModel.count === 0
                             anchors.centerIn: parent
-                            text: I18n.t("noLogs")
+                            text: I18n.t("noLogs", appSettings.language)
                             font.pixelSize: 11
                             color: "#666"
                         }
@@ -1251,7 +1251,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("importSuccess")
+            text: I18n.t("importSuccess", appSettings.language)
             font.pixelSize: 13
             color: "white"
         }
@@ -1283,7 +1283,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("exportSuccess")
+            text: I18n.t("exportSuccess", appSettings.language)
             font.pixelSize: 13
             color: "white"
         }
