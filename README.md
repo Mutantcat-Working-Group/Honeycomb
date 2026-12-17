@@ -125,7 +125,7 @@
 
 ### 三、安装与下载
 
-当前版本 **1.1.20261113**。从 [Releases](https://github.com/Mutantcat-Working-Group/Honeycomb/releases) 下载对应平台的安装包：
+当前版本 **1.1.20261217**。从 [Releases](https://github.com/Mutantcat-Working-Group/Honeycomb/releases) 下载对应平台的安装包：
 
 | 平台 | 架构 | 安装包 |
 | --- | --- | --- |
@@ -211,6 +211,6 @@ ctest --test-dir build --output-on-failure
 
 版本号格式为 `主版本.次版本.发布日期`，例如 `1.1.20261113`（2026 年 11 月 13 日发布）。主版本与次版本表示功能层级，日期部分即发布日，因此同一个日期连发多个版本时依次往后取日期（`1.1.20261113`、`1.1.20261114`），不使用 `-1`、`-2` 之类的后缀。
 
-- 打标签 `v<版本号>`（如 `v1.1.20261113`）推送后，由 GitHub Actions 自动完成三平台打包与 Release 发布。
+- 打标签 `v<版本号>`（如 `v1.1.20261217`）推送后，由 GitHub Actions 自动完成三平台打包与 Release 发布。
 - Release 资产一律使用 ASCII 名称 `Honeycomb-<版本>-<系统>-<架构>.<扩展名>`：GitHub 上传资产时会静默剥掉文件名中的非 ASCII 字符，中文名称只保留在 DMG 内部的 `蜂巢工具箱.app` 与卷标上，用户拖到「应用程序」后看到的仍是「蜂巢工具箱」。
 - `.github/workflows/release.yml` 的「Collect installer assets」与「Generate checksums」两处都有非 ASCII 名称守卫，产物名不合规会在构建期直接失败，不会带着坏名字发上网。

@@ -546,6 +546,8 @@ function getEnLang() {
         
         // Changelog window
         changelogTitle: "Changelog",
+        changelog20261217: "Live Language Switching and Large-File Folder Mapping",
+        changelog20261217Desc: "Open tool windows now update immediately when the language changes. Folder mapping streams files in chunks instead of loading them into memory, fixing silent truncation at 2 GiB and above, and adds Range resume and media seeking, HEAD support, and safer request, path, and filename handling",
         changelog20261113: "First Public Release: Install, Offline Use and Checksums",
         changelog20261113Desc: "The first release aimed at users outside the team: the README now documents the three-platform installers, how to verify them with the published checksums, how to build from source, and how the toolbox works offline; the version scheme becomes major.minor.release-date with CMake as the single source; the About and Changelog windows are updated to 1.1.20261113",
         changelog20260929: "New Game Development Section",
