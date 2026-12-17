@@ -8,7 +8,7 @@ Window {
     id: aesCryptoWindow
     width: 700
     height: 750
-    title: I18n.t("toolAESCrypto") || "AES加解密"
+    title: I18n.t("toolAESCrypto")
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -24,7 +24,7 @@ Window {
     Dialog {
         id: errorDialog
         property string text: ""
-        title: I18n.t("error") || "错误"
+        title: I18n.t("error")
         standardButtons: Dialog.Ok
         anchors.centerIn: parent
         modal: true
@@ -47,7 +47,7 @@ Window {
 
             // 标题
             Text {
-                text: I18n.t("toolAESCrypto") || "AES加解密"
+                text: I18n.t("toolAESCrypto")
                 font.pixelSize: 24
                 font.bold: true
                 color: "#333"
@@ -55,7 +55,7 @@ Window {
             }
 
             Text {
-                text: I18n.t("aesCryptoDesc") || "支持AES-128/192/256加密，ECB/CBC模式"
+                text: I18n.t("aesCryptoDesc")
                 font.pixelSize: 14
                 color: "#666"
                 Layout.alignment: Qt.AlignHCenter
@@ -73,7 +73,7 @@ Window {
                 spacing: 20
 
                 Text {
-                    text: (I18n.t("aesKeySize") || "密钥长度") + ":"
+                    text: I18n.t("aesKeySize") + ":"
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -113,7 +113,7 @@ Window {
                 spacing: 20
 
                 Text {
-                    text: (I18n.t("mode") || "模式") + ":"
+                    text: I18n.t("mode") + ":"
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -140,7 +140,7 @@ Window {
 
                 CheckBox {
                     id: uppercaseCheck
-                    text: I18n.t("uppercase") || "大写输出"
+                    text: I18n.t("uppercase")
                     onCheckedChanged: crypto.uppercase = checked
                 }
             }
@@ -155,7 +155,7 @@ Window {
 
                     Text {
                         id: keyLabel
-                        text: (I18n.t("key") || "密钥") + " (" + (aes128Radio.checked ? "32" : (aes192Radio.checked ? "48" : "64")) + " Hex):"
+                        text: I18n.t("key") + " (" + (aes128Radio.checked ? "32" : (aes192Radio.checked ? "48" : "64")) + " Hex):"
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -164,7 +164,7 @@ Window {
                     Item { Layout.fillWidth: true }
 
                     Button {
-                        text: I18n.t("generateKey") || "生成密钥"
+                        text: I18n.t("generateKey")
 
                         contentItem: Text {
                             text: parent.text
@@ -193,10 +193,10 @@ Window {
                     id: keyInput
                     Layout.fillWidth: true
                     placeholderText: aes128Radio.checked ? 
-                        I18n.t("aesKeyPlaceholder128") || "请输入32位十六进制密钥..." :
+                        I18n.t("aesKeyPlaceholder128") :
                         (aes192Radio.checked ? 
-                            I18n.t("aesKeyPlaceholder192") || "请输入48位十六进制密钥..." :
-                            I18n.t("aesKeyPlaceholder256") || "请输入64位十六进制密钥...")
+                            I18n.t("aesKeyPlaceholder192") :
+                            I18n.t("aesKeyPlaceholder256"))
                     font.family: "Consolas"
                     font.pixelSize: 14
                     maximumLength: aes128Radio.checked ? 32 : (aes192Radio.checked ? 48 : 64)
@@ -231,7 +231,7 @@ Window {
                     Item { Layout.fillWidth: true }
 
                     Button {
-                        text: I18n.t("generateIV") || "生成IV"
+                        text: I18n.t("generateIV")
 
                         contentItem: Text {
                             text: parent.text
@@ -259,7 +259,7 @@ Window {
                 TextField {
                     id: ivInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("enterIVHex") || "请输入32位十六进制IV..."
+                    placeholderText: I18n.t("enterIVHex")
                     font.family: "Consolas"
                     font.pixelSize: 14
                     maximumLength: 32
@@ -282,7 +282,7 @@ Window {
                 spacing: 8
 
                 Text {
-                    text: (I18n.t("inputText") || "输入") + ":"
+                    text: I18n.t("inputText") + ":"
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -295,7 +295,7 @@ Window {
 
                     TextArea {
                         id: inputText
-                        placeholderText: I18n.t("aesInputPlaceholder") || "加密时输入明文，解密时输入十六进制密文..."
+                        placeholderText: I18n.t("aesInputPlaceholder")
                         wrapMode: TextArea.Wrap
                         font.pixelSize: 14
                         color: "#333"
@@ -321,7 +321,7 @@ Window {
                 Item { Layout.fillWidth: true }
 
                 Button {
-                    text: I18n.t("encrypt") || "加密"
+                    text: I18n.t("encrypt")
 
                     contentItem: Text {
                         text: parent.text
@@ -344,7 +344,7 @@ Window {
                 }
 
                 Button {
-                    text: I18n.t("decrypt") || "解密"
+                    text: I18n.t("decrypt")
 
                     contentItem: Text {
                         text: parent.text
@@ -367,7 +367,7 @@ Window {
                 }
 
                 Button {
-                    text: I18n.t("clearBtn") || "清空"
+                    text: I18n.t("clearBtn")
 
                     contentItem: Text {
                         text: parent.text
@@ -413,7 +413,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: (I18n.t("resultLabel") || "结果") + ":"
+                            text: I18n.t("resultLabel") + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -422,7 +422,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("copyBtn") || "复制"
+                            text: I18n.t("copyBtn")
                             visible: crypto.result.length > 0
 
                             contentItem: Text {
@@ -470,7 +470,7 @@ Window {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("resultWillAppear") || "结果将显示在这里"
+                                text: I18n.t("resultWillAppear")
                                 font.pixelSize: 14
                                 color: "#999"
                                 visible: crypto.result.length === 0
@@ -490,7 +490,7 @@ Window {
                 Text {
                     anchors.fill: parent
                     anchors.margins: 10
-                    text: "AES: " + (I18n.t("aesDesc") || "高级加密标准，支持128/192/256位密钥，ECB/CBC模式，使用PKCS7填充")
+                    text: "AES: " + I18n.t("aesDesc")
                     font.pixelSize: 12
                     color: "#666"
                     wrapMode: Text.Wrap

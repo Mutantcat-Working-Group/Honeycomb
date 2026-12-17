@@ -113,7 +113,7 @@ Window {
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 Text {
-                    text: I18n.t("toolGoCrossDesc") || "跨平台编译参考"
+                    text: I18n.t("toolGoCrossDesc")
                     font.pixelSize: 13
                     color: "#666"
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -201,7 +201,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("compileCommand") || "编译命令"
+                                                text: I18n.t("compileCommand")
                                                 Layout.fillWidth: true
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -209,7 +209,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("operation") || "操作"
+                                                text: I18n.t("operation")
                                                 Layout.preferredWidth: 220
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -395,7 +395,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copied") || "已复制"
+            text: I18n.t("copied")
             font.pixelSize: 14
             color: "white"
         }

@@ -49,7 +49,7 @@ Window {
             }
             outputArea.text = result
         } catch (e) {
-            outputArea.text = (I18n.t("regexError") || "正则表达式错误") + ": " + e.message
+            outputArea.text = I18n.t("regexError") + ": " + e.message
         }
     }
     
@@ -117,7 +117,7 @@ Window {
             outputArea.selectAll()
             outputArea.copy()
             outputArea.deselect()
-            copyBtn.text = I18n.t("copied") || "已复制"
+            copyBtn.text = I18n.t("copied")
             copyTimer.start()
         }
     }
@@ -125,7 +125,7 @@ Window {
     Timer {
         id: copyTimer
         interval: 1500
-        onTriggered: copyBtn.text = I18n.t("copyResult") || "复制结果"
+        onTriggered: copyBtn.text = I18n.t("copyResult")
     }
     
     Rectangle {
@@ -164,7 +164,7 @@ Window {
                     spacing: 10
                     
                     Button {
-                        text: I18n.t("normalReplace") || "普通替换"
+                        text: I18n.t("normalReplace")
                         width: 90
                         height: 32
                         onClicked: replaceMode = 0
@@ -182,7 +182,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("regexReplace") || "正则替换"
+                        text: I18n.t("regexReplace")
                         width: 90
                         height: 32
                         onClicked: replaceMode = 1
@@ -200,7 +200,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("escapeConvert") || "转义处理"
+                        text: I18n.t("escapeConvert")
                         width: 90
                         height: 32
                         onClicked: replaceMode = 2
@@ -242,7 +242,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("searchFor") || "查找"
+                                text: I18n.t("searchFor")
                                 font.pixelSize: 13
                                 color: "#333"
                                 Layout.preferredWidth: 40
@@ -252,8 +252,8 @@ Window {
                                 id: searchInput
                                 Layout.fillWidth: true
                                 placeholderText: replaceMode === 1 ? 
-                                    (I18n.t("regexPlaceholder") || "输入正则表达式...") :
-                                    (I18n.t("searchPlaceholder") || "输入要查找的文本...")
+                                    I18n.t("regexPlaceholder") :
+                                    I18n.t("searchPlaceholder")
                                 font.pixelSize: 13
                                 
                                 background: Rectangle {
@@ -265,7 +265,7 @@ Window {
                             }
                             
                             Text {
-                                text: (I18n.t("matchCount") || "匹配") + ": " + countMatches()
+                                text: I18n.t("matchCount") + ": " + countMatches()
                                 font.pixelSize: 12
                                 color: "#666"
                                 Layout.preferredWidth: 70
@@ -277,7 +277,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("replaceWith") || "替换"
+                                text: I18n.t("replaceWith")
                                 font.pixelSize: 13
                                 color: "#333"
                                 Layout.preferredWidth: 40
@@ -286,7 +286,7 @@ Window {
                             TextField {
                                 id: replaceInput
                                 Layout.fillWidth: true
-                                placeholderText: I18n.t("replacePlaceholder") || "输入替换后的文本..."
+                                placeholderText: I18n.t("replacePlaceholder")
                                 font.pixelSize: 13
                                 
                                 background: Rectangle {
@@ -308,7 +308,7 @@ Window {
                         spacing: 15
                         
                         Text {
-                            text: I18n.t("escapeType") || "转义类型"
+                            text: I18n.t("escapeType")
                             font.pixelSize: 13
                             color: "#333"
                         }
@@ -317,12 +317,12 @@ Window {
                             id: escapeCombo
                             Layout.preferredWidth: 200
                             model: [
-                                I18n.t("escapeToChar") || "转义符 → 实际字符",
-                                I18n.t("charToEscape") || "实际字符 → 转义符",
-                                I18n.t("htmlEncode") || "HTML 编码",
-                                I18n.t("htmlDecode") || "HTML 解码",
-                                I18n.t("urlEncode") || "URL 编码",
-                                I18n.t("urlDecode") || "URL 解码"
+                                I18n.t("escapeToChar"),
+                                I18n.t("charToEscape"),
+                                I18n.t("htmlEncode"),
+                                I18n.t("htmlDecode"),
+                                I18n.t("urlEncode"),
+                                I18n.t("urlDecode")
                             ]
                             
                             background: Rectangle {
@@ -362,7 +362,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("inputText") || "输入文本"
+                            text: I18n.t("inputText")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -371,7 +371,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: (I18n.t("charCount") || "字符数") + ": " + inputArea.length
+                            text: I18n.t("charCount") + ": " + inputArea.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -396,7 +396,7 @@ Window {
                             
                             TextArea.flickable: TextArea {
                                 id: inputArea
-                                placeholderText: I18n.t("inputPlaceholder") || "在此粘贴或输入需要处理的文本..."
+                                placeholderText: I18n.t("inputPlaceholder")
                                 font.pixelSize: 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -416,7 +416,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("clearInput") || "清空"
+                            text: I18n.t("clearInput")
                             width: 70
                             height: 32
                             onClicked: {
@@ -466,14 +466,14 @@ Window {
                         
                         ToolTip.visible: hovered
                         ToolTip.text: replaceMode === 2 ? 
-                            (I18n.t("clickToConvert") || "点击转换") :
-                            (I18n.t("clickToReplace") || "点击替换")
+                            I18n.t("clickToConvert") :
+                            I18n.t("clickToReplace")
                     }
                     
                     Text {
                         text: replaceMode === 2 ? 
-                            (I18n.t("clickToConvert") || "点击转换") :
-                            (I18n.t("clickToReplace") || "点击替换")
+                            I18n.t("clickToConvert") :
+                            I18n.t("clickToReplace")
                         font.pixelSize: 11
                         color: "#888"
                         Layout.alignment: Qt.AlignHCenter
@@ -491,7 +491,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("outputResult") || "输出结果"
+                            text: I18n.t("outputResult")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -500,7 +500,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: (I18n.t("charCount") || "字符数") + ": " + outputArea.length
+                            text: I18n.t("charCount") + ": " + outputArea.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -530,7 +530,7 @@ Window {
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
                                 selectByMouse: true
-                                placeholderText: I18n.t("outputPlaceholder") || "处理结果将显示在这里..."
+                                placeholderText: I18n.t("outputPlaceholder")
                                 
                                 background: null
                             }
@@ -547,7 +547,7 @@ Window {
                         
                         Button {
                             id: copyBtn
-                            text: I18n.t("copyResult") || "复制结果"
+                            text: I18n.t("copyResult")
                             width: 90
                             height: 32
                             enabled: outputArea.length > 0
@@ -582,8 +582,8 @@ Window {
                     
                     Text {
                         text: replaceMode === 2 ?
-                            ((I18n.t("escapeType") || "转义类型") + ": " + escapeCombo.currentText) :
-                            ((I18n.t("matchCount") || "匹配数量") + ": " + countMatches())
+                            (I18n.t("escapeType") + ": " + escapeCombo.currentText) :
+                            (I18n.t("matchCount") + ": " + countMatches())
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -591,10 +591,10 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Text {
-                        text: (I18n.t("currentMode") || "当前模式") + ": " + 
-                              (replaceMode === 0 ? (I18n.t("normalReplace") || "普通替换") :
-                               replaceMode === 1 ? (I18n.t("regexReplace") || "正则替换") :
-                                                  (I18n.t("escapeConvert") || "转义处理"))
+                        text: I18n.t("currentMode") + ": " + 
+                              (replaceMode === 0 ? I18n.t("normalReplace") :
+                               replaceMode === 1 ? I18n.t("regexReplace") :
+                                                  I18n.t("escapeConvert"))
                         font.pixelSize: 13
                         color: "#666"
                     }

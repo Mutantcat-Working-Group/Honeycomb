@@ -62,7 +62,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("generateCount") || "生成数量:"
+                        text: I18n.t("generateCount")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -86,7 +86,7 @@ Window {
                     }
                     
                     Text {
-                        text: "个"
+                        text: I18n.t("unitCount")
                         font.pixelSize: 14
                         color: "#666666"
                     }
@@ -101,7 +101,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("format") || "格式:"
+                        text: I18n.t("format")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -112,9 +112,9 @@ Window {
                         id: formatComboBox
                         Layout.preferredWidth: 200
                         model: [
-                            { text: I18n.t("colonFormat") || "冒号分隔 (00:11:22)", value: "colon" },
-                            { text: I18n.t("hyphenFormat") || "连字符分隔 (00-11-22)", value: "hyphen" },
-                            { text: I18n.t("noFormat") || "无分隔 (001122)", value: "none" }
+                            { text: I18n.t("colonFormat"), value: "colon" },
+                            { text: I18n.t("hyphenFormat"), value: "hyphen" },
+                            { text: I18n.t("noFormat"), value: "none" }
                         ]
                         textRole: "text"
                         valueRole: "value"
@@ -135,7 +135,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("caseType") || "大小写:"
+                        text: I18n.t("caseType")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -146,8 +146,8 @@ Window {
                         id: caseComboBox
                         Layout.preferredWidth: 200
                         model: [
-                            { text: I18n.t("lowercase") || "小写 (aa:bb:cc)", value: "lower" },
-                            { text: I18n.t("uppercase") || "大写 (AA:BB:CC)", value: "upper" }
+                            { text: I18n.t("lowercase"), value: "lower" },
+                            { text: I18n.t("macUppercase"), value: "upper" }
                         ]
                         textRole: "text"
                         valueRole: "value"
@@ -171,7 +171,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("generateBtn") || "生成"
+                    text: I18n.t("generateBtn")
                     Layout.preferredWidth: 80
                     Layout.preferredHeight: 32
                     
@@ -197,7 +197,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("clearBtn") || "清空"
+                    text: I18n.t("clearBtn")
                     Layout.preferredWidth: 60
                     Layout.preferredHeight: 32
                     
@@ -240,7 +240,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("resultLabel") || "结果:"
+                            text: I18n.t("resultLabel")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -249,7 +249,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("copyBtn") || "复制"
+                            text: I18n.t("copyBtn")
                             visible: generator.result.length > 0
                             Layout.preferredWidth: 60
                             Layout.preferredHeight: 28
@@ -298,7 +298,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("clickToGenerate") || "点击上方按钮生成"
+                                text: I18n.t("clickToGenerate")
                                 font.pixelSize: 14
                                 color: "#999999"
                                 visible: generator.result.length === 0

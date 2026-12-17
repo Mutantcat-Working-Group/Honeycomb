@@ -233,7 +233,7 @@ Window {
                     
                     // 按钮
                     Button {
-                        text: I18n.t("randomColor") || "随机颜色"
+                        text: I18n.t("randomColor")
                         Layout.fillWidth: true
                         height: 40
                         onClicked: randomColor()
@@ -264,7 +264,7 @@ Window {
                     
                     // HEX 格式
                     ColorItem {
-                        label: I18n.t("colorHex") || "HEX (#RRGGBB)"
+                        label: I18n.t("colorHex")
                         value: getHex().toUpperCase()
                         desc: "#FF5733"
                         onSyncClicked: function(val) {
@@ -273,7 +273,7 @@ Window {
                     }
                     
                     ColorItem {
-                        label: I18n.t("colorHexNoHash") || "HEX (RRGGBB)"
+                        label: I18n.t("colorHexNoHash")
                         value: getHexNoHash().toUpperCase()
                         desc: "FF5733"
                         onSyncClicked: function(val) {
@@ -283,7 +283,7 @@ Window {
                     
                     // RGB 格式
                     ColorRGBItem {
-                        label: I18n.t("colorRGB") || "RGB"
+                        label: I18n.t("colorRGB")
                         rValue: getRGBValues().r
                         gValue: getRGBValues().g
                         bValue: getRGBValues().b
@@ -295,7 +295,7 @@ Window {
                     
                     // HSL 格式
                     ColorHSLItem {
-                        label: I18n.t("colorHSL") || "HSL"
+                        label: I18n.t("colorHSL")
                         hValue: getHSLValues().h
                         sValue: getHSLValues().s
                         lValue: getHSLValues().l
@@ -307,7 +307,7 @@ Window {
                     
                     // HSV 格式
                     ColorHSVItem {
-                        label: I18n.t("colorHSV") || "HSV"
+                        label: I18n.t("colorHSV")
                         hValue: getHSVValues().h
                         sValue: getHSVValues().s
                         vValue: getHSVValues().v
@@ -318,21 +318,21 @@ Window {
                     }
                     
                     ColorItem {
-                        label: I18n.t("colorRGBFunc") || "RGB 函数"
+                        label: I18n.t("colorRGBFunc")
                         value: getRGB()
                         desc: "rgb(255, 87, 51)"
                         readOnly: true
                     }
                     
                     ColorItem {
-                        label: I18n.t("colorHSLFunc") || "HSL 函数"
+                        label: I18n.t("colorHSLFunc")
                         value: getHSL()
                         desc: "hsl(9, 100%, 60%)"
                         readOnly: true
                     }
                     
                     ColorItem {
-                        label: I18n.t("colorHSVFunc") || "HSV 函数"
+                        label: I18n.t("colorHSVFunc")
                         value: getHSV()
                         desc: "hsv(9, 80%, 100%)"
                         readOnly: true
@@ -400,7 +400,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("sync") || "同步"
+                    text: I18n.t("sync")
                     width: 60
                     height: 32
                     visible: !readOnly
@@ -422,12 +422,12 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("copy") || "复制"
+                    text: I18n.t("copy")
                     width: 60
                     height: 32
                     onClicked: {
                         copyToClipboard(value)
-                        text = I18n.t("copied") || "已复制"
+                        text = I18n.t("copied")
                         copyResetTimer.start()
                     }
                     background: Rectangle {
@@ -447,7 +447,7 @@ Window {
                     Timer {
                         id: copyResetTimer
                         interval: 1500
-                        onTriggered: parent.text = I18n.t("copy") || "复制"
+                        onTriggered: parent.text = I18n.t("copy")
                     }
                 }
             }
@@ -574,7 +574,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("sync") || "同步"
+                    text: I18n.t("sync")
                     width: 60
                     height: 32
                     onClicked: {
@@ -594,12 +594,12 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("copy") || "复制"
+                    text: I18n.t("copy")
                     width: 60
                     height: 32
                     onClicked: {
                         copyToClipboard("rgb(" + rValue + ", " + gValue + ", " + bValue + ")")
-                        text = I18n.t("copied") || "已复制"
+                        text = I18n.t("copied")
                         copyTimer.start()
                     }
                     background: Rectangle {
@@ -618,7 +618,7 @@ Window {
                     Timer {
                         id: copyTimer
                         interval: 1500
-                        onTriggered: parent.text = I18n.t("copy") || "复制"
+                        onTriggered: parent.text = I18n.t("copy")
                     }
                 }
             }
@@ -744,7 +744,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("sync") || "同步"
+                    text: I18n.t("sync")
                     width: 60
                     height: 32
                     onClicked: {
@@ -764,12 +764,12 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("copy") || "复制"
+                    text: I18n.t("copy")
                     width: 60
                     height: 32
                     onClicked: {
                         copyToClipboard("hsl(" + hValue + ", " + sValue + "%, " + lValue + "%)")
-                        text = I18n.t("copied") || "已复制"
+                        text = I18n.t("copied")
                         copyTimer.start()
                     }
                     background: Rectangle {
@@ -788,7 +788,7 @@ Window {
                     Timer {
                         id: copyTimer
                         interval: 1500
-                        onTriggered: parent.text = I18n.t("copy") || "复制"
+                        onTriggered: parent.text = I18n.t("copy")
                     }
                 }
             }
@@ -914,7 +914,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("sync") || "同步"
+                    text: I18n.t("sync")
                     width: 60
                     height: 32
                     onClicked: {
@@ -934,12 +934,12 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("copy") || "复制"
+                    text: I18n.t("copy")
                     width: 60
                     height: 32
                     onClicked: {
                         copyToClipboard("hsv(" + hValue + ", " + sValue + "%, " + vValue + "%)")
-                        text = I18n.t("copied") || "已复制"
+                        text = I18n.t("copied")
                         copyTimer.start()
                     }
                     background: Rectangle {
@@ -958,7 +958,7 @@ Window {
                     Timer {
                         id: copyTimer
                         interval: 1500
-                        onTriggered: parent.text = I18n.t("copy") || "复制"
+                        onTriggered: parent.text = I18n.t("copy")
                     }
                 }
             }

@@ -42,7 +42,7 @@ Window {
         var dec = parseInt(decStr)
         if (isNaN(dec)) {
             hasError = true
-            errorMsg = I18n.t("complementInvalidInput") || "无效输入"
+            errorMsg = I18n.t("complementInvalidInput")
             clearResults()
             return
         }
@@ -52,7 +52,7 @@ Window {
         
         if (dec > maxPositive || dec < minNegative) {
             hasError = true
-            errorMsg = (I18n.t("complementOverflow") || "数值超出范围") + " [" + minNegative + ", " + maxPositive + "]"
+            errorMsg = I18n.t("complementOverflow") + " [" + minNegative + ", " + maxPositive + "]"
             clearResults()
             return
         }
@@ -106,7 +106,7 @@ Window {
         binStr = binStr.replace(/\s/g, "")
         if (!/^[01]+$/.test(binStr)) {
             hasError = true
-            errorMsg = I18n.t("complementInvalidBinary") || "无效的二进制数"
+            errorMsg = I18n.t("complementInvalidBinary")
             clearResults()
             return
         }
@@ -149,7 +149,7 @@ Window {
         binStr = binStr.replace(/\s/g, "")
         if (!/^[01]+$/.test(binStr)) {
             hasError = true
-            errorMsg = I18n.t("complementInvalidBinary") || "无效的二进制数"
+            errorMsg = I18n.t("complementInvalidBinary")
             clearResults()
             return
         }
@@ -187,7 +187,7 @@ Window {
         binStr = binStr.replace(/\s/g, "")
         if (!/^[01]+$/.test(binStr)) {
             hasError = true
-            errorMsg = I18n.t("complementInvalidBinary") || "无效的二进制数"
+            errorMsg = I18n.t("complementInvalidBinary")
             clearResults()
             return
         }
@@ -298,7 +298,7 @@ Window {
                 spacing: 15
                 
                 Text {
-                    text: (I18n.t("bitWidth") || "位宽") + ":"
+                    text: I18n.t("bitWidth") + ":"
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -367,7 +367,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: (I18n.t("decimal") || "十进制") + ":"
+                            text: I18n.t("decimal") + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -379,7 +379,7 @@ Window {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             text: decimalValue
-                            placeholderText: I18n.t("decimalPlaceholder") || "输入十进制数..."
+                            placeholderText: I18n.t("decimalPlaceholder")
                             font.pixelSize: 14
                             font.family: "Consolas, Microsoft YaHei"
                             verticalAlignment: Text.AlignVCenter
@@ -393,7 +393,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("convertBtn") || "转换"
+                            text: I18n.t("convertBtn")
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             onClicked: calculateFromDecimal(decInput.text)
@@ -428,7 +428,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: (I18n.t("originalCode") || "原码") + ":"
+                            text: I18n.t("originalCode") + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -440,7 +440,7 @@ Window {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             text: originalCode
-                            placeholderText: I18n.t("binaryPlaceholder") || "输入二进制数..."
+                            placeholderText: I18n.t("binaryPlaceholder")
                             font.pixelSize: 14
                             font.family: "Consolas"
                             verticalAlignment: Text.AlignVCenter
@@ -454,7 +454,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("convertBtn") || "转换"
+                            text: I18n.t("convertBtn")
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             onClicked: calculateFromOriginal(origInput.text)
@@ -473,7 +473,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("copy") || "复制"
+                            text: I18n.t("copy")
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             enabled: originalCode.length > 0
@@ -511,7 +511,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: (I18n.t("inverseCode") || "反码") + ":"
+                            text: I18n.t("inverseCode") + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -523,7 +523,7 @@ Window {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             text: inverseCode
-                            placeholderText: I18n.t("binaryPlaceholder") || "输入二进制数..."
+                            placeholderText: I18n.t("binaryPlaceholder")
                             font.pixelSize: 14
                             font.family: "Consolas"
                             verticalAlignment: Text.AlignVCenter
@@ -537,7 +537,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("convertBtn") || "转换"
+                            text: I18n.t("convertBtn")
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             onClicked: calculateFromInverse(invInput.text)
@@ -556,7 +556,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("copy") || "复制"
+                            text: I18n.t("copy")
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             enabled: inverseCode.length > 0
@@ -594,7 +594,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: (I18n.t("complementCode") || "补码") + ":"
+                            text: I18n.t("complementCode") + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -606,7 +606,7 @@ Window {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             text: complementCode
-                            placeholderText: I18n.t("binaryPlaceholder") || "输入二进制数..."
+                            placeholderText: I18n.t("binaryPlaceholder")
                             font.pixelSize: 14
                             font.family: "Consolas"
                             verticalAlignment: Text.AlignVCenter
@@ -620,7 +620,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("convertBtn") || "转换"
+                            text: I18n.t("convertBtn")
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             onClicked: calculateFromComplement(compInput.text)
@@ -639,7 +639,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("copy") || "复制"
+                            text: I18n.t("copy")
                             Layout.preferredWidth: 60
                             Layout.fillHeight: true
                             enabled: complementCode.length > 0
@@ -682,19 +682,19 @@ Window {
                     spacing: 4
                     
                     Text {
-                        text: I18n.t("complementTip1") || "• 正数的原码、反码、补码相同"
+                        text: I18n.t("complementTip1")
                         font.pixelSize: 11
                         color: "#666"
                         anchors.horizontalCenter: parent.horizontalCenter
                     }
                     Text {
-                        text: I18n.t("complementTip2") || "• 负数的反码 = 原码符号位不变，其他位取反"
+                        text: I18n.t("complementTip2")
                         font.pixelSize: 11
                         color: "#666"
                         anchors.horizontalCenter: parent.horizontalCenter
                     }
                     Text {
-                        text: I18n.t("complementTip3") || "• 负数的补码 = 反码 + 1"
+                        text: I18n.t("complementTip3")
                         font.pixelSize: 11
                         color: "#666"
                         anchors.horizontalCenter: parent.horizontalCenter

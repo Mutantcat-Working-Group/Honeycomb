@@ -9,7 +9,7 @@ Window {
     height: 550
     minimumWidth: 500
     minimumHeight: 400
-    title: I18n.t("toolHelp") || "使用帮助"
+    title: I18n.t("toolHelp")
     
     Rectangle {
         anchors.fill: parent
@@ -45,7 +45,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: I18n.t("helpWelcome") || "👋 欢迎使用蜂巢工具箱"
+                            text: I18n.t("helpWelcome")
                             font.pixelSize: 18
                             font.bold: true
                             color: "#333"
@@ -53,7 +53,7 @@ Window {
                         
                         Text {
                             Layout.fillWidth: true
-                            text: I18n.t("helpWelcomeDesc") || "蜂巢工具箱是一款面向开发者的离线工具集合，提供编码转换、字符处理、加密解密、随机生成等多种实用工具，无需联网即可使用。"
+                            text: I18n.t("helpWelcomeDesc")
                             font.pixelSize: 14
                             color: "#666"
                             wrapMode: Text.Wrap
@@ -80,7 +80,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: I18n.t("helpBasic") || "📖 基本操作"
+                            text: I18n.t("helpBasic")
                             font.pixelSize: 16
                             font.bold: true
                             color: "#333"
@@ -92,7 +92,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpBasic1") || "• 左侧导航栏可以切换不同的工具分类"
+                                text: I18n.t("helpBasic1")
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -100,7 +100,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpBasic2") || "• 点击右侧的工具卡片即可打开对应的工具窗口"
+                                text: I18n.t("helpBasic2")
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -108,7 +108,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpBasic3") || "• 每个工具都会在独立的窗口中打开，不会影响主界面"
+                                text: I18n.t("helpBasic3")
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -116,7 +116,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpBasic4") || "• 同一个工具可以同时打开多个窗口，方便对比或批量处理"
+                                text: I18n.t("helpBasic4")
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -124,7 +124,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpBasic5") || "• 工具窗口可以自由移动、调整大小，关闭后不影响其他窗口"
+                                text: I18n.t("helpBasic5")
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -151,7 +151,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: I18n.t("helpCategory") || "🗂️ 工具分类"
+                            text: I18n.t("helpCategory")
                             font.pixelSize: 16
                             font.bold: true
                             color: "#333"
@@ -163,26 +163,26 @@ Window {
                             rowSpacing: 8
                             columnSpacing: 16
                             
-                            Text { text: I18n.t("helpCatEncode") || "📦 编码工具"; font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatEncodeDesc") || "条形码、二维码、时间戳、进制转换等"; font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatEncode"); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatEncodeDesc"); font.pixelSize: 12; color: "#888" }
                             
-                            Text { text: I18n.t("helpCatString") || "📝 字符工具"; font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatStringDesc") || "去空格、文本对比、正则测试、大小写转换等"; font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatString"); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatStringDesc"); font.pixelSize: 12; color: "#888" }
                             
-                            Text { text: I18n.t("helpCatDev") || "🛠️ 开发工具"; font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatDevDesc") || "JSON格式化、颜色选择器、HTTP状态码等"; font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatDev"); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatDevDesc"); font.pixelSize: 12; color: "#888" }
                             
-                            Text { text: I18n.t("helpCatEncrypt") || "🔐 加密工具"; font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatEncryptDesc") || "MD5、SHA1、SHA256 等哈希加密"; font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatEncrypt"); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatEncryptDesc"); font.pixelSize: 12; color: "#888" }
                             
-                            Text { text: I18n.t("helpCatRandom") || "🎲 随机工具"; font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatRandomDesc") || "随机数字、字符串、UUID、MAC地址等"; font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatRandom"); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatRandomDesc"); font.pixelSize: 12; color: "#888" }
                             
-                            Text { text: I18n.t("helpCatNetwork") || "🌐 网络工具"; font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatNetworkDesc") || "WebSocket测试、子网计算器等"; font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatNetwork"); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatNetworkDesc"); font.pixelSize: 12; color: "#888" }
                             
-                            Text { text: I18n.t("helpCatHardware") || "💻 硬件工具"; font.pixelSize: 13; color: "#555" }
-                            Text { text: I18n.t("helpCatHardwareDesc") || "寄存器速查、电阻计算、指令集等"; font.pixelSize: 12; color: "#888" }
+                            Text { text: I18n.t("helpCatHardware"); font.pixelSize: 13; color: "#555" }
+                            Text { text: I18n.t("helpCatHardwareDesc"); font.pixelSize: 12; color: "#888" }
                         }
                     }
                 }
@@ -205,7 +205,7 @@ Window {
                         spacing: 12
                         
                         Text {
-                            text: I18n.t("helpShortcut") || "⌨️ 常用操作"
+                            text: I18n.t("helpShortcut")
                             font.pixelSize: 16
                             font.bold: true
                             color: "#333"
@@ -217,7 +217,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpShortcut1") || "• 大部分工具支持 Ctrl+V 直接粘贴内容到输入框"
+                                text: I18n.t("helpShortcut1")
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -225,7 +225,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpShortcut2") || "• 点击「复制」按钮可将结果复制到剪贴板"
+                                text: I18n.t("helpShortcut2")
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -233,7 +233,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpShortcut3") || "• 部分工具支持实时转换，输入内容后自动显示结果"
+                                text: I18n.t("helpShortcut3")
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -241,7 +241,7 @@ Window {
                             
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("helpShortcut4") || "• 右上角可切换中英文界面语言"
+                                text: I18n.t("helpShortcut4")
                                 font.pixelSize: 13
                                 color: "#555"
                                 wrapMode: Text.Wrap
@@ -254,7 +254,7 @@ Window {
                 Text {
                     Layout.fillWidth: true
                     Layout.topMargin: 8
-                    text: I18n.t("helpFooter") || "如有问题或建议，欢迎通过「反馈建议」功能联系我们 ❤️"
+                    text: I18n.t("helpFooter")
                     font.pixelSize: 12
                     color: "#999"
                     horizontalAlignment: Text.AlignHCenter

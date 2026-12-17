@@ -8,7 +8,7 @@ Window {
     id: resistorWindow
     width: 800
     height: 735
-    title: "电阻阻值计算"
+    title: I18n.t("resistorTitle")
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -26,7 +26,7 @@ Window {
             spacing: 15
             
             Text {
-                text: "电阻阻值计算"
+                text: I18n.t("resistorTitle")
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -34,7 +34,7 @@ Window {
             }
             
             Text {
-                text: "选择电阻环数和每个色环的颜色，自动计算阻值"
+                text: I18n.t("resistorDesc")
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -51,7 +51,7 @@ Window {
                 spacing: 10
                 
                 Text {
-                    text: "电阻环数:"
+                    text: I18n.t("resistorBandCount")
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -162,7 +162,7 @@ Window {
                 rowSpacing: 10
                 
                 Text {
-                    text: "第1环:"
+                    text: I18n.t("resistorBand1")
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -207,7 +207,7 @@ Window {
                 }
                 
                 Text {
-                    text: "第2环:"
+                    text: I18n.t("resistorBand2")
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -252,7 +252,7 @@ Window {
                 }
                 
                 Text {
-                    text: calculator.bandCount == 3 ? "倍乘环:" : (calculator.bandCount == 4 ? "倍乘环:" : "第3环:")
+                    text: calculator.bandCount == 3 || calculator.bandCount == 4 ? I18n.t("resistorMultiplier") : I18n.t("resistorBand3")
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -301,7 +301,7 @@ Window {
                 }
                 
                 Text {
-                    text: calculator.bandCount == 4 ? "误差环:" : "倍乘环:"
+                    text: calculator.bandCount == 4 ? I18n.t("resistorTolerance") : I18n.t("resistorMultiplier")
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -361,7 +361,7 @@ Window {
                 }
                 
                 Text {
-                    text: "误差环:"
+                    text: I18n.t("resistorTolerance")
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -411,7 +411,7 @@ Window {
                 }
                 
                 Text {
-                    text: "温度系数:"
+                    text: I18n.t("resistorTempCoef")
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -480,7 +480,7 @@ Window {
                     spacing: 5
                     
                     Text {
-                        text: "计算结果"
+                        text: I18n.t("resistorResult")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#4CAF50"

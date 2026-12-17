@@ -96,14 +96,14 @@ Window {
     
     // 常用正则表达式
     property var commonPatterns: [
-        { name: I18n.t("regexEmail") || "邮箱", pattern: "[\\w.-]+@[\\w.-]+\\.\\w+" },
-        { name: I18n.t("regexPhone") || "手机号", pattern: "1[3-9]\\d{9}" },
-        { name: I18n.t("regexUrl") || "URL", pattern: "https?://[\\w.-]+(?:/[\\w./-]*)?" },
-        { name: I18n.t("regexIp") || "IP地址", pattern: "\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}" },
-        { name: I18n.t("regexDate") || "日期", pattern: "\\d{4}-\\d{2}-\\d{2}" },
-        { name: I18n.t("regexChinese") || "中文", pattern: "[\\u4e00-\\u9fa5]+" },
-        { name: I18n.t("regexNumber") || "数字", pattern: "-?\\d+\\.?\\d*" },
-        { name: I18n.t("regexIdCard") || "身份证", pattern: "\\d{17}[\\dXx]" }
+        { name: I18n.t("regexEmail"), pattern: "[\\w.-]+@[\\w.-]+\\.\\w+" },
+        { name: I18n.t("regexPhone"), pattern: "1[3-9]\\d{9}" },
+        { name: I18n.t("regexUrl"), pattern: "https?://[\\w.-]+(?:/[\\w./-]*)?" },
+        { name: I18n.t("regexIp"), pattern: "\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}" },
+        { name: I18n.t("regexDate"), pattern: "\\d{4}-\\d{2}-\\d{2}" },
+        { name: I18n.t("regexChinese"), pattern: "[\\u4e00-\\u9fa5]+" },
+        { name: I18n.t("regexNumber"), pattern: "-?\\d+\\.?\\d*" },
+        { name: I18n.t("regexIdCard"), pattern: "\\d{17}[\\dXx]" }
     ]
     
     Rectangle {
@@ -133,7 +133,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("regexPattern") || "正则表达式"
+                            text: I18n.t("regexPattern")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -147,7 +147,7 @@ Window {
                             Layout.preferredWidth: 120
                             Layout.preferredHeight: 28
                             model: commonPatterns.map(function(p) { return p.name })
-                            displayText: I18n.t("regexCommon") || "常用正则"
+                            displayText: I18n.t("regexCommon")
                             
                             onActivated: function(index) {
                                 regexInput.text = commonPatterns[index].pattern
@@ -171,7 +171,7 @@ Window {
                             id: regexInput
                             Layout.fillWidth: true
                             Layout.preferredHeight: 36
-                            placeholderText: I18n.t("regexInputPlaceholder") || "输入正则表达式..."
+                            placeholderText: I18n.t("regexInputPlaceholder")
                             font.pixelSize: 14
                             font.family: "Consolas, Microsoft YaHei"
                             
@@ -186,7 +186,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("regexTest") || "测试"
+                            text: I18n.t("regexTest")
                             Layout.preferredWidth: 70
                             Layout.preferredHeight: 36
                             onClicked: executeRegex()
@@ -205,7 +205,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("clear") || "清空"
+                            text: I18n.t("clear")
                             Layout.preferredWidth: 70
                             Layout.preferredHeight: 36
                             onClicked: clearAll()
@@ -233,7 +233,7 @@ Window {
                         
                         CheckBox {
                             id: globalCheck
-                            text: "g - " + (I18n.t("regexGlobal") || "全局匹配")
+                            text: "g - " + I18n.t("regexGlobal")
                             checked: flagGlobal
                             leftPadding: 0
                             onCheckedChanged: {
@@ -270,7 +270,7 @@ Window {
                         
                         CheckBox {
                             id: ignoreCaseCheck
-                            text: "i - " + (I18n.t("regexIgnoreCase") || "忽略大小写")
+                            text: "i - " + I18n.t("regexIgnoreCase")
                             checked: flagIgnoreCase
                             leftPadding: 0
                             onCheckedChanged: {
@@ -307,7 +307,7 @@ Window {
                         
                         CheckBox {
                             id: multilineCheck
-                            text: "m - " + (I18n.t("regexMultiline") || "多行模式")
+                            text: "m - " + I18n.t("regexMultiline")
                             checked: flagMultiline
                             leftPadding: 0
                             onCheckedChanged: {
@@ -381,7 +381,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("regexTestText") || "测试文本"
+                                text: I18n.t("regexTestText")
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -390,7 +390,7 @@ Window {
                             Item { Layout.fillWidth: true }
                             
                             Text {
-                                text: testInput.text.length + " " + (I18n.t("chars") || "字符")
+                                text: testInput.text.length + " " + I18n.t("chars")
                                 font.pixelSize: 12
                                 color: "#999"
                             }
@@ -414,7 +414,7 @@ Window {
                                 
                                 TextArea.flickable: TextArea {
                                     id: testInput
-                                    placeholderText: I18n.t("regexTestPlaceholder") || "在此输入要测试的文本..."
+                                    placeholderText: I18n.t("regexTestPlaceholder")
                                     font.pixelSize: 13
                                     font.family: "Consolas, Microsoft YaHei"
                                     wrapMode: TextArea.Wrap
@@ -448,7 +448,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("regexResults") || "匹配结果"
+                                text: I18n.t("regexResults")
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -466,7 +466,7 @@ Window {
                                 
                                 Text {
                                     anchors.centerIn: parent
-                                    text: matchCount + " " + (I18n.t("regexMatches") || "匹配")
+                                    text: matchCount + " " + I18n.t("regexMatches")
                                     font.pixelSize: 11
                                     color: matchCount > 0 ? "#155724" : "#666"
                                 }
@@ -495,7 +495,7 @@ Window {
                                 }
                                 
                                 Text {
-                                    text: I18n.t("regexPosition") || "位置"
+                                    text: I18n.t("regexPosition")
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: "#666"
@@ -503,7 +503,7 @@ Window {
                                 }
                                 
                                 Text {
-                                    text: I18n.t("regexMatchValue") || "匹配内容"
+                                    text: I18n.t("regexMatchValue")
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: "#666"
@@ -591,8 +591,8 @@ Window {
                             Text {
                                 anchors.centerIn: parent
                                 text: regexInput.text.length === 0 ? 
-                                      (I18n.t("regexEmptyHint") || "输入正则表达式开始测试") :
-                                      (matchCount === 0 && !hasError ? (I18n.t("regexNoMatch") || "无匹配结果") : "")
+                                      I18n.t("regexEmptyHint") :
+                                      (matchCount === 0 && !hasError ? I18n.t("regexNoMatch") : "")
                                 font.pixelSize: 14
                                 color: "#999"
                                 visible: matchCount === 0 && !hasError
@@ -618,37 +618,37 @@ Window {
                     spacing: 30
                     
                     Text {
-                        text: "\\d - " + (I18n.t("regexDigit") || "数字")
+                        text: "\\d - " + I18n.t("regexDigit")
                         font.pixelSize: 11
                         color: "#666"
                     }
                     Text {
-                        text: "\\w - " + (I18n.t("regexWord") || "字母数字")
+                        text: "\\w - " + I18n.t("regexWord")
                         font.pixelSize: 11
                         color: "#666"
                     }
                     Text {
-                        text: "\\s - " + (I18n.t("regexSpace") || "空白")
+                        text: "\\s - " + I18n.t("regexSpace")
                         font.pixelSize: 11
                         color: "#666"
                     }
                     Text {
-                        text: ". - " + (I18n.t("regexAny") || "任意字符")
+                        text: ". - " + I18n.t("regexAny")
                         font.pixelSize: 11
                         color: "#666"
                     }
                     Text {
-                        text: "* - " + (I18n.t("regexZeroMore") || "0或多次")
+                        text: "* - " + I18n.t("regexZeroMore")
                         font.pixelSize: 11
                         color: "#666"
                     }
                     Text {
-                        text: "+ - " + (I18n.t("regexOneMore") || "1或多次")
+                        text: "+ - " + I18n.t("regexOneMore")
                         font.pixelSize: 11
                         color: "#666"
                     }
                     Text {
-                        text: "? - " + (I18n.t("regexZeroOne") || "0或1次")
+                        text: "? - " + I18n.t("regexZeroOne")
                         font.pixelSize: 11
                         color: "#666"
                     }

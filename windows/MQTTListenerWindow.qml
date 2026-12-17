@@ -8,7 +8,7 @@ Window {
     id: mqttListenerWindow
     width: 750
     height: 700
-    title: I18n.t("toolMQTTListener") || "MQTT监听"
+    title: I18n.t("toolMQTTListener")
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -26,7 +26,7 @@ Window {
             spacing: 15
             
             Text {
-                text: I18n.t("toolMQTTListener") || "MQTT监听"
+                text: I18n.t("toolMQTTListener")
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -34,7 +34,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolMQTTListenerDesc") || "连接到MQTT Broker并订阅主题接收消息"
+                text: I18n.t("toolMQTTListenerDesc")
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -60,7 +60,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("connectionSettings") || "连接设置"
+                        text: I18n.t("connectionSettings")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -70,7 +70,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: "Broker地址:"
+                            text: I18n.t("mqttBroker")
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 90
@@ -80,7 +80,7 @@ Window {
                             id: brokerInput
                             Layout.fillWidth: true
                             text: "tcp://broker.emqx.io:1883"
-                            placeholderText: "例如: tcp://broker.emqx.io:1883"
+                            placeholderText: I18n.t("mqttBrokerHint")
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -104,7 +104,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: "客户端ID:"
+                            text: I18n.t("mqttClientId")
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 90
@@ -114,7 +114,7 @@ Window {
                             id: clientIdInput
                             Layout.fillWidth: true
                             text: mqttListener.clientId
-                            placeholderText: "留空自动生成"
+                            placeholderText: I18n.t("mqttClientIdHint")
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -138,7 +138,7 @@ Window {
                             spacing: 5
                             
                             Text {
-                                text: "用户名(可选):"
+                                text: I18n.t("mqttUsername")
                                 font.pixelSize: 14
                                 color: "#333333"
                             }
@@ -146,7 +146,7 @@ Window {
                             TextField {
                                 id: usernameInput
                                 Layout.fillWidth: true
-                                placeholderText: "用户名"
+                                placeholderText: I18n.t("mqttUsernameHint")
                                 font.pixelSize: 14
                                 
                                 background: Rectangle {
@@ -167,7 +167,7 @@ Window {
                             spacing: 5
                             
                             Text {
-                                text: "密码(可选):"
+                                text: I18n.t("mqttPassword")
                                 font.pixelSize: 14
                                 color: "#333333"
                             }
@@ -175,7 +175,7 @@ Window {
                             TextField {
                                 id: passwordInput
                                 Layout.fillWidth: true
-                                placeholderText: "密码"
+                                placeholderText: I18n.t("mqttPasswordHint")
                                 font.pixelSize: 14
                                 echoMode: TextInput.Password
                                 
@@ -197,7 +197,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: (I18n.t("connectionStatus") || "连接状态:") + " " + mqttListener.connectionStatus
+                            text: I18n.t("connectionStatus") + " " + mqttListener.connectionStatus
                             font.pixelSize: 14
                             font.bold: true
                             color: mqttListener.isConnected ? "#27ae60" : "#e74c3c"
@@ -213,7 +213,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("connectBtn") || "连接"
+                            text: I18n.t("connectBtn")
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 32
                             enabled: !mqttListener.isConnected
@@ -238,7 +238,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("disconnectBtn") || "断开"
+                            text: I18n.t("disconnectBtn")
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 32
                             enabled: mqttListener.isConnected
@@ -279,7 +279,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("subscriptionSettings") || "订阅设置"
+                        text: I18n.t("subscriptionSettings")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -289,7 +289,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: "主题:"
+                            text: I18n.t("mqttTopic")
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 50
@@ -299,7 +299,7 @@ Window {
                             id: topicInput
                             Layout.fillWidth: true
                             text: "test/topic"
-                            placeholderText: "例如: test/topic, sensor/+/temperature 或 # (订阅所有主题)"
+                            placeholderText: I18n.t("mqttTopicSubHint")
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -323,7 +323,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: "QoS级别:"
+                            text: I18n.t("mqttQos")
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 80
@@ -343,7 +343,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("subscribeBtn") || "订阅"
+                            text: I18n.t("subscribeBtn")
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 32
                             enabled: mqttListener.isConnected && !mqttListener.isSubscribed
@@ -368,7 +368,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("unsubscribeBtn") || "取消订阅"
+                            text: I18n.t("unsubscribeBtn")
                             Layout.preferredWidth: 90
                             Layout.preferredHeight: 32
                             enabled: mqttListener.isConnected && mqttListener.isSubscribed
@@ -414,7 +414,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("messageLog") || "消息日志:"
+                            text: I18n.t("messageLog")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -423,7 +423,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("clearLogBtn") || "清空日志"
+                            text: I18n.t("clearLogBtn")
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 28
                             
@@ -472,7 +472,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("noMessages") || "暂无消息"
+                                text: I18n.t("noMessages")
                                 font.pixelSize: 14
                                 color: "#999999"
                                 visible: mqttListener.messageLog.length === 0

@@ -117,7 +117,7 @@ Window {
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 Text {
-                    text: I18n.t("toolManifestDesc") || "Manifest参照表"
+                    text: I18n.t("toolManifestDesc")
                     font.pixelSize: 13
                     color: "#666"
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -189,7 +189,7 @@ Window {
                                             spacing: 15
                                             
                                             Text {
-                                                text: I18n.t("permissionName") || "权限名称"
+                                                text: I18n.t("permissionName")
                                                 Layout.preferredWidth: 200
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -197,7 +197,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("permissionDesc") || "权限描述"
+                                                text: I18n.t("permissionDesc")
                                                 Layout.fillWidth: true
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -205,7 +205,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("permissionString") || "权限字符串"
+                                                text: I18n.t("permissionString")
                                                 Layout.preferredWidth: 300
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -213,7 +213,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("operation") || "操作"
+                                                text: I18n.t("operation")
                                                 Layout.preferredWidth: 80
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -289,7 +289,7 @@ Window {
                                                     Button {
                                                         Layout.preferredWidth: 70
                                                         Layout.preferredHeight: 28
-                                                        text: I18n.t("copy") || "复制"
+                                                        text: I18n.t("copy")
                                                         onClicked: {
                                                             copyToClipboard(modelData.permission)
                                                         }
@@ -337,7 +337,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copied") || "已复制"
+            text: I18n.t("copied")
             font.pixelSize: 14
             color: "white"
         }

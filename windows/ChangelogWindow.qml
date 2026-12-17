@@ -84,14 +84,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20261113") || "对外发布版：安装、离线与校验说明"
+                                    text: I18n.t("changelog20261113")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20261113Desc") || "首个面向公众的正式版本：README 补齐三平台安装包下载、checksums 校验、从源码构建与离线使用说明；版本号改为「主版本.次版本.发布日期」并统一由 CMake 下发；「关于」页与「更新日志」同步到 1.1.20261113"
+                                    text: I18n.t("changelog20261113Desc")
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -135,14 +135,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260929") || "新增游戏开发板块"
+                                    text: I18n.t("changelog20260929")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260929Desc") || "新增「游戏开发」板块：精灵图播放支持任意规格精灵图预览、播放与分割配置，支持水平/垂直镜像；黑白透明遮罩可生成黑、白、透明三色矩形阵列作为图片背景布置，可指定每个矩形宽高并导出 PNG"
+                                    text: I18n.t("changelog20260929Desc")
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -186,14 +186,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260924") || "修复 macOS 安装包名称问题"
+                                    text: I18n.t("changelog20260924")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260924Desc") || "GitHub 上传 Release 资产时会剥掉文件名里的非 ASCII 字符，导致 macOS 安装包被发布成以连字符开头的名称；CI 现改为生成 ASCII 资产名，并在产物收集与发布两处增加非 ASCII 名称守卫。DMG 内的「蜂巢工具箱.app」名称保持不变"
+                                    text: I18n.t("changelog20260924Desc")
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -237,14 +237,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260923") || "修复更新检查与发布流程暗病"
+                                    text: I18n.t("changelog20260923")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260923Desc") || "版本比较改为按发布日期判定，修复误报更旧版本；统一 CI 产物命名并增加 checksums 守卫；版本号统一由 CMake 下发；Windows 安装脚本默认路径改为仓库相对路径"
+                                    text: I18n.t("changelog20260923Desc")
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -288,14 +288,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260920") || "发布流程升级"
+                                    text: I18n.t("changelog20260920")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260920Desc") || "统一版本号 1.0.20260920，新增 Windows/macOS/Linux 三平台自动打包与发布"
+                                    text: I18n.t("changelog20260920Desc")
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -339,14 +339,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260723") || "优化 Agent 协同"
+                                    text: I18n.t("changelog20260723")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260723Desc") || "增强与 Spec 的适配度"
+                                    text: I18n.t("changelog20260723Desc")
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -390,14 +390,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260722") || "新增组件选取工具"
+                                    text: I18n.t("changelog20260722")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260722Desc") || "新增网页组件选取、窗口组件选取"
+                                    text: I18n.t("changelog20260722Desc")
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -443,14 +443,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260718") || "新增工具"
+                                    text: I18n.t("changelog20260718")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260718Desc") || "新增批量生成条形码到文件夹和串口调试"
+                                    text: I18n.t("changelog20260718Desc")
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -496,14 +496,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260714") || "修复与体验优化"
+                                    text: I18n.t("changelog20260714")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260714Desc") || "修复macOS进程/端口管理数据展示、PATH查看器按钮溢出等问题"
+                                    text: I18n.t("changelog20260714Desc")
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -549,14 +549,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260712") || "修复功能页面呼出问题"
+                                    text: I18n.t("changelog20260712")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260712Desc") || "修复部分功能页面无法呼出问题"
+                                    text: I18n.t("changelog20260712Desc")
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -602,14 +602,14 @@ Window {
                                 spacing: 5
 
                                 Text {
-                                    text: I18n.t("changelog20260711") || "处理 issue"
+                                    text: I18n.t("changelog20260711")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
 
                                 Text {
-                                    text: I18n.t("changelog20260711Desc") || "处理 issue：#31、#32、#33"
+                                    text: I18n.t("changelog20260711Desc")
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -655,14 +655,14 @@ Window {
                                 spacing: 5
                                 
                                 Text {
-                                    text: I18n.t("changelog20260707") || "新增开发与网络工具"
+                                    text: I18n.t("changelog20260707")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
                                 
                                 Text {
-                                    text: I18n.t("changelog20260707Desc") || "新增UNIX权限矩阵、Cron表达式解析、DNS查询；优化上下文飘窗布局并支持插入AI八荣八耻"
+                                    text: I18n.t("changelog20260707Desc")
                                     width: parent.width
                                     font.pixelSize: 14
                                     color: "#666"
@@ -708,14 +708,14 @@ Window {
                                 spacing: 5
                                 
                                 Text {
-                                    text: I18n.t("changelogNewTools") || "新增工具功能"
+                                    text: I18n.t("changelogNewTools")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
                                 
                                 Text {
-                                    text: I18n.t("changelogNewToolsDesc") || "新增降AI功能、加解密功能、去分隔功能"
+                                    text: I18n.t("changelogNewToolsDesc")
                                     font.pixelSize: 14
                                     color: "#666"
                                     wrapMode: Text.WordWrap
@@ -761,14 +761,14 @@ Window {
                                 spacing: 5
                                 
                                 Text {
-                                    text: I18n.t("changelogAIFeature") || "增加AI功能"
+                                    text: I18n.t("changelogAIFeature")
                                     font.pixelSize: 16
                                     font.bold: true
                                     color: "#333"
                                 }
                                 
                                 Text {
-                                    text: I18n.t("changelogAIFeatureDesc") || "新增Agent协同、OpenAI API测试等AI相关功能"
+                                    text: I18n.t("changelogAIFeatureDesc")
                                     font.pixelSize: 14
                                     color: "#666"
                                     wrapMode: Text.WordWrap

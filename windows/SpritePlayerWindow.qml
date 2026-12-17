@@ -12,7 +12,7 @@ Window {
     height: 720
     minimumWidth: 780
     minimumHeight: 620
-    title: I18n.t("toolSpritePlayer") || "精灵图播放"
+    title: I18n.t("toolSpritePlayer")
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -194,7 +194,7 @@ Window {
 
     FileDialog {
         id: openDialog
-        title: I18n.t("spriteSelectImage") || "选择精灵图"
+        title: I18n.t("spriteSelectImage")
         fileMode: FileDialog.OpenFile
         nameFilters: ["Image (*.png *.jpg *.jpeg *.bmp *.gif *.webp)", "All files (*)"]
         currentFolder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
@@ -218,8 +218,8 @@ Window {
             Column {
                 Layout.fillWidth: true
                 spacing: 4
-                Text { text: I18n.t("toolSpritePlayer") || "精灵图播放"; font.pixelSize: 22; font.bold: true; color: "#333" }
-                Text { text: I18n.t("toolSpritePlayerDesc") || "加载精灵图，配置分割并预览逐帧动画，支持水平/垂直镜像"; font.pixelSize: 13; color: "#666" }
+                Text { text: I18n.t("toolSpritePlayer"); font.pixelSize: 22; font.bold: true; color: "#333" }
+                Text { text: I18n.t("toolSpritePlayerDesc"); font.pixelSize: 13; color: "#666" }
             }
 
             // ===== 文件选择 =====
@@ -238,8 +238,8 @@ Window {
                         anchors.fill: parent
                         anchors.margins: 1
                         placeholderText: spriteDropArea.containsDrag
-                                         ? (I18n.t("spriteDropTip") || "松开后载入精灵图")
-                                         : (I18n.t("spritePathPlaceholder") || "请输入图片路径，或拖入精灵图...")
+                                         ? I18n.t("spriteDropTip")
+                                         : I18n.t("spritePathPlaceholder")
                         font.pixelSize: 14
                         selectByMouse: true
                         background: null
@@ -258,7 +258,7 @@ Window {
                     }
                 }
                 Button {
-                    text: I18n.t("spriteSelectImage") || "选择图片"
+                    text: I18n.t("spriteSelectImage")
                     Layout.preferredWidth: 96
                     Layout.preferredHeight: 38
                     onClicked: openDialog.open()
@@ -289,15 +289,15 @@ Window {
                             width: 252
                             spacing: 10
 
-                            Text { text: I18n.t("spriteSegment") || "分割配置"; font.pixelSize: 15; font.bold: true; color: "#333" }
+                            Text { text: I18n.t("spriteSegment"); font.pixelSize: 15; font.bold: true; color: "#333" }
 
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteLayoutMode") || "布局模式"; font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteLayoutMode"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 ComboBox {
                                     Layout.fillWidth: true
-                                    model: [I18n.t("spriteModeGrid") || "行列网格", I18n.t("spriteModeSize") || "帧尺寸"]
+                                    model: [I18n.t("spriteModeGrid"), I18n.t("spriteModeSize")]
                                     currentIndex: spriteWindow.layoutMode
                                     onCurrentIndexChanged: spriteWindow.layoutMode = currentIndex
                                 }
@@ -308,14 +308,14 @@ Window {
                                 Layout.fillWidth: true
                                 spacing: 8
                                 visible: spriteWindow.layoutMode === 0
-                                Text { text: I18n.t("spriteColumns") || "列数"; font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteColumns"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 1; to: 4096; value: spriteWindow.gridColumns; onValueChanged: spriteWindow.gridColumns = value }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
                                 visible: spriteWindow.layoutMode === 0
-                                Text { text: I18n.t("spriteRows") || "行数"; font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteRows"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 1; to: 4096; value: spriteWindow.gridRows; onValueChanged: spriteWindow.gridRows = value }
                             }
 
@@ -324,24 +324,24 @@ Window {
                                 Layout.fillWidth: true
                                 spacing: 8
                                 visible: spriteWindow.layoutMode === 1
-                                Text { text: I18n.t("spriteFrameWidth") || "帧宽"; font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteFrameWidth"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 1; to: 16384; value: spriteWindow.frameWidth; onValueChanged: spriteWindow.frameWidth = value }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
                                 visible: spriteWindow.layoutMode === 1
-                                Text { text: I18n.t("spriteFrameHeight") || "帧高"; font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteFrameHeight"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 1; to: 16384; value: spriteWindow.frameHeight; onValueChanged: spriteWindow.frameHeight = value }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
                                 visible: spriteWindow.layoutMode === 1
-                                Text { text: I18n.t("spriteDirection") || "排列方向"; font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteDirection"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 ComboBox {
                                     Layout.fillWidth: true
-                                    model: [I18n.t("spriteDirHorizontal") || "横向排列", I18n.t("spriteDirVertical") || "纵向排列"]
+                                    model: [I18n.t("spriteDirHorizontal"), I18n.t("spriteDirVertical")]
                                     currentIndex: spriteWindow.direction
                                     onCurrentIndexChanged: spriteWindow.direction = currentIndex
                                 }
@@ -351,25 +351,25 @@ Window {
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteSpacingX") || "横向间距"; font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteSpacingX"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 0; to: 4096; value: spriteWindow.spacingX; onValueChanged: spriteWindow.spacingX = value }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteSpacingY") || "纵向间距"; font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteSpacingY"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 0; to: 4096; value: spriteWindow.spacingY; onValueChanged: spriteWindow.spacingY = value }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteOffsetX") || "偏移X"; font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteOffsetX"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 0; to: 16384; value: spriteWindow.offsetX; onValueChanged: spriteWindow.offsetX = value }
                             }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteOffsetY") || "偏移Y"; font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteOffsetY"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 0; to: 16384; value: spriteWindow.offsetY; onValueChanged: spriteWindow.offsetY = value }
                             }
 
@@ -377,21 +377,21 @@ Window {
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteFrameCount") || "帧数"; font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteFrameCount"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 0; to: 100000; value: spriteWindow.frameCount; onValueChanged: spriteWindow.frameCount = value }
                             }
-                            Text { text: I18n.t("spriteFrameCountAuto") || "填 0 为自动"; font.pixelSize: 11; color: "#999" }
+                            Text { text: I18n.t("spriteFrameCountAuto"); font.pixelSize: 11; color: "#999" }
                             RowLayout {
                                 Layout.fillWidth: true
                                 spacing: 8
-                                Text { text: I18n.t("spriteFps") || "帧率 FPS"; font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
+                                Text { text: I18n.t("spriteFps"); font.pixelSize: 13; color: "#666"; Layout.preferredWidth: 64 }
                                 SpinBox { Layout.fillWidth: true; from: 1; to: 60; value: spriteWindow.fps; onValueChanged: spriteWindow.fps = value }
                             }
 
                             // 镜像
-                            Text { text: I18n.t("spriteMirror") || "镜像播放"; font.pixelSize: 13; color: "#666" }
-                            CheckBox { text: I18n.t("spriteMirrorH") || "水平镜像"; checked: spriteWindow.mirrorHorizontal; onToggled: spriteWindow.mirrorHorizontal = checked }
-                            CheckBox { text: I18n.t("spriteMirrorV") || "垂直镜像"; checked: spriteWindow.mirrorVertical; onToggled: spriteWindow.mirrorVertical = checked }
+                            Text { text: I18n.t("spriteMirror"); font.pixelSize: 13; color: "#666" }
+                            CheckBox { text: I18n.t("spriteMirrorH"); checked: spriteWindow.mirrorHorizontal; onToggled: spriteWindow.mirrorHorizontal = checked }
+                            CheckBox { text: I18n.t("spriteMirrorV"); checked: spriteWindow.mirrorVertical; onToggled: spriteWindow.mirrorVertical = checked }
                         }
                     }
                 }
@@ -462,7 +462,7 @@ Window {
                                     width: Math.round(spriteWindow.sheetW * spriteWindow.zoom)
                                     height: Math.round(spriteWindow.sheetH * spriteWindow.zoom)
                                     source: sheetImage.source
-                                    fillMode: Image.PadImage
+                                    fillMode: Image.Pad
                                     smooth: false
                                     cache: true
                                 }
@@ -472,8 +472,8 @@ Window {
                                 anchors.centerIn: parent
                                 visible: sheetImage.status !== Image.Ready
                                 text: sheetImage.status === Image.Loading
-                                      ? (I18n.t("spriteLoading") || "正在加载...")
-                                      : (I18n.t("spriteLoadFirst") || "请先加载精灵图")
+                                      ? I18n.t("spriteLoading")
+                                      : I18n.t("spriteLoadFirst")
                                 font.pixelSize: 14
                                 color: "#888"
                             }
@@ -493,7 +493,7 @@ Window {
                                 contentItem: Text { text: parent.text; color: "#333"; font.pixelSize: 14; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                             }
                             Button {
-                                text: spriteWindow.playing ? (I18n.t("spritePause") || "暂停") : (I18n.t("spritePlay") || "播放")
+                                text: spriteWindow.playing ? I18n.t("spritePause") : I18n.t("spritePlay")
                                 Layout.preferredWidth: 72
                                 Layout.preferredHeight: 34
                                 enabled: sheetImage.status === Image.Ready
@@ -512,12 +512,12 @@ Window {
                             }
                             Text {
                                 Layout.fillWidth: true
-                                text: (I18n.t("spriteFrameInfo") || "帧 {0}/{1}").replace("{0}", (spriteWindow.currentFrame + 1)).replace("{1}", spriteWindow.effectiveFrameCount())
+                                text: I18n.t("spriteFrameInfo").replace("{0}", (spriteWindow.currentFrame + 1)).replace("{1}", spriteWindow.effectiveFrameCount())
                                 font.pixelSize: 13
                                 color: "#555"
                                 horizontalAlignment: Text.AlignHCenter
                             }
-                            Text { text: (I18n.t("spriteZoom") || "缩放") + " " + spriteWindow.zoom.toFixed(1) + "×"; font.pixelSize: 12; color: "#666" }
+                            Text { text: I18n.t("spriteZoom") + " " + spriteWindow.zoom.toFixed(1) + "×"; font.pixelSize: 12; color: "#666" }
                             Slider {
                                 Layout.preferredWidth: 120
                                 from: 0.5
@@ -532,8 +532,8 @@ Window {
                         Text {
                             Layout.fillWidth: true
                             visible: sheetImage.status === Image.Ready
-                            text: (I18n.t("spriteSheetSize") || "原图") + ": " + spriteWindow.sheetW + "×" + spriteWindow.sheetH
-                                  + "    " + (I18n.t("spriteCellSize") || "单帧") + ": "
+                            text: I18n.t("spriteSheetSize") + ": " + spriteWindow.sheetW + "×" + spriteWindow.sheetH
+                                  + "    " + I18n.t("spriteCellSize") + ": "
                                   + spriteWindow.effectiveCellWidth() + "×" + spriteWindow.effectiveCellHeight()
                             font.pixelSize: 12
                             color: "#888"

@@ -10,7 +10,7 @@ Window {
     height: 720
     minimumWidth: 820
     minimumHeight: 600
-    title: I18n.t("toolEnvironmentPath") || "PATH查看器"
+    title: I18n.t("toolEnvironmentPath")
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -50,21 +50,21 @@ Window {
                     spacing: 5
 
                     Text {
-                        text: I18n.t("toolEnvironmentPath") || "PATH查看器"
+                        text: I18n.t("toolEnvironmentPath")
                         font.pixelSize: 22
                         font.bold: true
                         color: "#333"
                     }
 
                     Text {
-                        text: I18n.t("toolEnvironmentPathDesc") || "查看并检查当前系统PATH环境变量"
+                        text: I18n.t("toolEnvironmentPathDesc")
                         font.pixelSize: 13
                         color: "#666"
                     }
                 }
 
                 Button {
-                    text: I18n.t("refreshBtn") || "刷新"
+                    text: I18n.t("refreshBtn")
                     Layout.preferredWidth: 82
                     Layout.preferredHeight: 36
                     onClicked: pathTool.refresh()
@@ -95,12 +95,12 @@ Window {
 
                 Repeater {
                     model: [
-                        { label: I18n.t("envPathPlatform") || "系统", value: pathTool.platformName },
-                        { label: I18n.t("envPathSeparator") || "分隔符", value: pathTool.separator },
-                        { label: I18n.t("envPathTotal") || "总数", value: pathTool.pathCount },
-                        { label: I18n.t("envPathExisting") || "存在", value: pathTool.existingCount },
-                        { label: I18n.t("envPathMissing") || "缺失", value: pathTool.missingCount },
-                        { label: I18n.t("envPathDuplicate") || "重复", value: pathTool.duplicateCount }
+                        { label: I18n.t("envPathPlatform"), value: pathTool.platformName },
+                        { label: I18n.t("envPathSeparator"), value: pathTool.separator },
+                        { label: I18n.t("envPathTotal"), value: pathTool.pathCount },
+                        { label: I18n.t("envPathExisting"), value: pathTool.existingCount },
+                        { label: I18n.t("envPathMissing"), value: pathTool.missingCount },
+                        { label: I18n.t("envPathDuplicate"), value: pathTool.duplicateCount }
                     ]
 
                     Rectangle {
@@ -151,7 +151,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("envPathRaw") || "PATH原文"
+                            text: I18n.t("envPathRaw")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -160,7 +160,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("copyBtn") || "复制"
+                            text: I18n.t("copyBtn")
                             Layout.preferredWidth: 72
                             Layout.preferredHeight: 30
                             onClicked: copyToClipboard(pathTool.pathValue)
@@ -219,7 +219,7 @@ Window {
                             Layout.fillWidth: true
 
                             Text {
-                                text: I18n.t("envPathList") || "PATH列表"
+                                text: I18n.t("envPathList")
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -228,7 +228,7 @@ Window {
                             Item { Layout.fillWidth: true }
 
                             Button {
-                                text: I18n.t("envPathCopyLines") || "复制分行"
+                                text: I18n.t("envPathCopyLines")
                                 Layout.preferredWidth: 86
                                 Layout.preferredHeight: 30
                                 onClicked: copyToClipboard(pathTool.normalizedPathText())
@@ -260,8 +260,8 @@ Window {
                                 spacing: 10
 
                                 Text { text: "#"; Layout.preferredWidth: 34; color: "white"; font.bold: true; font.pixelSize: 12 }
-                                Text { text: I18n.t("envPathStatus") || "状态"; Layout.preferredWidth: 74; color: "white"; font.bold: true; font.pixelSize: 12 }
-                                Text { text: I18n.t("filePath") || "文件路径"; Layout.fillWidth: true; color: "white"; font.bold: true; font.pixelSize: 12 }
+                                Text { text: I18n.t("envPathStatus"); Layout.preferredWidth: 74; color: "white"; font.bold: true; font.pixelSize: 12 }
+                                Text { text: I18n.t("filePath"); Layout.fillWidth: true; color: "white"; font.bold: true; font.pixelSize: 12 }
                             }
                         }
 
@@ -297,7 +297,7 @@ Window {
 
                                         Text {
                                             anchors.centerIn: parent
-                                            text: modelData.duplicate ? (I18n.t("envPathDuplicateShort") || "重复") : (modelData.exists ? (I18n.t("envPathOk") || "正常") : (I18n.t("envPathMissingShort") || "缺失"))
+                                            text: modelData.duplicate ? I18n.t("envPathDuplicateShort") : (modelData.exists ? I18n.t("envPathOk") : I18n.t("envPathMissingShort"))
                                             font.pixelSize: 11
                                             color: modelData.duplicate ? "#8a6d3b" : (modelData.exists ? "#2e7d32" : "#c62828")
                                         }
@@ -338,7 +338,7 @@ Window {
                             spacing: 9
 
                             Text {
-                                text: I18n.t("envPathCommandRef") || "设置命令参考"
+                                text: I18n.t("envPathCommandRef")
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -348,7 +348,7 @@ Window {
                                 id: pathToAddInput
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 36
-                                placeholderText: I18n.t("envPathAddPlaceholder") || "输入要添加的目录..."
+                                placeholderText: I18n.t("envPathAddPlaceholder")
                                 selectByMouse: true
                                 font.pixelSize: 13
                             }
@@ -378,7 +378,7 @@ Window {
                             }
 
                             Button {
-                                text: I18n.t("envPathCopyCommand") || "复制命令"
+                                text: I18n.t("envPathCopyCommand")
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 34
                                 onClicked: copyToClipboard(pathTool.commandForShell(shellOptions[shellBox.currentIndex], pathToAddInput.text))
@@ -404,14 +404,14 @@ Window {
 
                             Text {
                                 Layout.fillWidth: true
-                                text: I18n.t("envPathTip") || "提示：应用读取的是当前进程环境变量，修改系统PATH后可能需要重启应用才能看到最新值。"
+                                text: I18n.t("envPathTip")
                                 font.pixelSize: 12
                                 color: "#888"
                                 wrapMode: Text.WordWrap
                             }
 
                             Button {
-                                text: I18n.t("envPathCopyClean") || "复制去重可用PATH"
+                                text: I18n.t("envPathCopyClean")
                                 Layout.fillWidth: true
                                 Layout.preferredHeight: 34
                                 onClicked: copyToClipboard(pathTool.uniqueExistingPathText())
@@ -450,7 +450,7 @@ Window {
 
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess") || "已复制到剪贴板"
+            text: I18n.t("copySuccess")
             color: "white"
             font.pixelSize: 13
         }

@@ -10,7 +10,7 @@ Window {
     height: 760
     minimumWidth: 980
     minimumHeight: 600
-    title: I18n.t("toolWindowInspector") || "窗口组件选取"
+    title: I18n.t("toolWindowInspector")
     flags: Qt.Window
     modality: Qt.NonModal
     color: "#f4f5f7"
@@ -56,7 +56,7 @@ Window {
             }
             Text {
                 id: toastLabel
-                text: I18n.t("windowInspectorCopied") || "已复制到剪贴板"
+                text: I18n.t("windowInspectorCopied")
                 color: "#ffffff"
                 font.pixelSize: 14
                 font.bold: true
@@ -114,9 +114,9 @@ Window {
                     }
                     Text {
                         text: {
-                            if (inspector.capturing) return I18n.t("windowInspectorStatusPicking") || "单击目标组件，Esc 取消"
-                            if (!inspector.hasAccessibility) return I18n.t("windowInspectorStatusDenied") || "辅助功能权限未授权"
-                            return I18n.t("windowInspectorStatusIdle") || "就绪"
+                            if (inspector.capturing) return I18n.t("windowInspectorStatusPicking")
+                            if (!inspector.hasAccessibility) return I18n.t("windowInspectorStatusDenied")
+                            return I18n.t("windowInspectorStatusIdle")
                         }
                         font.pixelSize: 14
                         font.bold: true
@@ -140,7 +140,7 @@ Window {
                     spacing: 8
                     // 取消（次按钮）
                     Button {
-                        text: I18n.t("windowInspectorCancel") || "取消"
+                        text: I18n.t("windowInspectorCancel")
                         implicitHeight: 34
                         leftPadding: 16
                         rightPadding: 16
@@ -165,8 +165,8 @@ Window {
                     Button {
                         id: startCaptureButton
                         text: inspector.capturing
-                              ? (I18n.t("windowInspectorStatusPicking") || "单击目标组件，Esc 取消")
-                              : (I18n.t("windowInspectorPickAnchor") || "选取锚点")
+                              ? I18n.t("windowInspectorStatusPicking")
+                              : I18n.t("windowInspectorPickAnchor")
                         implicitHeight: 34
                         leftPadding: 18
                         rightPadding: 18
@@ -248,7 +248,7 @@ Window {
                                     Layout.alignment: Qt.AlignVCenter
                                 }
                                 Text {
-                                    text: I18n.t("windowInspectorPermTitle") || "需要辅助功能权限"
+                                    text: I18n.t("windowInspectorPermTitle")
                                     font.pixelSize: 12
                                     font.bold: true
                                     color: "#92400e"
@@ -258,7 +258,7 @@ Window {
                             Text {
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
-                                text: I18n.t("windowInspectorPermDesc") || "macOS 需要在「系统设置 → 隐私与安全性 → 辅助功能」中勾选本应用。"
+                                text: I18n.t("windowInspectorPermDesc")
                                 font.pixelSize: 11
                                 color: "#92400e"
                                 lineHeight: 1.4
@@ -268,7 +268,7 @@ Window {
                                 spacing: 6
                                 Item { Layout.fillWidth: true }
                                 Button {
-                                    text: I18n.t("windowInspectorPermRecheck") || "重新检查"
+                                    text: I18n.t("windowInspectorPermRecheck")
                                     implicitHeight: 26
                                     onClicked: inspector.recheckPermissions()
                                     background: Rectangle {
@@ -286,7 +286,7 @@ Window {
                                     }
                                 }
                                 Button {
-                                    text: I18n.t("windowInspectorPermRequest") || "请求授权"
+                                    text: I18n.t("windowInspectorPermRequest")
                                     implicitHeight: 26
                                     onClicked: inspector.requestAccessibilityPermission()
                                     background: Rectangle {
@@ -303,7 +303,7 @@ Window {
                                     }
                                 }
                                 Button {
-                                    text: I18n.t("windowInspectorPermOpen") || "打开设置"
+                                    text: I18n.t("windowInspectorPermOpen")
                                     implicitHeight: 26
                                     onClicked: inspector.openAccessibilitySettings()
                                     background: Rectangle {
@@ -346,7 +346,7 @@ Window {
                             Text {
                                 Layout.fillWidth: true
                                 wrapMode: Text.WordWrap
-                                text: I18n.t("windowInspectorStatusWayland") || "检测到 Wayland：全局快捷键不可用"
+                                text: I18n.t("windowInspectorStatusWayland")
                                 font.pixelSize: 11
                                 color: "#1e40af"
                                 lineHeight: 1.4
@@ -371,7 +371,7 @@ Window {
 
                             // 卡片标题
                             Text {
-                                text: "⚡  " + (I18n.t("windowInspectorTrigger") || "触发方式")
+                                text: "⚡  " + I18n.t("windowInspectorTrigger")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#1f2937"
@@ -382,7 +382,7 @@ Window {
                                 Layout.fillWidth: true
                                 spacing: 4
                                 Text {
-                                    text: I18n.t("windowInspectorHotkey") || "全局热键"
+                                    text: I18n.t("windowInspectorHotkey")
                                     font.pixelSize: 11
                                     color: "#6b7280"
                                 }
@@ -406,7 +406,7 @@ Window {
                                         onEditingFinished: inspector.hotkey = text
                                     }
                                     Button {
-                                        text: I18n.t("windowInspectorRecordHotkey") || "应用"
+                                        text: I18n.t("windowInspectorRecordHotkey")
                                         implicitHeight: 30
                                         implicitWidth: 56
                                         enabled: !inspector.isWayland
@@ -434,8 +434,8 @@ Window {
                                 Text {
                                     Layout.fillWidth: true
                                     text: inspector.armed
-                                          ? (I18n.t("windowInspectorHotkeyReady") || "快捷键已启用")
-                                          : (I18n.t("windowInspectorHotkeyInactive") || "快捷键未启用")
+                                          ? I18n.t("windowInspectorHotkeyReady")
+                                          : I18n.t("windowInspectorHotkeyInactive")
                                     color: inspector.armed ? "#16a34a" : "#9ca3af"
                                     font.pixelSize: 10
                                 }
@@ -448,7 +448,7 @@ Window {
                                 RowLayout {
                                     Layout.fillWidth: true
                                     Text {
-                                        text: I18n.t("windowInspectorDelay") || "启动延迟"
+                                        text: I18n.t("windowInspectorDelay")
                                         font.pixelSize: 11
                                         color: "#6b7280"
                                     }
@@ -490,7 +490,7 @@ Window {
                         RowLayout {
                             Layout.fillWidth: true
                             Text {
-                                text: "🕐  " + (I18n.t("windowInspectorRecent") || "最近抓取")
+                                text: "🕐  " + I18n.t("windowInspectorRecent")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#1f2937"
@@ -518,7 +518,7 @@ Window {
                                 }
                                 Text {
                                     Layout.alignment: Qt.AlignHCenter
-                                    text: I18n.t("windowInspectorEmpty") || "点击「选取锚点」\n或在外部按下快捷键"
+                                    text: I18n.t("windowInspectorEmpty")
                                     horizontalAlignment: Text.AlignHCenter
                                     color: "#9ca3af"
                                     font.pixelSize: 11
@@ -567,7 +567,7 @@ Window {
                                             visible: modelData.role || false
                                         }
                                         Text {
-                                            text: modelData.name || modelData.roleDescription || (modelData.role || "未命名")
+                                            text: modelData.name || modelData.roleDescription || (modelData.role || I18n.t("winInspectorUnnamed"))
                                             font.pixelSize: 12
                                             font.bold: true
                                             color: "#1f2937"
@@ -576,7 +576,7 @@ Window {
                                         }
                                     }
                                     Text {
-                                        text: (modelData.appName || "未知应用") + "  ·  " + (modelData.pickedAt || "")
+                                        text: (modelData.appName || I18n.t("winInspectorUnknownApp")) + "  ·  " + (modelData.pickedAt || "")
                                         font.pixelSize: 10
                                         color: "#9ca3af"
                                         elide: Text.ElideRight
@@ -614,10 +614,10 @@ Window {
                         spacing: 0
                         Repeater {
                             model: [
-                                { label: I18n.t("windowInspectorTabNatural") || "自然语言", index: 0, icon: "📝" },
-                                { label: I18n.t("windowInspectorTabPath") || "结构化路径", index: 1, icon: "🔗" },
-                                { label: I18n.t("windowInspectorTabJson") || "JSON", index: 2, icon: "{ }" },
-                                { label: I18n.t("windowInspectorTabScript") || "可执行脚本", index: 3, icon: "⚡" }
+                                { label: I18n.t("windowInspectorTabNatural"), index: 0, icon: "📝" },
+                                { label: I18n.t("windowInspectorTabPath"), index: 1, icon: "🔗" },
+                                { label: I18n.t("windowInspectorTabJson"), index: 2, icon: "{ }" },
+                                { label: I18n.t("windowInspectorTabScript"), index: 3, icon: "⚡" }
                             ]
                             delegate: Rectangle {
                                 required property var modelData
@@ -713,7 +713,7 @@ Window {
                                     }
                                     Text {
                                         Layout.alignment: Qt.AlignHCenter
-                                        text: I18n.t("windowInspectorEmpty") || "尚未抓取组件"
+                                        text: I18n.t("windowInspectorEmpty")
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#6b7280"
@@ -723,7 +723,7 @@ Window {
                                         Layout.preferredWidth: 320
                                         horizontalAlignment: Text.AlignHCenter
                                         wrapMode: Text.WordWrap
-                                        text: I18n.t("windowInspectorEmptyHint") || "进入选取模式后单击目标组件，按 Esc 可取消"
+                                        text: I18n.t("windowInspectorEmptyHint")
                                         color: "#9ca3af"
                                         font.pixelSize: 12
                                         lineHeight: 1.5
@@ -776,7 +776,7 @@ Window {
                                     Text { Layout.alignment: Qt.AlignHCenter; text: "🔗"; font.pixelSize: 56 }
                                     Text {
                                         Layout.alignment: Qt.AlignHCenter
-                                        text: "路径生成器"
+                                        text: I18n.t("winInspectorPathBuilder")
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#6b7280"
@@ -829,7 +829,7 @@ Window {
                                     Text { Layout.alignment: Qt.AlignHCenter; text: "{ }"; font.pixelSize: 56; color: "#cbd5e1" }
                                     Text {
                                         Layout.alignment: Qt.AlignHCenter
-                                        text: "JSON 视图"
+                                        text: I18n.t("winInspectorJsonView")
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#6b7280"
@@ -882,7 +882,7 @@ Window {
                                     Text { Layout.alignment: Qt.AlignHCenter; text: "⚡"; font.pixelSize: 56 }
                                     Text {
                                         Layout.alignment: Qt.AlignHCenter
-                                        text: "可执行脚本生成器"
+                                        text: I18n.t("winInspectorScriptGen")
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#6b7280"
@@ -892,7 +892,7 @@ Window {
                                         Layout.preferredWidth: 360
                                         horizontalAlignment: Text.AlignHCenter
                                         wrapMode: Text.WordWrap
-                                        text: "自动按平台生成 AppleScript / PowerShell / bash 脚本"
+                                        text: I18n.t("winInspectorScriptGenDesc")
                                         color: "#9ca3af"
                                         font.pixelSize: 12
                                         lineHeight: 1.5
@@ -922,17 +922,17 @@ Window {
                         spacing: 8
                         Text {
                             text: {
-                                if (rootWindow.currentTab === 0) return "💡  " + (I18n.t("windowInspectorHintNatural") || "可直接喂给 AI Agent，让它理解你的操作意图")
-                                if (rootWindow.currentTab === 1) return "💡  " + (I18n.t("windowInspectorHintPath") || "结构化路径，AI 可直接解析为 XPath/UI 选择器")
-                                if (rootWindow.currentTab === 2) return "💡  " + (I18n.t("windowInspectorHintJson") || "完整属性快照，便于调试和自动化脚本生成")
-                                return "💡  " + (I18n.t("windowInspectorHintScript") || "按当前平台生成可执行脚本，可直接运行")
+                                if (rootWindow.currentTab === 0) return "💡  " + I18n.t("windowInspectorHintNatural")
+                                if (rootWindow.currentTab === 1) return "💡  " + I18n.t("windowInspectorHintPath")
+                                if (rootWindow.currentTab === 2) return "💡  " + I18n.t("windowInspectorHintJson")
+                                return "💡  " + I18n.t("windowInspectorHintScript")
                             }
                             font.pixelSize: 12
                             color: "#6b7280"
                             Layout.fillWidth: true
                         }
                         Button {
-                            text: "📋  " + (I18n.t("windowInspectorCopied") || "复制到剪贴板")
+                            text: "📋  " + I18n.t("windowInspectorCopied")
                             implicitHeight: 32
                             enabled: {
                                 if (rootWindow.currentTab === 0) return naturalText.text.length > 0

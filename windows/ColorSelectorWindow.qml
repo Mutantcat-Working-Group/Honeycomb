@@ -45,7 +45,7 @@ Window {
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 Text {
-                    text: I18n.t("toolColorSelectDesc") || "点击色块选择颜色"
+                    text: I18n.t("toolColorSelectDesc")
                     font.pixelSize: 13
                     color: "#666"
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -92,7 +92,7 @@ Window {
                     
                     // 当前颜色值标签
                     Text {
-                        text: I18n.t("currentColorValue") || "当前颜色值"
+                        text: I18n.t("currentColorValue")
                         font.pixelSize: 13
                         font.bold: true
                         color: "#333"
@@ -124,7 +124,7 @@ Window {
                         text: copyButtonText
                         onClicked: {
                             copyToClipboard(selectedColor.toString().toUpperCase())
-                            copyButtonText = I18n.t("copied") || "已复制"
+                            copyButtonText = I18n.t("copied")
                             copyTimer.start()
                         }
                         background: Rectangle {
@@ -141,12 +141,12 @@ Window {
                             verticalAlignment: Text.AlignVCenter
                         }
                         
-                        property string copyButtonText: I18n.t("copyColorValue") || "复制颜色值"
+                        property string copyButtonText: I18n.t("copyColorValue")
                         
                         Timer {
                             id: copyTimer
                             interval: 1500
-                            onTriggered: parent.copyButtonText = I18n.t("copyColorValue") || "复制颜色值"
+                            onTriggered: parent.copyButtonText = I18n.t("copyColorValue")
                         }
                     }
                     

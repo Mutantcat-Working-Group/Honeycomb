@@ -18,6 +18,9 @@ Makefile
 !CMakeLists.txt
 
 # Qt Creator
+# Qt Creator writes per-machine session state into .qtcreator/; none of it
+# belongs in the repo (paths, open files, run configs differ per developer).
+.qtcreator/
 *.pro.user*
 *.qbs.user*
 *.moc

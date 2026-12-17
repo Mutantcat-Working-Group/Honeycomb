@@ -10,7 +10,7 @@ Window {
     height: 560
     minimumWidth: 680
     minimumHeight: 480
-    title: I18n.t("toolDNSLookup") || "DNS查询"
+    title: I18n.t("toolDNSLookup")
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -28,7 +28,7 @@ Window {
             spacing: 15
 
             Text {
-                text: I18n.t("toolDNSLookup") || "DNS查询"
+                text: I18n.t("toolDNSLookup")
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -36,7 +36,7 @@ Window {
             }
 
             Text {
-                text: I18n.t("toolDNSLookupDesc") || "查询域名DNS记录"
+                text: I18n.t("toolDNSLookupDesc")
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -55,7 +55,7 @@ Window {
                     spacing: 12
 
                     Text {
-                        text: I18n.t("dnsSettings") || "查询设置"
+                        text: I18n.t("dnsSettings")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -99,7 +99,7 @@ Window {
                         }
 
                         Button {
-                            text: dnsTool.isLoading ? (I18n.t("querying") || "查询中...") : (I18n.t("searchBtn") || "查询")
+                            text: dnsTool.isLoading ? I18n.t("querying") : I18n.t("searchBtn")
                             enabled: !dnsTool.isLoading
                             Layout.preferredWidth: 96
                             Layout.preferredHeight: 36
@@ -121,7 +121,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("clearBtn") || "清空"
+                            text: I18n.t("clearBtn")
                             Layout.preferredWidth: 82
                             Layout.preferredHeight: 36
                             onClicked: dnsTool.clear()
@@ -144,7 +144,7 @@ Window {
                     }
 
                     Text {
-                        text: I18n.t("dnsSupportTip") || "支持 A、AAAA、CNAME、MX、NS、TXT、PTR、SRV 记录"
+                        text: I18n.t("dnsSupportTip")
                         font.pixelSize: 12
                         color: "#777777"
                     }
@@ -167,7 +167,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("dnsResult") || "查询结果"
+                            text: I18n.t("dnsResult")
                             font.pixelSize: 16
                             font.bold: true
                             color: "#333333"
@@ -213,7 +213,7 @@ Window {
                             wrapMode: TextArea.Wrap
                             font.family: "Menlo"
                             font.pixelSize: 13
-                            placeholderText: I18n.t("dnsResultPlaceholder") || "点击查询后显示 DNS 记录"
+                            placeholderText: I18n.t("dnsResultPlaceholder")
                         }
                     }
                 }

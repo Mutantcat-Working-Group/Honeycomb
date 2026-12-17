@@ -54,7 +54,7 @@ Window {
             }
             
             Text {
-                text: "MD5 " + I18n.t("encryptDesc") || "将文本转换为MD5哈希值"
+                text: "MD5 " + I18n.t("encryptDesc")
                 font.pixelSize: 14
                 color: "#666"
                 Layout.alignment: Qt.AlignHCenter
@@ -86,7 +86,7 @@ Window {
                     
                     CheckBox {
                         id: autoGenerate
-                        text: I18n.t("autoGenerate") || "自动生成"
+                        text: I18n.t("autoGenerate")
                         checked: true
                     }
                 }
@@ -98,7 +98,7 @@ Window {
                     
                     TextArea {
                         id: inputText
-                        placeholderText: I18n.t("enterTextHere") || "请输入要加密的文本..."
+                        placeholderText: I18n.t("enterTextHere")
                         wrapMode: TextArea.Wrap
                         font.pixelSize: 14
                         color: "#333"
@@ -125,7 +125,7 @@ Window {
                 
                 CheckBox {
                     id: uppercaseCheck
-                    text: I18n.t("uppercase") || "大写输出"
+                    text: I18n.t("uppercase")
                     checked: false
                     
                     onCheckedChanged: {
@@ -159,7 +159,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("clearBtn") || "清空"
+                    text: I18n.t("clearBtn")
                     
                     contentItem: Text {
                         text: parent.text
@@ -262,7 +262,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("enterTextToGenerate") || "请输入文本以生成MD5哈希值"
+                                text: I18n.t("enterTextToGenerate")
                                 font.pixelSize: 14
                                 color: "#999"
                                 visible: generator.result.length === 0

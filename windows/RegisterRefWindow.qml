@@ -7,7 +7,7 @@ Window {
     id: registerRefWindow
     width: 1200
     height: 750
-    title: "通用寄存器速查"
+    title: I18n.t("regRefTitle")
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -327,7 +327,7 @@ Window {
                     spacing: 5
                     
                     Text {
-                        text: "处理器架构"
+                        text: I18n.t("regRefArch")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -418,7 +418,7 @@ Window {
                     spacing: 15
                     
                     Text {
-                        text: "通用寄存器速查"
+                        text: I18n.t("regRefTitle")
                         font.pixelSize: 22
                         font.bold: true
                         color: "#333333"
@@ -451,7 +451,7 @@ Window {
                                 RowLayout {
                                     spacing: 5
                                     Text {
-                                        text: "位宽:"
+                                        text: I18n.t("regRefBitWidth")
                                         font.pixelSize: 13
                                         font.bold: true
                                         color: "#666666"
@@ -466,7 +466,7 @@ Window {
                                 RowLayout {
                                     spacing: 5
                                     Text {
-                                        text: "寄存器数量:"
+                                        text: I18n.t("regRefCount")
                                         font.pixelSize: 13
                                         font.bold: true
                                         color: "#666666"
@@ -482,7 +482,7 @@ Window {
                             RowLayout {
                                 spacing: 5
                                 Text {
-                                    text: "应用领域:"
+                                    text: I18n.t("regRefDomain")
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: "#666666"
@@ -523,7 +523,7 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "寄存器名称"
+                                        text: I18n.t("regRefColName")
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#ffffff"
@@ -538,7 +538,7 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "类型"
+                                        text: I18n.t("regRefColType")
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#ffffff"
@@ -553,7 +553,7 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "描述/用途"
+                                        text: I18n.t("regRefColDesc")
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#ffffff"

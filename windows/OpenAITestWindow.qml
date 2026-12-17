@@ -8,7 +8,7 @@ Window {
     id: openaiWindow
     width: 900
     height: 700
-    title: I18n.t("toolOpenAITest") || "OpenAI API测试"
+    title: I18n.t("toolOpenAITest")
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -48,7 +48,7 @@ Window {
     Dialog {
         id: errorDialog
         property string text: ""
-        title: I18n.t("error") || "错误"
+        title: I18n.t("error")
         standardButtons: Dialog.Ok
         anchors.centerIn: parent
         modal: true
@@ -63,7 +63,7 @@ Window {
     Dialog {
         id: successDialog
         property string text: ""
-        title: I18n.t("success") || "成功"
+        title: I18n.t("success")
         standardButtons: Dialog.Ok
         anchors.centerIn: parent
         modal: true
@@ -97,7 +97,7 @@ Window {
                     spacing: 15
                     
                     Text {
-                        text: I18n.t("apiSettings") || "API 设置"
+                        text: I18n.t("apiSettings")
                         font.pixelSize: 18
                         font.bold: true
                         color: "#333"
@@ -115,7 +115,7 @@ Window {
                         spacing: 5
                         
                         Text {
-                            text: I18n.t("apiUrl") || "API 地址"
+                            text: I18n.t("apiUrl")
                             font.pixelSize: 13
                             color: "#666"
                         }
@@ -145,7 +145,7 @@ Window {
                         spacing: 5
                         
                         Text {
-                            text: I18n.t("apiKey") || "API 密钥"
+                            text: I18n.t("apiKey")
                             font.pixelSize: 13
                             color: "#666"
                         }
@@ -174,7 +174,7 @@ Window {
                         spacing: 5
                         
                         Text {
-                            text: I18n.t("model") || "模型"
+                            text: I18n.t("model")
                             font.pixelSize: 13
                             color: "#666"
                         }
@@ -183,7 +183,7 @@ Window {
                             id: modelInput
                             Layout.fillWidth: true
                             text: "gpt-3.5-turbo"
-                            placeholderText: I18n.t("enterModel") || "输入模型名称..."
+                            placeholderText: I18n.t("enterModel")
                             font.pixelSize: 12
                             
                             background: Rectangle {
@@ -240,7 +240,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("temperature") || "温度"
+                                text: I18n.t("temperature")
                                 font.pixelSize: 13
                                 color: "#666"
                             }
@@ -276,7 +276,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("maxTokens") || "最大Token"
+                                text: I18n.t("maxTokens")
                                 font.pixelSize: 13
                                 color: "#666"
                             }
@@ -312,7 +312,7 @@ Window {
                         
                         Button {
                             Layout.fillWidth: true
-                            text: I18n.t("testConnection") || "测试连接"
+                            text: I18n.t("testConnection")
                             enabled: !client.isLoading
                             
                             contentItem: Text {
@@ -334,7 +334,7 @@ Window {
                         
                         Button {
                             Layout.fillWidth: true
-                            text: I18n.t("clearChat") || "清空对话"
+                            text: I18n.t("clearChat")
                             
                             contentItem: Text {
                                 text: parent.text
@@ -385,7 +385,7 @@ Window {
                             // 空状态提示
                             Text {
                                 Layout.alignment: Qt.AlignHCenter
-                                text: I18n.t("startChatHint") || "输入消息开始对话"
+                                text: I18n.t("startChatHint")
                                 font.pixelSize: 16
                                 color: "#999"
                                 visible: client.chatHistory.length === 0 && !client.isLoading
@@ -419,7 +419,7 @@ Window {
                                         spacing: 5
                                         
                                         Text {
-                                            text: parent.parent.isUser ? (I18n.t("you") || "你") : "AI"
+                                            text: parent.parent.isUser ? I18n.t("you") : "AI"
                                             font.pixelSize: 12
                                             font.bold: true
                                             color: parent.parent.isUser ? "#1976d2" : "#666"
@@ -457,7 +457,7 @@ Window {
                                     spacing: 5
                                     
                                     Text {
-                                        text: I18n.t("aiThinking") || "AI 正在回复..."
+                                        text: I18n.t("aiThinking")
                                         font.pixelSize: 12
                                         font.bold: true
                                         color: "#f57c00"
@@ -503,7 +503,7 @@ Window {
                                 
                                 TextArea {
                                     id: messageInput
-                                    placeholderText: I18n.t("enterMessage") || "输入消息..."
+                                    placeholderText: I18n.t("chatInputPlaceholder")
                                     wrapMode: TextArea.Wrap
                                     font.pixelSize: 14
                                     
@@ -527,7 +527,7 @@ Window {
                             Button {
                                 Layout.preferredWidth: 70
                                 Layout.fillHeight: true
-                                text: client.isLoading ? (I18n.t("stop") || "停止") : (I18n.t("send") || "发送")
+                                text: client.isLoading ? I18n.t("stop") : I18n.t("send")
                                 
                                 contentItem: Text {
                                     text: parent.text

@@ -115,7 +115,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("diffLeftText") || "原始文本"
+                                text: I18n.t("diffLeftText")
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -124,7 +124,7 @@ Window {
                             Item { Layout.fillWidth: true }
                             
                             Text {
-                                text: leftInput.text.split("\n").length + " " + (I18n.t("lines") || "行")
+                                text: leftInput.text.split("\n").length + " " + I18n.t("lines")
                                 font.pixelSize: 12
                                 color: "#999"
                             }
@@ -148,7 +148,7 @@ Window {
                                 
                                 TextArea.flickable: TextArea {
                                     id: leftInput
-                                    placeholderText: I18n.t("diffLeftPlaceholder") || "在此输入原始文本..."
+                                    placeholderText: I18n.t("diffLeftPlaceholder")
                                     font.pixelSize: 13
                                     font.family: "Consolas, Microsoft YaHei"
                                     wrapMode: TextArea.NoWrap
@@ -171,7 +171,7 @@ Window {
                     Item { Layout.fillHeight: true }
                     
                     Button {
-                        text: I18n.t("diffCompare") || "比较"
+                        text: I18n.t("diffCompare")
                         Layout.preferredWidth: 70
                         Layout.preferredHeight: 36
                         Layout.alignment: Qt.AlignHCenter
@@ -191,7 +191,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("diffSwap") || "交换"
+                        text: I18n.t("diffSwap")
                         Layout.preferredWidth: 70
                         Layout.preferredHeight: 36
                         Layout.alignment: Qt.AlignHCenter
@@ -213,7 +213,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("clear") || "清空"
+                        text: I18n.t("clear")
                         Layout.preferredWidth: 70
                         Layout.preferredHeight: 36
                         Layout.alignment: Qt.AlignHCenter
@@ -255,7 +255,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("diffRightText") || "对比文本"
+                                text: I18n.t("diffRightText")
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -264,7 +264,7 @@ Window {
                             Item { Layout.fillWidth: true }
                             
                             Text {
-                                text: rightInput.text.split("\n").length + " " + (I18n.t("lines") || "行")
+                                text: rightInput.text.split("\n").length + " " + I18n.t("lines")
                                 font.pixelSize: 12
                                 color: "#999"
                             }
@@ -288,7 +288,7 @@ Window {
                                 
                                 TextArea.flickable: TextArea {
                                     id: rightInput
-                                    placeholderText: I18n.t("diffRightPlaceholder") || "在此输入对比文本..."
+                                    placeholderText: I18n.t("diffRightPlaceholder")
                                     font.pixelSize: 13
                                     font.family: "Consolas, Microsoft YaHei"
                                     wrapMode: TextArea.NoWrap
@@ -319,7 +319,7 @@ Window {
                     spacing: 25
                     
                     Text {
-                        text: (I18n.t("diffTotal") || "总行数") + ": " + totalLines
+                        text: I18n.t("diffTotal") + ": " + totalLines
                         font.pixelSize: 13
                         color: "#333"
                     }
@@ -335,7 +335,7 @@ Window {
                             radius: 2
                         }
                         Text {
-                            text: (I18n.t("diffChanged") || "修改") + ": " + changedLines
+                            text: I18n.t("diffChanged") + ": " + changedLines
                             font.pixelSize: 13
                             color: "#856404"
                         }
@@ -352,7 +352,7 @@ Window {
                             radius: 2
                         }
                         Text {
-                            text: (I18n.t("diffAdded") || "新增") + ": " + addedLines
+                            text: I18n.t("diffAdded") + ": " + addedLines
                             font.pixelSize: 13
                             color: "#155724"
                         }
@@ -369,7 +369,7 @@ Window {
                             radius: 2
                         }
                         Text {
-                            text: (I18n.t("diffRemoved") || "删除") + ": " + removedLines
+                            text: I18n.t("diffRemoved") + ": " + removedLines
                             font.pixelSize: 13
                             color: "#721c24"
                         }
@@ -379,8 +379,8 @@ Window {
                     
                     Text {
                         text: diffResults.length > 0 ? 
-                              (I18n.t("diffFoundDiff") || "发现") + " " + diffResults.length + " " + (I18n.t("diffDiffLines") || "处差异") :
-                              (totalLines > 0 ? (I18n.t("diffNoDiff") || "无差异") : "")
+                              I18n.t("diffFoundDiff") + " " + diffResults.length + " " + I18n.t("diffDiffLines") :
+                              (totalLines > 0 ? I18n.t("diffNoDiff") : "")
                         font.pixelSize: 13
                         color: diffResults.length > 0 ? "#e74c3c" : "#27ae60"
                         font.bold: true
@@ -404,7 +404,7 @@ Window {
                     spacing: 8
                     
                     Text {
-                        text: I18n.t("diffDetails") || "差异详情"
+                        text: I18n.t("diffDetails")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -424,7 +424,7 @@ Window {
                             spacing: 0
                             
                             Text {
-                                text: I18n.t("diffLineNum") || "行号"
+                                text: I18n.t("diffLineNum")
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: "#666"
@@ -432,7 +432,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("diffStatus") || "状态"
+                                text: I18n.t("diffStatus")
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: "#666"
@@ -440,7 +440,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("diffLeftText") || "原始文本"
+                                text: I18n.t("diffLeftText")
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: "#666"
@@ -448,7 +448,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("diffRightText") || "对比文本"
+                                text: I18n.t("diffRightText")
                                 font.pixelSize: 12
                                 font.bold: true
                                 color: "#666"
@@ -508,9 +508,9 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: modelData.status === "changed" ? (I18n.t("diffModified") || "修改") :
-                                              modelData.status === "added" ? (I18n.t("diffNew") || "新增") :
-                                              modelData.status === "removed" ? (I18n.t("diffDeleted") || "删除") : ""
+                                        text: modelData.status === "changed" ? I18n.t("diffModified") :
+                                              modelData.status === "added" ? I18n.t("diffNew") :
+                                              modelData.status === "removed" ? I18n.t("diffDeleted") : ""
                                         font.pixelSize: 10
                                         color: "white"
                                     }
@@ -575,7 +575,7 @@ Window {
                         // 空状态提示
                         Text {
                             anchors.centerIn: parent
-                            text: I18n.t("diffEmptyHint") || "点击「比较」按钮查看差异"
+                            text: I18n.t("diffEmptyHint")
                             font.pixelSize: 14
                             color: "#999"
                             visible: diffResults.length === 0 && totalLines === 0

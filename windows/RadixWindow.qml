@@ -15,10 +15,10 @@ Window {
     
     // 进制列表
     property var radixList: [
-        {name: I18n.t("radixBinary") || "二进制", value: 2},
-        {name: I18n.t("radixOctal") || "八进制", value: 8},
-        {name: I18n.t("radixDecimal") || "十进制", value: 10},
-        {name: I18n.t("radixHex") || "十六进制", value: 16}
+        {name: I18n.t("radixBinary"), value: 2},
+        {name: I18n.t("radixOctal"), value: 8},
+        {name: I18n.t("radixDecimal"), value: 10},
+        {name: I18n.t("radixHex"), value: 16}
     ]
     
     property int fromRadix: 10
@@ -38,14 +38,14 @@ Window {
             var decimal = parseInt(input, fromRadix)
             
             if (isNaN(decimal)) {
-                resultText = I18n.t("radixInvalidInput") || "无效输入"
+                resultText = I18n.t("radixInvalidInput")
                 return
             }
             
             // 再转为目标进制
             resultText = decimal.toString(toRadix).toUpperCase()
         } catch(e) {
-            resultText = I18n.t("radixError") || "转换错误"
+            resultText = I18n.t("radixError")
         }
     }
     
@@ -100,7 +100,7 @@ Window {
                 spacing: 15
                 
                 Text {
-                    text: (I18n.t("radixInput") || "输入") + ":"
+                    text: I18n.t("radixInput") + ":"
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -108,7 +108,7 @@ Window {
                 TextField {
                     id: inputField
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("radixInputPlaceholder") || "请输入数字..."
+                    placeholderText: I18n.t("radixInputPlaceholder")
                     font.pixelSize: 14
                     font.family: "Consolas, Microsoft YaHei"
                     
@@ -127,7 +127,7 @@ Window {
                 spacing: 15
                 
                 Text {
-                    text: (I18n.t("radixFrom") || "从") + ":"
+                    text: I18n.t("radixFrom") + ":"
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -168,7 +168,7 @@ Window {
                 }
                 
                 Text {
-                    text: (I18n.t("radixTo") || "到") + ":"
+                    text: I18n.t("radixTo") + ":"
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -205,7 +205,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("convertBtn") || "转换"
+                    text: I18n.t("convertBtn")
                     
                     contentItem: Text {
                         text: parent.text
@@ -244,7 +244,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: (I18n.t("resultLabel") || "结果") + ":"
+                            text: I18n.t("resultLabel") + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -254,8 +254,8 @@ Window {
                         
                         Button {
                             id: copyBtn
-                            text: I18n.t("copyBtn") || "复制"
-                            visible: resultText.length > 0 && resultText !== (I18n.t("radixInvalidInput") || "无效输入") && resultText !== (I18n.t("radixError") || "转换错误")
+                            text: I18n.t("copyBtn")
+                            visible: resultText.length > 0 && resultText !== I18n.t("radixInvalidInput") && resultText !== I18n.t("radixError")
                             
                             contentItem: Text {
                                 text: parent.text
@@ -276,14 +276,14 @@ Window {
                             
                             onClicked: {
                                 copyResult()
-                                text = I18n.t("copied") || "已复制"
+                                text = I18n.t("copied")
                                 copyTimer.start()
                             }
                             
                             Timer {
                                 id: copyTimer
                                 interval: 1500
-                                onTriggered: copyBtn.text = I18n.t("copyBtn") || "复制"
+                                onTriggered: copyBtn.text = I18n.t("copyBtn")
                             }
                         }
                     }
@@ -310,11 +310,11 @@ Window {
                             Text {
                                 id: resultDisplay
                                 width: parent.width
-                                text: resultText.length > 0 ? resultText : (I18n.t("radixPlaceholder") || "转换结果将显示在这里")
+                                text: resultText.length > 0 ? resultText : I18n.t("radixPlaceholder")
                                 font.pixelSize: resultText.length > 0 ? 18 : 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 font.bold: resultText.length > 0
-                                color: resultText.length > 0 ? (resultText === (I18n.t("radixInvalidInput") || "无效输入") || resultText === (I18n.t("radixError") || "转换错误") ? "#e74c3c" : "#333") : "#999"
+                                color: resultText.length > 0 ? (resultText === I18n.t("radixInvalidInput") || resultText === I18n.t("radixError") ? "#e74c3c" : "#333") : "#999"
                                 wrapMode: Text.Wrap
                                 horizontalAlignment: Text.AlignHCenter
                             }
@@ -326,7 +326,7 @@ Window {
             // 提示信息
             Text {
                 Layout.fillWidth: true
-                text: I18n.t("radixTip") || "提示：二进制仅支持0-1，八进制支持0-7，十进制支持0-9，十六进制支持0-9和A-F"
+                text: I18n.t("radixTip")
                 font.pixelSize: 11
                 color: "#999"
                 wrapMode: Text.Wrap

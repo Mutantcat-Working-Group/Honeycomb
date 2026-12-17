@@ -6,6 +6,7 @@
 #include <QDateTime>
 #include <QFileDialog>
 #include <QUrl>
+#include <QHostAddress>
 
 FolderHttpServer::FolderHttpServer(QObject *parent)
     : QObject(parent)
@@ -13,6 +14,7 @@ FolderHttpServer::FolderHttpServer(QObject *parent)
     , m_port(8080)
     , m_isRunning(false)
     , m_requestCount(0)
+    , m_allowLan(false)
 {
     connect(m_server, &QTcpServer::newConnection, this, &FolderHttpServer::onNewConnection);
 }
@@ -59,6 +61,19 @@ bool FolderHttpServer::isRunning() const
     return m_isRunning;
 }
 
+bool FolderHttpServer::allowLan() const
+{
+    return m_allowLan;
+}
+
+void FolderHttpServer::setAllowLan(bool allowLan)
+{
+    if (m_allowLan != allowLan) {
+        m_allowLan = allowLan;
+        emit allowLanChanged();
+    }
+}
+
 QString FolderHttpServer::statusMessage() const
 {
     return m_statusMessage;
@@ -97,8 +112,12 @@ bool FolderHttpServer::startServer()
         return false;
     }
 
-    // 尝试监听端口
-    if (!m_server->listen(QHostAddress::Any, m_port)) {
+    // 默认只绑回环口：这个工具的本意是把本机文件夹给本机预览，
+    // 监听所有网卡会把整个目录暴露给同网段任何人。需要局域网访问时
+    // 由用户在界面上显式打开 allowLan。
+    const QHostAddress bindAddress = m_allowLan ? QHostAddress(QHostAddress::Any)
+                                                : QHostAddress(QHostAddress::LocalHost);
+    if (!m_server->listen(bindAddress, m_port)) {
         QString errorMsg;
         if (m_server->serverError() == QAbstractSocket::AddressInUseError) {
             errorMsg = QString("端口 %1 已被占用，请更换其他端口").arg(m_port);

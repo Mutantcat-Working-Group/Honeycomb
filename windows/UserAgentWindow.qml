@@ -98,7 +98,7 @@ Window {
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 Text {
-                    text: I18n.t("toolUserAgentDesc") || "浏览器User-Agent"
+                    text: I18n.t("toolUserAgentDesc")
                     font.pixelSize: 13
                     color: "#666"
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -170,7 +170,7 @@ Window {
                                             spacing: 15
                                             
                                             Text {
-                                                text: I18n.t("browserName") || "浏览器名称"
+                                                text: I18n.t("browserName")
                                                 Layout.preferredWidth: 200
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -178,7 +178,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("userAgent") || "User-Agent"
+                                                text: I18n.t("userAgent")
                                                 Layout.fillWidth: true
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -186,7 +186,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: I18n.t("operation") || "操作"
+                                                text: I18n.t("operation")
                                                 Layout.preferredWidth: 80
                                                 font.pixelSize: 14
                                                 font.bold: true
@@ -252,7 +252,7 @@ Window {
                                                     Button {
                                                         Layout.preferredWidth: 70
                                                         Layout.preferredHeight: 28
-                                                        text: I18n.t("copy") || "复制"
+                                                        text: I18n.t("copy")
                                                         onClicked: {
                                                             copyToClipboard(modelData.ua)
                                                         }
@@ -294,7 +294,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copied") || "已复制"
+            text: I18n.t("copied")
             font.pixelSize: 14
             color: "white"
         }

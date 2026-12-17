@@ -9,7 +9,7 @@ Window {
     height: 550
     minimumWidth: 600
     minimumHeight: 450
-    title: I18n.t("caseConvert") || "大小写转换"
+    title: I18n.t("caseConvert")
     
     property string currentMode: "upper"
     
@@ -96,7 +96,7 @@ Window {
                     spacing: 8
                     
                     Text {
-                        text: I18n.t("caseMode") || "转换模式:"
+                        text: I18n.t("caseMode")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -104,7 +104,7 @@ Window {
                     
                     // 全部大写
                     Button {
-                        text: I18n.t("caseUpper") || "全部大写"
+                        text: I18n.t("caseUpper")
                         Layout.preferredHeight: 36
                         checkable: true
                         checked: currentMode === "upper"
@@ -127,7 +127,7 @@ Window {
                     
                     // 全部小写
                     Button {
-                        text: I18n.t("caseLower") || "全部小写"
+                        text: I18n.t("caseLower")
                         Layout.preferredHeight: 36
                         checkable: true
                         checked: currentMode === "lower"
@@ -150,7 +150,7 @@ Window {
                     
                     // 首字母大写
                     Button {
-                        text: I18n.t("caseCapitalize") || "首字母大写"
+                        text: I18n.t("caseCapitalize")
                         Layout.preferredHeight: 36
                         checkable: true
                         checked: currentMode === "capitalize"
@@ -173,7 +173,7 @@ Window {
                     
                     // 单词首字母大写
                     Button {
-                        text: I18n.t("caseTitleCase") || "单词首字母大写"
+                        text: I18n.t("caseTitleCase")
                         Layout.preferredHeight: 36
                         checkable: true
                         checked: currentMode === "titleCase"
@@ -196,7 +196,7 @@ Window {
                     
                     // 大小写互换
                     Button {
-                        text: I18n.t("caseToggle") || "大小写互换"
+                        text: I18n.t("caseToggle")
                         Layout.preferredHeight: 36
                         checkable: true
                         checked: currentMode === "toggleCase"
@@ -245,7 +245,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("inputText") || "输入文本"
+                                text: I18n.t("inputText")
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -254,7 +254,7 @@ Window {
                             Item { Layout.fillWidth: true }
                             
                             Text {
-                                text: inputArea.text.length + " " + (I18n.t("chars") || "字符")
+                                text: inputArea.text.length + " " + I18n.t("chars")
                                 font.pixelSize: 12
                                 color: "#999"
                             }
@@ -274,7 +274,7 @@ Window {
                                 
                                 TextArea {
                                     id: inputArea
-                                    placeholderText: I18n.t("casePlaceholder") || "在此输入要转换的文本..."
+                                    placeholderText: I18n.t("casePlaceholder")
                                     font.pixelSize: 13
                                     font.family: "Consolas, Microsoft YaHei"
                                     wrapMode: TextArea.Wrap
@@ -295,7 +295,7 @@ Window {
                     Item { Layout.fillHeight: true }
                     
                     Button {
-                        text: I18n.t("copy") || "复制"
+                        text: I18n.t("copy")
                         Layout.preferredWidth: 70
                         Layout.preferredHeight: 36
                         Layout.alignment: Qt.AlignHCenter
@@ -315,7 +315,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("clear") || "清空"
+                        text: I18n.t("clear")
                         Layout.preferredWidth: 70
                         Layout.preferredHeight: 36
                         Layout.alignment: Qt.AlignHCenter
@@ -357,7 +357,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("outputText") || "输出结果"
+                                text: I18n.t("outputText")
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -366,7 +366,7 @@ Window {
                             Item { Layout.fillWidth: true }
                             
                             Text {
-                                text: outputArea.text.length + " " + (I18n.t("chars") || "字符")
+                                text: outputArea.text.length + " " + I18n.t("chars")
                                 font.pixelSize: 12
                                 color: "#999"
                             }
@@ -414,7 +414,7 @@ Window {
                     spacing: 4
                     
                     Text {
-                        text: I18n.t("caseTips") || "功能说明"
+                        text: I18n.t("caseTips")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -422,7 +422,7 @@ Window {
                     
                     Text {
                         Layout.fillWidth: true
-                        text: I18n.t("caseTipsContent") || "• 全部大写: hello → HELLO  • 全部小写: HELLO → hello  • 首字母大写: hello world → Hello world  • 单词首字母大写: hello world → Hello World  • 大小写互换: HeLLo → hEllO"
+                        text: I18n.t("caseTipsContent")
                         font.pixelSize: 12
                         color: "#666"
                         wrapMode: Text.Wrap

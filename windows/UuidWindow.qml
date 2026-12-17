@@ -62,7 +62,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("generateCount") || "生成数量:"
+                        text: I18n.t("generateCount")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -86,7 +86,7 @@ Window {
                     }
                     
                     Text {
-                        text: "个"
+                        text: I18n.t("unitCount")
                         font.pixelSize: 14
                         color: "#666666"
                     }
@@ -99,7 +99,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("version") || "版本:"
+                        text: I18n.t("version")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -132,7 +132,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("format") || "格式:"
+                        text: I18n.t("format")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -143,8 +143,8 @@ Window {
                         id: formatComboBox
                         Layout.preferredWidth: 200
                         model: [
-                            { text: "aa-bb-cc (小写)", value: "lowercase" },
-                            { text: "AA-BB-CC (大写)", value: "uppercase" }
+                            { text: I18n.t("uuidCaseLower"), value: "lowercase" },
+                            { text: I18n.t("uuidCaseUpper"), value: "uppercase" }
                         ]
                         textRole: "text"
                         valueRole: "value"
@@ -169,7 +169,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("generateBtn") || "生成"
+                    text: I18n.t("generateBtn")
                     Layout.preferredWidth: 80
                     Layout.preferredHeight: 32
                     
@@ -195,7 +195,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("clearBtn") || "清空"
+                    text: I18n.t("clearBtn")
                     Layout.preferredWidth: 60
                     Layout.preferredHeight: 32
                     
@@ -238,7 +238,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("resultLabel") || "结果:"
+                            text: I18n.t("resultLabel")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -247,7 +247,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("copyBtn") || "复制"
+                            text: I18n.t("copyBtn")
                             visible: generator.result.length > 0
                             Layout.preferredWidth: 60
                             Layout.preferredHeight: 28
@@ -296,7 +296,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("clickToGenerate") || "点击上方按钮生成"
+                                text: I18n.t("clickToGenerate")
                                 font.pixelSize: 14
                                 color: "#999999"
                                 visible: generator.result.length === 0

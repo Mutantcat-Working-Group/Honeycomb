@@ -129,7 +129,7 @@ Window {
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 Text {
-                    text: I18n.t("toolAIPromptDesc") || "AI提示词生成与组合工具"
+                    text: I18n.t("toolAIPromptDesc")
                     font.pixelSize: 13
                     color: "#666"
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -171,7 +171,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: "选择角色（单选）"
+                                text: I18n.t("aiPromptSelectRole")
                                 font.pixelSize: 15
                                 font.bold: true
                                 color: "#333"
@@ -252,7 +252,7 @@ Window {
                                 Layout.fillWidth: true
                                 
                                 Text {
-                                    text: "选择规则（可多选）"
+                                    text: I18n.t("aiPromptSelectRules")
                                     font.pixelSize: 15
                                     font.bold: true
                                     color: "#333"
@@ -261,7 +261,7 @@ Window {
                                 Item { Layout.fillWidth: true }
                                 
                                 Text {
-                                    text: "已选 " + selectedRuleIndices.length + " 项"
+                                    text: I18n.t("aiPromptSelectedCount").replace("{0}", selectedRuleIndices.length)
                                     font.pixelSize: 12
                                     color: "#666"
                                 }
@@ -352,7 +352,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: "提示词预览"
+                                text: I18n.t("aiPromptPreview")
                                 font.pixelSize: 15
                                 font.bold: true
                                 color: "#333"
@@ -361,7 +361,7 @@ Window {
                             Item { Layout.fillWidth: true }
                             
                             Button {
-                                text: "重置选择"
+                                text: I18n.t("aiPromptReset")
                                 
                                 contentItem: Text {
                                     text: parent.text
@@ -388,7 +388,7 @@ Window {
                             }
                             
                             Button {
-                                text: "复制提示词"
+                                text: I18n.t("aiPromptCopy")
                                 
                                 contentItem: Text {
                                     text: parent.text
@@ -457,7 +457,7 @@ Window {
             
             Text {
                 anchors.centerIn: parent
-                text: "✓ 已复制到剪贴板"
+                text: I18n.t("copiedToClipboard")
                 font.pixelSize: 14
                 color: "white"
             }

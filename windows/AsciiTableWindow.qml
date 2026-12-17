@@ -241,7 +241,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("asciiChar") || "字符"
+                                text: I18n.t("asciiChar")
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 1
                                 font.pixelSize: 14
@@ -251,7 +251,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("asciiDesc") || "说明"
+                                text: I18n.t("asciiDesc")
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 1
                                 font.pixelSize: 14
@@ -394,7 +394,7 @@ Window {
                         radius: 3
                     }
                     Text {
-                        text: I18n.t("asciiControl") || "控制字符 (0-31, 127)"
+                        text: I18n.t("asciiControl")
                         font.pixelSize: 12
                         color: "#666"
                         anchors.verticalCenter: parent.verticalCenter
@@ -410,7 +410,7 @@ Window {
                         radius: 3
                     }
                     Text {
-                        text: I18n.t("asciiPrintable") || "可打印字符 (32-126)"
+                        text: I18n.t("asciiPrintable")
                         font.pixelSize: 12
                         color: "#666"
                         anchors.verticalCenter: parent.verticalCenter
@@ -420,7 +420,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Text {
-                    text: I18n.t("asciiTotal") || "共 128 个字符"
+                    text: I18n.t("asciiTotal")
                     font.pixelSize: 12
                     color: "#999"
                 }

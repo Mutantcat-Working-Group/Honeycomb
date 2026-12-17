@@ -11,7 +11,7 @@ Window {
     height: 750
     minimumWidth: 900
     minimumHeight: 600
-    title: I18n.t("toolAgentPrompt") || "Agent提示词"
+    title: I18n.t("toolAgentPrompt")
 
     // 右侧预览模式：normal = 普通查看（可编辑）  markdown = MD 预览（只读渲染）
     property string previewMode: "normal"
@@ -47,7 +47,7 @@ Window {
     Dialog {
         id: errorDialog
         property string text: ""
-        title: I18n.t("error") || "错误"
+        title: I18n.t("error")
         standardButtons: Dialog.Ok
         anchors.centerIn: parent
         modal: true
@@ -63,7 +63,7 @@ Window {
         id: createDialog
         property string parentPath: ""
         property bool isFolder: false
-        title: isFolder ? "新建文件夹" : "新建文件"
+        title: isFolder ? I18n.t("agentNewFolderTitle") : I18n.t("agentNewFileTitle")
         standardButtons: Dialog.Ok | Dialog.Cancel
         anchors.centerIn: parent
         modal: true
@@ -73,7 +73,7 @@ Window {
             spacing: 15
             
             Text {
-                text: isFolder ? "文件夹名称:" : "文件名称:"
+                text: isFolder ? I18n.t("agentFolderName") : I18n.t("agentFileName")
                 font.pixelSize: 14
                 color: "#333"
             }
@@ -105,7 +105,7 @@ Window {
         id: renameDialog
         property string oldPath: ""
         property string oldName: ""
-        title: "重命名"
+        title: I18n.t("agentRename")
         standardButtons: Dialog.Ok | Dialog.Cancel
         anchors.centerIn: parent
         modal: true
@@ -115,7 +115,7 @@ Window {
             spacing: 15
             
             Text {
-                text: "新名称:"
+                text: I18n.t("agentNewName")
                 font.pixelSize: 14
                 color: "#333"
             }
@@ -138,7 +138,7 @@ Window {
     // 生成提示词对话框
     Dialog {
         id: promptGeneratorDialog
-        title: I18n.t("agentPromptGenerateTitle") || "生成提示词"
+        title: I18n.t("agentPromptGenerateTitle")
         anchors.centerIn: parent
         modal: true
         width: 600
@@ -149,12 +149,12 @@ Window {
 
         footer: DialogButtonBox {
             Button {
-                text: I18n.t("contextFloatCancel") || "取消"
+                text: I18n.t("contextFloatCancel")
                 DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
                 onClicked: promptGeneratorDialog.reject()
             }
             Button {
-                text: I18n.t("contextFloatConfirm") || "确定"
+                text: I18n.t("contextFloatConfirm")
                 DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
                 onClicked: promptGeneratorDialog.accept()
             }
@@ -165,7 +165,7 @@ Window {
 
             Text {
                 Layout.fillWidth: true
-                text: I18n.t("agentPromptSelectFiles") || "请勾选需要包含在提示词中的文件："
+                text: I18n.t("agentPromptSelectFiles")
                 font.pixelSize: 14
                 color: "#333"
             }
@@ -176,7 +176,7 @@ Window {
                 spacing: 10
 
                 Button {
-                    text: I18n.t("agentSelectAll") || "全选"
+                    text: I18n.t("agentSelectAll")
                     implicitHeight: 26
                     implicitWidth: 60
 
@@ -205,7 +205,7 @@ Window {
                 }
 
                 Button {
-                    text: I18n.t("agentDeselectAll") || "取消全选"
+                    text: I18n.t("agentDeselectAll")
                     implicitHeight: 26
                     implicitWidth: 70
 
@@ -230,7 +230,7 @@ Window {
                 Item { Layout.fillWidth: true }
 
                 Text {
-                    text: (I18n.t("agentSelectedFileCount") || "已选择 {0} 个文件").replace("{0}", promptGeneratorDialog.selectedFiles.length)
+                    text: I18n.t("agentSelectedFileCount").replace("{0}", promptGeneratorDialog.selectedFiles.length)
                     font.pixelSize: 12
                     color: "#666"
                 }
@@ -318,7 +318,7 @@ Window {
             
             Text {
                 Layout.fillWidth: true
-                text: "💡 提示：生成的提示词将包含选中文件的内容，用于推进项目开发"
+                text: I18n.t("agentPromptTip")
                 font.pixelSize: 11
                 color: "#999"
                 wrapMode: Text.Wrap
@@ -339,7 +339,7 @@ Window {
     // 生成的提示词显示对话框
     Dialog {
         id: generatedPromptDialog
-        title: "生成的提示词"
+        title: I18n.t("agentGeneratedPrompt")
         standardButtons: Dialog.Close
         anchors.centerIn: parent
         modal: true
@@ -356,7 +356,7 @@ Window {
                 spacing: 10
                 
                 Text {
-                    text: "可复制以下提示词发送给 AI Agent："
+                    text: I18n.t("agentCopyPromptHint")
                     font.pixelSize: 14
                     color: "#333"
                 }
@@ -364,7 +364,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: "📋 复制"
+                    text: I18n.t("agentCopyPrompt")
                     implicitHeight: 28
                     
                     contentItem: Text {
@@ -420,7 +420,7 @@ Window {
     // Spec 小抄对话框（只读流程说明）
     Dialog {
         id: specCheatsheetDialog
-        title: "📒  " + (I18n.t("agentSpecCheatsheetTitle") || "Spec 小抄 - OpenSpec 协同流程")
+        title: "📒  " + I18n.t("agentSpecCheatsheetTitle")
         anchors.centerIn: parent
         modal: true
         width: 600
@@ -445,7 +445,7 @@ Window {
             }
 
             Button {
-                text: I18n.t("agentSpecClose") || "关闭"
+                text: I18n.t("agentSpecClose")
                 DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
                 implicitWidth: 100
                 implicitHeight: 32
@@ -682,7 +682,7 @@ Window {
                         }
                         Text {
                             Layout.fillWidth: true
-                            text: I18n.t("agentSpecFlowTip") || "提示：每个阶段都必须停下来让 Agent 给出当前状态，再决定是否进入下一步；不要跳步。"
+                            text: I18n.t("agentSpecFlowTip")
                             font.pixelSize: 12
                             color: "#7a5b00"
                             wrapMode: Text.WordWrap
@@ -697,7 +697,7 @@ Window {
     // 初始化骨架确认对话框
     Dialog {
         id: initConfirmDialog
-        title: "初始化骨架结构"
+        title: I18n.t("agentInitSkeletonTitle")
         standardButtons: Dialog.Yes | Dialog.No
         anchors.centerIn: parent
         modal: true
@@ -709,7 +709,7 @@ Window {
             
             Text {
                 Layout.fillWidth: true
-                text: "将在当前文件夹中创建 AI-First Development 协同开发的目录结构："
+                text: I18n.t("agentInitSkeletonDesc")
                 font.pixelSize: 14
                 color: "#333"
                 wrapMode: Text.Wrap
@@ -736,7 +736,7 @@ Window {
             
             Text {
                 Layout.fillWidth: true
-                text: "⚠️ 已存在的文件/文件夹不会被覆盖"
+                text: I18n.t("agentInitNoOverwrite")
                 font.pixelSize: 12
                 color: "#f57c00"
             }
@@ -750,14 +750,14 @@ Window {
         id: deleteDialog
         property string targetPath: ""
         property string targetName: ""
-        title: "确认删除"
+        title: I18n.t("agentConfirmDelete")
         standardButtons: Dialog.Yes | Dialog.No
         anchors.centerIn: parent
         modal: true
         width: 400
         
         contentItem: Text {
-            text: "确定要删除 \"" + deleteDialog.targetName + "\" 吗？\n此操作不可撤销。"
+            text: I18n.t("agentDeleteQuestion").replace("{0}", deleteDialog.targetName)
             font.pixelSize: 14
             color: "#333"
             wrapMode: Text.Wrap
@@ -795,7 +795,7 @@ Window {
                         spacing: 8
 
                         Text {
-                            text: "📁 " + (I18n.t("agentWorkspace") || "协同文件夹")
+                            text: "📁 " + I18n.t("agentWorkspace")
                             font.pixelSize: 15
                             font.bold: true
                             color: "#333"
@@ -830,7 +830,7 @@ Window {
 
                         // 选择按钮（蓝色主操作）
                         Button {
-                            text: I18n.t("agentSelectFolder") || "选择"
+                            text: I18n.t("agentSelectFolder")
                             implicitHeight: 28
 
                             contentItem: Text {
@@ -855,7 +855,7 @@ Window {
                     // 当前路径显示
                     Text {
                         Layout.fillWidth: true
-                        text: manager.rootPath || "未选择文件夹"
+                        text: manager.rootPath || I18n.t("agentNoFolderSelected")
                         font.pixelSize: 11
                         color: "#999"
                         elide: Text.ElideMiddle
@@ -935,7 +935,7 @@ Window {
                         
                         Button {
                             Layout.fillWidth: true
-                            text: "+ 文件"
+                            text: I18n.t("agentAddFile")
                             implicitHeight: 30
 
                             contentItem: Text {
@@ -962,7 +962,7 @@ Window {
                         
                         Button {
                             Layout.fillWidth: true
-                            text: "+ 文件夹"
+                            text: I18n.t("agentAddFolder")
                             implicitHeight: 30
 
                             contentItem: Text {
@@ -991,7 +991,7 @@ Window {
                     // 初始化骨架按钮
                     Button {
                         Layout.fillWidth: true
-                        text: "🚀 初始化骨架"
+                        text: I18n.t("agentInitSkeleton")
                         implicitHeight: 32
                         visible: manager.rootPath !== ""
 
@@ -1014,7 +1014,7 @@ Window {
                     // 生成提示词按钮
                     Button {
                         Layout.fillWidth: true
-                        text: "✨ 生成提示词"
+                        text: I18n.t("agentGeneratePrompt")
                         implicitHeight: 32
                         visible: manager.rootPath !== ""
 
@@ -1098,7 +1098,7 @@ Window {
                                 }
                                 Text {
                                     anchors.centerIn: parent
-                                    text: I18n.t("agentPreviewNormal") || "编辑查看"
+                                    text: I18n.t("agentPreviewNormal")
                                     font.pixelSize: 12
                                     color: previewToggle.mode === "normal" ? "#1976d2" : "#666"
                                 }
@@ -1126,7 +1126,7 @@ Window {
                                 }
                                 Text {
                                     anchors.centerIn: parent
-                                    text: I18n.t("agentPreviewMarkdown") || "MD 预览"
+                                    text: I18n.t("agentPreviewMarkdown")
                                     font.pixelSize: 12
                                     color: previewToggle.mode === "markdown" ? "#1976d2" : "#666"
                                 }
@@ -1140,7 +1140,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("agentSpecCheatsheet") || "📋 Spec 小抄"
+                            text: I18n.t("agentSpecCheatsheet")
                             visible: manager.rootPath !== ""
                             implicitHeight: 30
 
@@ -1163,7 +1163,7 @@ Window {
                         }
 
                         Button {
-                            text: "📂 打开目录"
+                            text: I18n.t("agentOpenDir")
                             visible: manager.currentFilePath !== ""
                             implicitHeight: 30
 
@@ -1186,7 +1186,7 @@ Window {
                         }
 
                         Button {
-                            text: "💾 保存"
+                            text: "💾 " + I18n.t("agentSave")
                             visible: !manager.isImageFolder && manager.currentFilePath !== ""
                             implicitHeight: 30
 
@@ -1264,7 +1264,7 @@ Window {
                 font.family: "Consolas, Monaco, monospace"
                 font.pixelSize: 14
                 wrapMode: TextArea.Wrap
-                placeholderText: "选择一个文件开始编辑..."
+                placeholderText: I18n.t("agentEditorPickHint")
 
                 background: Rectangle {
                     color: "#fafafa"
@@ -1335,7 +1335,7 @@ Window {
                     spacing: 10
                     
                     Button {
-                        text: "📋 从剪切板粘贴"
+                        text: I18n.t("agentPasteFromClipboard")
                         implicitHeight: 32
 
                         contentItem: Text {
@@ -1355,7 +1355,7 @@ Window {
                     }
                     
                     Text {
-                        text: "或拖拽图片到下方区域"
+                        text: I18n.t("agentOrDropImage")
                         font.pixelSize: 12
                         color: "#999"
                     }
@@ -1363,7 +1363,7 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Text {
-                        text: "共 " + manager.currentImages.length + " 张图片"
+                        text: I18n.t("agentImageCount").replace("{0}", manager.currentImages.length)
                         font.pixelSize: 12
                         color: "#666"
                     }
@@ -1392,7 +1392,7 @@ Window {
                     // 空状态
                     Text {
                         anchors.centerIn: parent
-                        text: "📷\n\n拖拽图片到这里\n或点击上方按钮粘贴"
+                        text: "📷\n\n" + I18n.t("agentDropImageHint")
                         font.pixelSize: 14
                         color: "#999"
                         horizontalAlignment: Text.AlignHCenter
@@ -1472,7 +1472,7 @@ Window {
         property bool isDir: false
         
         MenuItem {
-            text: "新建文件"
+            text: I18n.t("agentNewFileTitle")
             visible: treeContextMenu.isDir
             height: visible ? implicitHeight : 0
             onTriggered: {
@@ -1483,7 +1483,7 @@ Window {
         }
         
         MenuItem {
-            text: "新建文件夹"
+            text: I18n.t("agentNewFolderTitle")
             visible: treeContextMenu.isDir
             height: visible ? implicitHeight : 0
             onTriggered: {
@@ -1499,7 +1499,7 @@ Window {
         }
         
         MenuItem {
-            text: "重命名"
+            text: I18n.t("agentRename")
             onTriggered: {
                 renameDialog.oldPath = treeContextMenu.targetPath
                 renameDialog.oldName = treeContextMenu.targetName
@@ -1508,7 +1508,7 @@ Window {
         }
         
         MenuItem {
-            text: "删除"
+            text: I18n.t("agentDelete")
             onTriggered: {
                 deleteDialog.targetPath = treeContextMenu.targetPath
                 deleteDialog.targetName = treeContextMenu.targetName
@@ -1519,7 +1519,7 @@ Window {
         MenuSeparator {}
         
         MenuItem {
-            text: "在资源管理器中打开"
+            text: I18n.t("agentOpenInExplorer")
             onTriggered: manager.openInExplorer(treeContextMenu.targetPath)
         }
     }
@@ -1530,26 +1530,26 @@ Window {
         property string imagePath: ""
         
         MenuItem {
-            text: "复制绝对路径"
+            text: I18n.t("agentCopyAbsPath")
             onTriggered: manager.copyToClipboard(manager.getAbsolutePath(imageContextMenu.imagePath))
         }
         
         MenuItem {
-            text: "复制相对路径"
+            text: I18n.t("agentCopyRelPath")
             onTriggered: manager.copyToClipboard(manager.getRelativePath(imageContextMenu.imagePath))
         }
         
         MenuSeparator {}
         
         MenuItem {
-            text: "在资源管理器中打开"
+            text: I18n.t("agentOpenInExplorer")
             onTriggered: manager.openInExplorer(imageContextMenu.imagePath)
         }
         
         MenuSeparator {}
         
         MenuItem {
-            text: "删除"
+            text: I18n.t("agentDelete")
             onTriggered: manager.deleteImage(imageContextMenu.imagePath)
         }
     }

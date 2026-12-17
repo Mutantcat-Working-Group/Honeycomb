@@ -168,7 +168,7 @@ Window {
                     anchors.horizontalCenter: parent.horizontalCenter
                 }
                 Text {
-                    text: I18n.t("toolHtmlColorDesc") || "常用网页色系和色块"
+                    text: I18n.t("toolHtmlColorDesc")
                     font.pixelSize: 13
                     color: "#666"
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -304,7 +304,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copied") || "已复制"
+            text: I18n.t("copied")
             font.pixelSize: 14
             color: "white"
         }

@@ -12,6 +12,10 @@ var en_US = getEnLang()   // 来自 en_US.js
 var currentLang = "zh_CN"
 
 // 4. 翻译接口
+// 缺 key 时返回 key 本身而不是空串或中文兜底：界面里会直接露出
+// "fakeApiResponseBody" 这种字符串，一眼能看出漏翻译。以前调用点写成
+// I18n.t("x") || "中文"，但 t() 永远返回非空值，那段兜底是死代码，
+// 已全部删除；缺 key 由 ctest 的 I18nCoverageTest 在构建期拦截。
 function t(key) {
     return tWithLang(currentLang, key)
 }
@@ -24,4 +28,9 @@ function tWithLang(language, key) {
     }
 }
 
-function setLanguage(lang) { currentLang = lang }
+// 只接受实现过的语言，其余回落到默认，和 C++ 侧 AppSettings::normalizeLanguage 一致。
+function normalizeLanguage(lang) {
+    return lang === 'en_US' ? 'en_US' : 'zh_CN'
+}
+
+function setLanguage(lang) { currentLang = normalizeLanguage(lang) }

@@ -10,7 +10,7 @@ Window {
     height: 820
     minimumWidth: 900
     minimumHeight: 600
-    title: I18n.t("toolWebInspector") || "网页组件选取"
+    title: I18n.t("toolWebInspector")
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -366,27 +366,27 @@ Window {
                         enabled: webView.canGoBack
                         onClicked: webView.goBack()
                         ToolTip.visible: hovered
-                        ToolTip.text: "后退"
+                        ToolTip.text: I18n.t("webInspectorBack")
                     }
                     NavButton {
                         text: "▶"
                         enabled: webView.canGoForward
                         onClicked: webView.goForward()
                         ToolTip.visible: hovered
-                        ToolTip.text: "前进"
+                        ToolTip.text: I18n.t("webInspectorForward")
                     }
                     NavButton {
                         text: webView.loading ? "✕" : "⟳"
                         onClicked: webView.loading ? webView.stop() : webView.reload()
                         ToolTip.visible: hovered
-                        ToolTip.text: webView.loading ? "停止" : "刷新"
+                        ToolTip.text: webView.loading ? I18n.t("webInspectorStop") : I18n.t("webInspectorReload")
                     }
 
                     TextField {
                         id: urlBar
                         Layout.fillWidth: true
                         Layout.preferredHeight: 34
-                        placeholderText: I18n.t("webInspectorUrlPlaceholder") || "输入网址后回车（例如 localhost:80）"
+                        placeholderText: I18n.t("webInspectorUrlPlaceholder")
                         selectByMouse: true
                         font.pixelSize: 13
                         color: "#333333"
@@ -405,7 +405,7 @@ Window {
 
                     // 前往（主按钮）
                     Button {
-                        text: I18n.t("webInspectorGo") || "前往"
+                        text: I18n.t("webInspectorGo")
                         implicitHeight: 34
                         implicitWidth: 64
                         onClicked: rootWindow.navigate(urlBar.text)
@@ -443,8 +443,8 @@ Window {
                                 anchors.verticalCenter: parent.verticalCenter
                             }
                             Text {
-                                text: rootWindow.pickMode ? (I18n.t("webInspectorPicking") || "选取中")
-                                                          : (I18n.t("webInspectorPick") || "选取组件")
+                                text: rootWindow.pickMode ? I18n.t("webInspectorPicking")
+                                                          : I18n.t("webInspectorPick")
                                 color: rootWindow.pickMode ? "#ffffff" : "#0078d4"
                                 font.pixelSize: 13
                                 font.bold: true
@@ -459,7 +459,7 @@ Window {
                             border.width: 1
                         }
                         ToolTip.visible: hovered
-                        ToolTip.text: "开启后，鼠标悬停网页组件会高亮，单击即复制该组件的全部信息"
+                        ToolTip.text: I18n.t("webInspectorPickToggleHint")
                     }
                 }
             }
@@ -557,7 +557,7 @@ Window {
                         Text {
                             id: hintText
                             anchors.centerIn: parent
-                            text: "选取模式：悬停高亮，单击复制组件信息"
+                            text: I18n.t("webInspectorPickHint")
                             color: "#ffffff"
                             font.pixelSize: 12
                         }
@@ -581,7 +581,7 @@ Window {
                             Layout.fillWidth: true
                             spacing: 8
                             Text {
-                                text: I18n.t("webInspectorPanelTitle") || "组件信息"
+                                text: I18n.t("webInspectorPanelTitle")
                                 font.pixelSize: 16
                                 font.bold: true
                                 color: "#333333"
@@ -589,7 +589,7 @@ Window {
                             }
                             // 复制（主按钮）
                             Button {
-                                text: I18n.t("webInspectorCopy") || "复制"
+                                text: I18n.t("webInspectorCopy")
                                 enabled: infoArea.text.length > 0
                                 implicitHeight: 32
                                 implicitWidth: 60
@@ -613,7 +613,7 @@ Window {
                             }
                             // 清空（次按钮）
                             Button {
-                                text: I18n.t("webInspectorClear") || "清空"
+                                text: I18n.t("webInspectorClear")
                                 enabled: infoArea.text.length > 0
                                 implicitHeight: 32
                                 implicitWidth: 60
@@ -673,7 +673,7 @@ Window {
 
                                 Text {
                                     Layout.alignment: Qt.AlignHCenter
-                                    text: I18n.t("webInspectorEmptyTitle") || "尚未选取组件"
+                                    text: I18n.t("webInspectorEmptyTitle")
                                     font.pixelSize: 15
                                     font.bold: true
                                     color: "#333333"
@@ -683,7 +683,7 @@ Window {
                                     Layout.fillWidth: true
                                     horizontalAlignment: Text.AlignHCenter
                                     wrapMode: Text.WordWrap
-                                    text: I18n.t("webInspectorPanelHint") || "点击右上角「选取组件」，将鼠标移到网页任意组件上会出现高亮框，单击即可复制该组件的完整信息（标签、定义、全部属性、计算样式、XPath、CSS 选择器、HTML 等）。"
+                                    text: I18n.t("webInspectorPanelHint")
                                     color: "#999999"
                                     font.pixelSize: 12
                                     lineHeight: 1.4
@@ -737,7 +737,7 @@ Window {
             Text {
                 id: toastLabel
                 anchors.centerIn: parent
-                text: I18n.t("webInspectorCopied") || "已复制组件信息到剪贴板"
+                text: I18n.t("webInspectorCopied")
                 color: "#ffffff"
                 font.pixelSize: 14
                 font.bold: true
@@ -755,8 +755,8 @@ Window {
     Dialog {
         id: authDialog
         title: authDialog.isProxy
-               ? (I18n.t("webInspectorProxyAuth") || "代理服务器需要身份验证")
-               : (I18n.t("webInspectorHttpAuth") || "网站需要身份验证")
+               ? I18n.t("webInspectorProxyAuth")
+               : I18n.t("webInspectorHttpAuth")
         modal: true
         anchors.centerIn: Overlay.overlay
         width: 380
@@ -789,13 +789,13 @@ Window {
             padding: 12
             background: Rectangle { color: "transparent" }
             Button {
-                text: I18n.t("webInspectorAuthCancel") || "取消"
+                text: I18n.t("webInspectorAuthCancel")
                 DialogButtonBox.buttonRole: DialogButtonBox.RejectRole
                 flat: true
                 onClicked: authDialog.cancel()
             }
             Button {
-                text: I18n.t("webInspectorAuthLogin") || "登录"
+                text: I18n.t("webInspectorAuthLogin")
                 DialogButtonBox.buttonRole: DialogButtonBox.AcceptRole
                 highlighted: true
                 onClicked: authDialog.submit()
@@ -811,8 +811,8 @@ Window {
                 font.pixelSize: 12
                 color: "#666666"
                 text: authDialog.isProxy
-                      ? (I18n.t("webInspectorProxyAuthDesc") || "请输入代理服务器的用户名和密码：")
-                      : (I18n.t("webInspectorHttpAuthDesc") || "请输入此网站的用户名和密码：")
+                      ? I18n.t("webInspectorProxyAuthDesc")
+                      : I18n.t("webInspectorHttpAuthDesc")
             }
 
             // URL 区域
@@ -821,8 +821,8 @@ Window {
                 spacing: 3
                 Text {
                     text: authDialog.isProxy
-                          ? (I18n.t("webInspectorProxyHost") || "代理服务器")
-                          : (I18n.t("webInspectorAuthUrl") || "网址")
+                          ? I18n.t("webInspectorProxyHost")
+                          : I18n.t("webInspectorAuthUrl")
                     font.pixelSize: 12
                     color: "#333333"
                 }
@@ -842,7 +842,7 @@ Window {
                 spacing: 3
                 visible: authDialog.realmText.length > 0
                 Text {
-                    text: I18n.t("webInspectorAuthRealm") || "域"
+                    text: I18n.t("webInspectorAuthRealm")
                     font.pixelSize: 12
                     color: "#333333"
                 }
@@ -860,7 +860,7 @@ Window {
                 Layout.fillWidth: true
                 spacing: 3
                 Text {
-                    text: I18n.t("webInspectorAuthUser") || "用户名"
+                    text: I18n.t("webInspectorAuthUser")
                     font.pixelSize: 12
                     color: "#333333"
                 }
@@ -887,7 +887,7 @@ Window {
                 Layout.fillWidth: true
                 spacing: 3
                 Text {
-                    text: I18n.t("webInspectorAuthPass") || "密码"
+                    text: I18n.t("webInspectorAuthPass")
                     font.pixelSize: 12
                     color: "#333333"
                 }

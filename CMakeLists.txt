@@ -282,6 +282,8 @@ qt_add_qml_module(appHoneycomb
         src/WindowElementInspector.cpp
         src/GameAssetGenerator.h
         src/GameAssetGenerator.cpp
+        src/AppSettings.h
+        src/AppSettings.cpp
     )
 
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
@@ -384,6 +386,38 @@ if(BUILD_TESTING)
         set_target_properties(game_asset_generator_test PROPERTIES
             BUILD_RPATH "${HONEYCOMB_QT_LIB_DIR}"
         )
+    endif()
+    qt_add_executable(app_settings_test
+        tests/AppSettingsTest.cpp
+        src/AppSettings.h
+        src/AppSettings.cpp
+    )
+    target_link_libraries(app_settings_test PRIVATE Qt6::Core Qt6::Gui)
+    if(APPLE)
+        set_target_properties(app_settings_test PROPERTIES
+            BUILD_RPATH "${HONEYCOMB_QT_LIB_DIR}"
+        )
+    endif()
+    add_test(NAME AppSettingsTest COMMAND app_settings_test)
+    # 界面文案必须走 i18n；用 Python 是因为 CMake 正则无法可靠区分
+    # 中文、emoji 与纯图标，只有 Unicode 感知的匹配才不误报。
+    find_package(Python3 COMPONENTS Interpreter QUIET)
+    if(Python3_Interpreter_FOUND)
+        add_test(
+            NAME I18nCoverageTest
+            COMMAND ${Python3_EXECUTABLE}
+                ${CMAKE_CURRENT_SOURCE_DIR}/tests/I18nCoverageTest.py
+                ${CMAKE_CURRENT_SOURCE_DIR}
+        )
+        # 工具卡片与窗口路由是两份平行数据，打错字只会静默打不开窗口。
+        add_test(
+            NAME ToolRouteTest
+            COMMAND ${Python3_EXECUTABLE}
+                ${CMAKE_CURRENT_SOURCE_DIR}/tests/ToolRouteTest.py
+                ${CMAKE_CURRENT_SOURCE_DIR}
+        )
+    else()
+        message(WARNING "Python3 not found; I18nCoverageTest and ToolRouteTest are skipped")
     endif()
     add_test(NAME GameAssetGeneratorTest COMMAND game_asset_generator_test)
     # The generator needs a Qt GUI stack; CI runs headless on Linux.

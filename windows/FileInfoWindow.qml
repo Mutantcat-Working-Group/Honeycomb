@@ -10,7 +10,7 @@ Window {
     height: 680
     minimumWidth: 760
     minimumHeight: 560
-    title: I18n.t("toolFileInfo") || "文件信息查看"
+    title: I18n.t("toolFileInfo")
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -42,8 +42,8 @@ Window {
         anchors.fill: parent; color: "#f9f9f9"
         ColumnLayout {
             anchors.fill: parent; anchors.margins: 25; spacing: 18
-            Text { text: I18n.t("toolFileInfo") || "文件信息查看"; font.pixelSize: 22; font.bold: true; color: "#333"; Layout.alignment: Qt.AlignHCenter }
-            Text { text: I18n.t("toolFileInfoDesc") || "拖入文件查看元信息与摘要"; font.pixelSize: 13; color: "#666"; Layout.alignment: Qt.AlignHCenter }
+            Text { text: I18n.t("toolFileInfo"); font.pixelSize: 22; font.bold: true; color: "#333"; Layout.alignment: Qt.AlignHCenter }
+            Text { text: I18n.t("toolFileInfoDesc"); font.pixelSize: 13; color: "#666"; Layout.alignment: Qt.AlignHCenter }
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 70
@@ -57,11 +57,11 @@ Window {
                 spacing: 10
                 Rectangle {
                     Layout.fillWidth: true; Layout.preferredHeight: 42; color: "white"; border.color: dropArea.containsDrag ? "#1976d2" : "#e0e0e0"; radius: 4
-                    TextField { id: pathInput; anchors.fill: parent; anchors.margins: 1; placeholderText: dropArea.containsDrag ? "松开后读取文件信息" : (I18n.t("filePathPlaceholder") || "请输入文件完整路径，或拖入文件..."); selectByMouse: true; background: null; onAccepted: loadInfo(text) }
+                    TextField { id: pathInput; anchors.fill: parent; anchors.margins: 1; placeholderText: dropArea.containsDrag ? "松开后读取文件信息" : I18n.t("filePathPlaceholder"); selectByMouse: true; background: null; onAccepted: loadInfo(text) }
                     DropArea { id: dropArea; anchors.fill: parent; onDropped: function(drop) { loadInfo(pathFromDrop(drop)); drop.accept() } }
                 }
                 Button {
-                    text: I18n.t("calculateBtn") || "计算"
+                    text: I18n.t("calculateBtn")
                     Layout.preferredWidth: 90
                     Layout.preferredHeight: 36
                     onClicked: loadInfo(pathInput.text)
@@ -69,7 +69,7 @@ Window {
                     contentItem: Text { text: parent.text; color: "white"; font.pixelSize: 13; horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter }
                 }
                 Button {
-                    text: I18n.t("copyBtn") || "复制"
+                    text: I18n.t("copyBtn")
                     Layout.preferredWidth: 80
                     Layout.preferredHeight: 36
                     onClicked: copyToClipboard(infoText())
@@ -108,5 +108,5 @@ Window {
             }
         }
     }
-    Rectangle { id: copyFeedback; width: 150; height: 36; radius: 18; color: "#333"; opacity: 0; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom; anchors.bottomMargin: 25; Text { anchors.centerIn: parent; text: I18n.t("copySuccess") || "已复制到剪贴板"; color: "white"; font.pixelSize: 12 } function show(){ opacity=0.9; feedbackTimer.restart() } Timer { id: feedbackTimer; interval: 1500; onTriggered: copyFeedback.opacity=0 } }
+    Rectangle { id: copyFeedback; width: 150; height: 36; radius: 18; color: "#333"; opacity: 0; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom; anchors.bottomMargin: 25; Text { anchors.centerIn: parent; text: I18n.t("copySuccess"); color: "white"; font.pixelSize: 12 } function show(){ opacity=0.9; feedbackTimer.restart() } Timer { id: feedbackTimer; interval: 1500; onTriggered: copyFeedback.opacity=0 } }
 }

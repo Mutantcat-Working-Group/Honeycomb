@@ -7,7 +7,7 @@ Window {
     id: registerRangeWindow
     width: 950
     height: 650
-    title: I18n.t("toolRegisterRange") || "寄存器寻址范围"
+    title: I18n.t("toolRegisterRange")
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -56,7 +56,7 @@ Window {
             spacing: 15
             
             Text {
-                text: I18n.t("toolRegisterRange") || "寄存器寻址范围"
+                text: I18n.t("toolRegisterRange")
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -64,7 +64,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolRegisterRangeDesc") || "不同位数通用寄存器的寻址范围和最大值"
+                text: I18n.t("toolRegisterRangeDesc")
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -90,7 +90,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("registerInfo") || "寄存器信息"
+                        text: I18n.t("registerInfo")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -163,7 +163,7 @@ Window {
                                             columnSpacing: 20
                                             
                                             Text {
-                                                text: "无符号范围:"
+                                                text: I18n.t("regRangeUnsigned")
                                                 font.pixelSize: 13
                                                 color: "#495057"
                                                 font.bold: true
@@ -178,7 +178,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: "有符号范围:"
+                                                text: I18n.t("regRangeSigned")
                                                 font.pixelSize: 13
                                                 color: "#495057"
                                                 font.bold: true
@@ -193,7 +193,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: "最大值:"
+                                                text: I18n.t("regRangeMax")
                                                 font.pixelSize: 13
                                                 color: "#495057"
                                                 font.bold: true
@@ -208,7 +208,7 @@ Window {
                                             }
                                             
                                             Text {
-                                                text: "应用范围:"
+                                                text: I18n.t("regRangeAppScope")
                                                 font.pixelSize: 13
                                                 color: "#495057"
                                                 font.bold: true

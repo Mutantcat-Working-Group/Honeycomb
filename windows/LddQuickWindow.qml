@@ -5,7 +5,7 @@ import "../i18n/i18n.js" as I18n
 
 Window {
     width: 820; height: 560; minimumWidth: 720; minimumHeight: 480
-    title: I18n.t("toolLddQuick") || "快捷LDD"
+    title: I18n.t("toolLddQuick")
     flags: Qt.Window; modality: Qt.NonModal
     function copyToClipboard(text){ clip.text=text; clip.selectAll(); clip.copy(); clip.text=""; toast.opacity=0.9; timer.restart() }
     TextArea { id: clip; visible: false }
@@ -13,8 +13,8 @@ Window {
         anchors.fill: parent; color: "#f9f9f9"
         ColumnLayout {
             anchors.fill: parent; anchors.margins: 25; spacing: 18
-            Text { text: I18n.t("toolLddQuick") || "快捷LDD"; font.pixelSize: 22; font.bold: true; color: "#333"; Layout.alignment: Qt.AlignHCenter }
-            Text { text: I18n.t("toolLddQuickDesc") || "Linux/macOS动态库依赖查看命令"; font.pixelSize: 13; color: "#666"; Layout.alignment: Qt.AlignHCenter }
+            Text { text: I18n.t("toolLddQuick"); font.pixelSize: 22; font.bold: true; color: "#333"; Layout.alignment: Qt.AlignHCenter }
+            Text { text: I18n.t("toolLddQuickDesc"); font.pixelSize: 13; color: "#666"; Layout.alignment: Qt.AlignHCenter }
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 58
@@ -40,7 +40,7 @@ Window {
                         Text { text: modelData[0]; Layout.preferredWidth: 130; color: "#333"; font.bold: true }
                         Text { text: modelData[1]; Layout.fillWidth: true; font.family: "Consolas, Monaco, monospace"; elide: Text.ElideMiddle }
                         Button {
-                            text: I18n.t("copyBtn") || "复制"
+                            text: I18n.t("copyBtn")
                             Layout.preferredWidth: 70
                             Layout.preferredHeight: 30
                             onClicked: copyToClipboard(modelData[1])
@@ -50,9 +50,9 @@ Window {
                     }
                 }
             }
-            Text { Layout.fillWidth: true; text: "说明：此工具只提供 Linux/macOS 命令参考，不在 Windows 上执行 ldd。"; color: "#888"; wrapMode: Text.WordWrap }
+            Text { Layout.fillWidth: true; text: I18n.t("lddQuickNote"); color: "#888"; wrapMode: Text.WordWrap }
             Item { Layout.fillHeight: true }
         }
     }
-    Rectangle { id: toast; width: 150; height: 36; radius: 18; color: "#333"; opacity: 0; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom; anchors.bottomMargin: 25; Text { anchors.centerIn: parent; text: I18n.t("copySuccess") || "已复制到剪贴板"; color: "white"; font.pixelSize: 12 } Timer { id: timer; interval: 1500; onTriggered: toast.opacity=0 } }
+    Rectangle { id: toast; width: 150; height: 36; radius: 18; color: "#333"; opacity: 0; anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom; anchors.bottomMargin: 25; Text { anchors.centerIn: parent; text: I18n.t("copySuccess"); color: "white"; font.pixelSize: 12 } Timer { id: timer; interval: 1500; onTriggered: toast.opacity=0 } }
 }

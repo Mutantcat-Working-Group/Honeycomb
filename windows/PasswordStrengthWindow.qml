@@ -70,7 +70,7 @@ Window {
                 spacing: 8
                 
                 Text {
-                    text: I18n.t("inputPassword") || "输入密码:"
+                    text: I18n.t("inputPassword")
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333333"
@@ -83,7 +83,7 @@ Window {
                     TextField {
                         id: passwordInput
                         Layout.fillWidth: true
-                        placeholderText: I18n.t("enterPasswordHere") || "请输入要分析的密码..."
+                        placeholderText: I18n.t("enterPasswordHere")
                         echoMode: TextInput.Password
                         font.pixelSize: 14
                         
@@ -99,7 +99,7 @@ Window {
                     
                     CheckBox {
                         id: showPasswordCheck
-                        text: I18n.t("showPassword") || "显示密码"
+                        text: I18n.t("showPassword")
                         checked: false
                         
                         onCheckedChanged: {
@@ -127,7 +127,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("strengthScore") || "强度得分:"
+                            text: I18n.t("strengthScore")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -191,7 +191,7 @@ Window {
                     spacing: 12
                     
                     Text {
-                        text: I18n.t("passwordFeatures") || "密码特征:"
+                        text: I18n.t("passwordFeatures")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -224,7 +224,7 @@ Window {
                             }
                             
                             Text {
-                                text: (I18n.t("length") || "长度") + ": " + 
+                                text: I18n.t("length") + ": " + 
                                       (generator.length > 0 ? generator.length : "未输入")
                                 font.pixelSize: 14
                                 color: "#333333"
@@ -254,7 +254,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("containsLowercase") || "包含小写字母"
+                                text: I18n.t("containsLowercase")
                                 font.pixelSize: 14
                                 color: "#333333"
                                 anchors.verticalCenter: parent.verticalCenter
@@ -283,7 +283,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("containsUppercase") || "包含大写字母"
+                                text: I18n.t("containsUppercase")
                                 font.pixelSize: 14
                                 color: "#333333"
                                 anchors.verticalCenter: parent.verticalCenter
@@ -312,7 +312,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("containsDigits") || "包含数字"
+                                text: I18n.t("containsDigits")
                                 font.pixelSize: 14
                                 color: "#333333"
                                 anchors.verticalCenter: parent.verticalCenter
@@ -341,7 +341,7 @@ Window {
                             }
                             
                             Text {
-                                text: I18n.t("containsSpecialChars") || "包含特殊字符 (!@#$%^&*等)"
+                                text: I18n.t("containsSpecialChars")
                                 font.pixelSize: 14
                                 color: "#333333"
                                 anchors.verticalCenter: parent.verticalCenter
@@ -360,7 +360,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("analyzeBtn") || "分析"
+                    text: I18n.t("analyzeBtn")
                     Layout.preferredWidth: 80
                     Layout.preferredHeight: 32
                     
@@ -381,7 +381,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("clearBtn") || "清空"
+                    text: I18n.t("clearBtn")
                     Layout.preferredWidth: 60
                     Layout.preferredHeight: 32
                     

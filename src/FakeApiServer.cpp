@@ -7,6 +7,7 @@
 #include <QThread>
 #include <QFileDialog>
 #include <QStandardPaths>
+#include <QHostAddress>
 
 FakeApiServer::FakeApiServer(QObject *parent)
     : QObject(parent)
@@ -15,6 +16,7 @@ FakeApiServer::FakeApiServer(QObject *parent)
     , m_isRunning(false)
     , m_requestCount(0)
     , m_selectedIndex(-1)
+    , m_allowLan(false)
 {
     connect(m_server, &QTcpServer::newConnection, this, &FakeApiServer::onNewConnection);
 }
@@ -62,6 +64,19 @@ int FakeApiServer::selectedIndex() const
     return m_selectedIndex;
 }
 
+bool FakeApiServer::allowLan() const
+{
+    return m_allowLan;
+}
+
+void FakeApiServer::setAllowLan(bool allowLan)
+{
+    if (m_allowLan != allowLan) {
+        m_allowLan = allowLan;
+        emit allowLanChanged();
+    }
+}
+
 void FakeApiServer::setSelectedIndex(int index)
 {
     if (m_selectedIndex != index) {
@@ -91,8 +106,11 @@ bool FakeApiServer::startServer()
         return false;
     }
 
-    // 尝试监听端口
-    if (!m_server->listen(QHostAddress::Any, m_port)) {
+    // 模拟接口服务默认只对本机开放，避免在用户不知情时把 mock 服务
+    // 暴露到局域网；需要跨设备联调时在界面上打开 allowLan。
+    const QHostAddress bindAddress = m_allowLan ? QHostAddress(QHostAddress::Any)
+                                                : QHostAddress(QHostAddress::LocalHost);
+    if (!m_server->listen(bindAddress, m_port)) {
         QString errorMsg;
         if (m_server->serverError() == QAbstractSocket::AddressInUseError) {
             errorMsg = QString("端口 %1 已被占用，请更换其他端口").arg(m_port);

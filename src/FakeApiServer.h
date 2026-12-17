@@ -20,6 +20,7 @@ class FakeApiServer : public QObject
     Q_PROPERTY(int requestCount READ requestCount NOTIFY requestCountChanged)
     Q_PROPERTY(QVariantList routes READ routes NOTIFY routesChanged)
     Q_PROPERTY(int selectedIndex READ selectedIndex WRITE setSelectedIndex NOTIFY selectedIndexChanged)
+    Q_PROPERTY(bool allowLan READ allowLan WRITE setAllowLan NOTIFY allowLanChanged)
 
 public:
     explicit FakeApiServer(QObject *parent = nullptr);
@@ -35,6 +36,9 @@ public:
     QVariantList routes() const;
     int selectedIndex() const;
     void setSelectedIndex(int index);
+
+    bool allowLan() const;
+    void setAllowLan(bool allowLan);
 
     Q_INVOKABLE bool startServer();
     Q_INVOKABLE void stopServer();
@@ -61,6 +65,7 @@ signals:
     void requestCountChanged();
     void routesChanged();
     void selectedIndexChanged();
+    void allowLanChanged();
     void logMessage(const QString &message);
 
 private slots:
@@ -85,6 +90,7 @@ private:
     int m_requestCount;
     QVariantList m_routes;
     int m_selectedIndex;
+    bool m_allowLan;
 };
 
 #endif // FAKEAPISERVER_H

@@ -9,7 +9,7 @@ Window {
     height: 680
     minimumWidth: 820
     minimumHeight: 560
-    title: I18n.t("toolBase64ImagePreview") || "Base64图片预览"
+    title: I18n.t("toolBase64ImagePreview")
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -41,13 +41,13 @@ Window {
                 Layout.fillWidth: true
                 spacing: 5
                 Text {
-                    text: I18n.t("toolBase64ImagePreview") || "Base64图片预览"
+                    text: I18n.t("toolBase64ImagePreview")
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                 }
                 Text {
-                    text: I18n.t("toolBase64ImagePreviewDesc") || "粘贴Base64或Data URL预览图片"
+                    text: I18n.t("toolBase64ImagePreviewDesc")
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -75,7 +75,7 @@ Window {
                     ColumnLayout {
                         Layout.preferredWidth: 170
                         spacing: 6
-                        Text { text: "图片格式"; font.pixelSize: 13; color: "#666" }
+                        Text { text: I18n.t("base64ImageFormat"); font.pixelSize: 13; color: "#666" }
                         ComboBox {
                             id: formatBox
                             Layout.fillWidth: true
@@ -86,14 +86,14 @@ Window {
 
                     Text {
                         Layout.fillWidth: true
-                        text: statusText.length > 0 ? statusText : "支持纯 Base64，也支持 data:image/png;base64,..."
+                        text: statusText.length > 0 ? statusText : I18n.t("b64PreviewHint")
                         font.pixelSize: 12
                         color: "#888"
                         wrapMode: Text.WordWrap
                     }
 
                     Button {
-                        text: I18n.t("generateBtn") || "生成"
+                        text: I18n.t("generateBtn")
                         Layout.preferredWidth: 90
                         Layout.preferredHeight: 36
                         onClicked: preview()
@@ -102,7 +102,7 @@ Window {
                     }
 
                     Button {
-                        text: I18n.t("clearBtn") || "清空"
+                        text: I18n.t("clearBtn")
                         Layout.preferredWidth: 80
                         Layout.preferredHeight: 36
                         onClicked: { input.text = ""; imageSource = ""; statusText = "" }
@@ -131,7 +131,7 @@ Window {
                         spacing: 10
 
                         Text {
-                            text: "Base64 输入"
+                            text: I18n.t("b64InputLabel")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -141,7 +141,7 @@ Window {
                             id: input
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            placeholderText: "iVBORw0KGgo... 或 data:image/png;base64,..."
+                            placeholderText: I18n.t("b64InputHint")
                             selectByMouse: true
                             wrapMode: TextArea.Wrap
                             font.pixelSize: 13
@@ -170,7 +170,7 @@ Window {
                         spacing: 10
 
                         Text {
-                            text: "图片预览"
+                            text: I18n.t("b64PreviewLabel")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -195,7 +195,7 @@ Window {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: "生成后在这里预览"
+                                text: I18n.t("b64PreviewEmpty")
                                 color: "#aaa"
                                 font.pixelSize: 14
                                 visible: imageSource.length === 0

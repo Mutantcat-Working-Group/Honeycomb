@@ -8,7 +8,7 @@ Window {
     id: smCryptoWindow
     width: 700
     height: 720
-    title: I18n.t("smCrypto") || "国密加解密"
+    title: I18n.t("smCrypto")
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -24,7 +24,7 @@ Window {
     Dialog {
         id: errorDialog
         property string text: ""
-        title: I18n.t("error") || "错误"
+        title: I18n.t("error")
         standardButtons: Dialog.Ok
         anchors.centerIn: parent
         modal: true
@@ -47,7 +47,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("smCrypto") || "国密加解密"
+                text: I18n.t("smCrypto")
                 font.pixelSize: 24
                 font.bold: true
                 color: "#333"
@@ -55,7 +55,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("smCryptoDesc") || "支持SM3哈希和SM4加密算法"
+                text: I18n.t("smCryptoDesc")
                 font.pixelSize: 14
                 color: "#666"
                 Layout.alignment: Qt.AlignHCenter
@@ -73,7 +73,7 @@ Window {
                 spacing: 20
                 
                 Text {
-                    text: (I18n.t("algorithm") || "算法") + ":"
+                    text: I18n.t("algorithm") + ":"
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -81,7 +81,7 @@ Window {
                 
                 RadioButton {
                     id: sm3Radio
-                    text: "SM3 (" + (I18n.t("hash") || "哈希") + ")"
+                    text: "SM3 (" + I18n.t("hash") + ")"
                     checked: true
                     onCheckedChanged: {
                         if (checked) crypto.algorithm = "SM3"
@@ -90,7 +90,7 @@ Window {
                 
                 RadioButton {
                     id: sm4Radio
-                    text: "SM4 (" + (I18n.t("symmetric") || "对称加密") + ")"
+                    text: "SM4 (" + I18n.t("symmetric") + ")"
                     onCheckedChanged: {
                         if (checked) crypto.algorithm = "SM4"
                     }
@@ -106,7 +106,7 @@ Window {
                 visible: sm4Radio.checked
                 
                 Text {
-                    text: (I18n.t("mode") || "模式") + ":"
+                    text: I18n.t("mode") + ":"
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -133,7 +133,7 @@ Window {
                 
                 CheckBox {
                     id: uppercaseCheck
-                    text: I18n.t("uppercase") || "大写输出"
+                    text: I18n.t("uppercase")
                     onCheckedChanged: crypto.uppercase = checked
                 }
             }
@@ -148,7 +148,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: (I18n.t("key") || "密钥") + " (32 Hex):"
+                        text: I18n.t("key") + " (32 Hex):"
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -157,7 +157,7 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Button {
-                        text: I18n.t("generateKey") || "生成密钥"
+                        text: I18n.t("generateKey")
                         
                         contentItem: Text {
                             text: parent.text
@@ -185,7 +185,7 @@ Window {
                 TextField {
                     id: keyInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("enterKeyHex") || "请输入32位十六进制密钥..."
+                    placeholderText: I18n.t("enterKeyHex")
                     font.family: "Consolas"
                     font.pixelSize: 14
                     maximumLength: 32
@@ -220,7 +220,7 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Button {
-                        text: I18n.t("generateIV") || "生成IV"
+                        text: I18n.t("generateIV")
                         
                         contentItem: Text {
                             text: parent.text
@@ -248,7 +248,7 @@ Window {
                 TextField {
                     id: ivInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("enterIVHex") || "请输入32位十六进制IV..."
+                    placeholderText: I18n.t("enterIVHex")
                     font.family: "Consolas"
                     font.pixelSize: 14
                     maximumLength: 32
@@ -271,7 +271,7 @@ Window {
                 spacing: 8
                 
                 Text {
-                    text: (I18n.t("inputText") || "输入") + ":"
+                    text: I18n.t("inputText") + ":"
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -285,8 +285,8 @@ Window {
                     TextArea {
                         id: inputText
                         placeholderText: sm3Radio.checked ? 
-                            (I18n.t("enterTextToHash") || "请输入要哈希的文本...") :
-                            (I18n.t("enterTextOrCipher") || "加密时输入明文，解密时输入十六进制密文...")
+                            I18n.t("enterTextToHash") :
+                            I18n.t("enterTextOrCipher")
                         wrapMode: TextArea.Wrap
                         font.pixelSize: 14
                         color: "#333"
@@ -311,7 +311,7 @@ Window {
                 
                 CheckBox {
                     id: uppercaseSM3Check
-                    text: I18n.t("uppercase") || "大写输出"
+                    text: I18n.t("uppercase")
                     visible: sm3Radio.checked
                     onCheckedChanged: crypto.uppercase = checked
                 }
@@ -319,7 +319,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: sm3Radio.checked ? (I18n.t("hash") || "哈希") : (I18n.t("encrypt") || "加密")
+                    text: sm3Radio.checked ? I18n.t("hash") : I18n.t("encrypt")
                     
                     contentItem: Text {
                         text: parent.text
@@ -346,7 +346,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("decrypt") || "解密"
+                    text: I18n.t("decrypt")
                     visible: sm4Radio.checked
                     
                     contentItem: Text {
@@ -370,7 +370,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("clearBtn") || "清空"
+                    text: I18n.t("clearBtn")
                     
                     contentItem: Text {
                         text: parent.text
@@ -416,7 +416,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: (I18n.t("resultLabel") || "结果") + ":"
+                            text: I18n.t("resultLabel") + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -425,7 +425,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("copyBtn") || "复制"
+                            text: I18n.t("copyBtn")
                             visible: crypto.result.length > 0
                             
                             contentItem: Text {
@@ -473,7 +473,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("resultWillAppear") || "结果将显示在这里"
+                                text: I18n.t("resultWillAppear")
                                 font.pixelSize: 14
                                 color: "#999"
                                 visible: crypto.result.length === 0
@@ -494,8 +494,8 @@ Window {
                     anchors.fill: parent
                     anchors.margins: 10
                     text: sm3Radio.checked ? 
-                        "SM3: " + (I18n.t("sm3Desc") || "国密哈希算法，输出256位哈希值，类似SHA-256") :
-                        "SM4: " + (I18n.t("sm4Desc") || "国密对称加密算法，128位密钥，支持ECB/CBC模式")
+                        "SM3: " + I18n.t("sm3Desc") :
+                        "SM4: " + I18n.t("sm4Desc")
                     font.pixelSize: 12
                     color: "#666"
                     wrapMode: Text.Wrap

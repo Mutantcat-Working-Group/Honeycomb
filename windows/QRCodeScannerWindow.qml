@@ -29,7 +29,7 @@ Window {
         }
         
         onCopySuccess: {
-            copyBtn.text = I18n.t("copied") || "已复制"
+            copyBtn.text = I18n.t("copied")
             copyTimer.start()
         }
         
@@ -53,7 +53,7 @@ Window {
     Timer {
         id: copyTimer
         interval: 1500
-        onTriggered: copyBtn.text = I18n.t("copyResult") || "复制结果"
+        onTriggered: copyBtn.text = I18n.t("copyResult")
     }
     
     Timer {
@@ -109,7 +109,7 @@ Window {
                 spacing: 15
                 
                 Button {
-                    text: I18n.t("qrScanSelectImage") || "选择图片"
+                    text: I18n.t("qrScanSelectImage")
                     implicitWidth: 120
                     implicitHeight: 36
                     onClicked: openDialog.open()
@@ -128,7 +128,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("qrScanClipboard") || "从剪贴板"
+                    text: I18n.t("qrScanClipboard")
                     implicitWidth: 120
                     implicitHeight: 36
                     onClicked: scanner.scanFromClipboard()
@@ -147,7 +147,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("qrScanScreenshot") || "截图识别"
+                    text: I18n.t("qrScanScreenshot")
                     implicitWidth: 120
                     implicitHeight: 36
                     onClicked: {
@@ -193,7 +193,7 @@ Window {
                 
                 Text {
                     anchors.centerIn: parent
-                    text: I18n.t("qrScanNoImage") || "点击上方按钮加载或截取图片"
+                    text: I18n.t("qrScanNoImage")
                     font.pixelSize: 14
                     color: "#999"
                     visible: !scanner.hasImage
@@ -218,7 +218,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("qrScanResult") || "识别结果"
+                        text: I18n.t("qrScanResult")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -234,7 +234,7 @@ Window {
                     
                     Button {
                         id: copyBtn
-                        text: I18n.t("copyResult") || "复制结果"
+                        text: I18n.t("copyResult")
                         implicitWidth: 90
                         implicitHeight: 30
                         enabled: scanner.result.length > 0
@@ -278,7 +278,7 @@ Window {
                             font.family: "Consolas, Microsoft YaHei"
                             wrapMode: TextArea.Wrap
                             selectByMouse: true
-                            placeholderText: I18n.t("qrScanNoResult") || "未检测到二维码或条码"
+                            placeholderText: I18n.t("qrScanNoResult")
                             
                             background: null
                         }

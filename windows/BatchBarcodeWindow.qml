@@ -11,7 +11,7 @@ Window {
     height: 620
     minimumWidth: 560
     minimumHeight: 540
-    title: I18n.t("toolBatchBarcode") || "批量条形码生成"
+    title: I18n.t("toolBatchBarcode")
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -49,7 +49,7 @@ Window {
 
     FolderDialog {
         id: dirDialog
-        title: I18n.t("batchBarcodeSelectDir") || "选择文件夹"
+        title: I18n.t("batchBarcodeSelectDir")
         onAccepted: {
             var path = selectedFolder.toString()
             try { path = decodeURIComponent(path) } catch (e) {}
@@ -77,14 +77,14 @@ Window {
                 spacing: 4
 
                 Text {
-                    text: I18n.t("toolBatchBarcode") || "批量条形码生成"
+                    text: I18n.t("toolBatchBarcode")
                     font.pixelSize: 22
                     font.bold: true
                     color: "#1a1a1a"
                 }
 
                 Text {
-                    text: I18n.t("toolBatchBarcodeDesc") || "按号段批量生成条形码并保存到文件夹"
+                    text: I18n.t("toolBatchBarcodeDesc")
                     font.pixelSize: 13
                     color: "#777"
                 }
@@ -104,7 +104,7 @@ Window {
                 rowSpacing: 10
 
                 Text {
-                    text: I18n.t("batchBarcodePrefix") || "前缀(可选)"
+                    text: I18n.t("batchBarcodePrefix")
                     font.pixelSize: 13
                     color: "#333"
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -114,7 +114,7 @@ Window {
                 TextField {
                     id: prefixInput
                     Layout.fillWidth: true
-                    placeholderText: "如 AB(可留空)"
+                    placeholderText: I18n.t("batchBarcodePrefixHint")
                     font.pixelSize: 13
                     selectByMouse: true
                     background: Rectangle {
@@ -126,7 +126,7 @@ Window {
                 }
 
                 Text {
-                    text: I18n.t("batchBarcodeStart") || "起始号"
+                    text: I18n.t("batchBarcodeStart")
                     font.pixelSize: 13
                     color: "#333"
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -135,7 +135,7 @@ Window {
                 TextField {
                     id: startInput
                     Layout.fillWidth: true
-                    placeholderText: "纯数字,如 1"
+                    placeholderText: I18n.t("batchBarcodeStartHint")
                     font.pixelSize: 13
                     inputMethodHints: Qt.ImhDigitsOnly
                     selectByMouse: true
@@ -148,7 +148,7 @@ Window {
                 }
 
                 Text {
-                    text: I18n.t("batchBarcodeEnd") || "结束号"
+                    text: I18n.t("batchBarcodeEnd")
                     font.pixelSize: 13
                     color: "#333"
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -157,7 +157,7 @@ Window {
                 TextField {
                     id: endInput
                     Layout.fillWidth: true
-                    placeholderText: "纯数字,如 5000"
+                    placeholderText: I18n.t("batchBarcodeCountHint")
                     font.pixelSize: 13
                     inputMethodHints: Qt.ImhDigitsOnly
                     selectByMouse: true
@@ -170,7 +170,7 @@ Window {
                 }
 
                 Text {
-                    text: I18n.t("batchBarcodeOutputDir") || "输出文件夹"
+                    text: I18n.t("batchBarcodeOutputDir")
                     font.pixelSize: 13
                     color: "#333"
                     Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
@@ -195,7 +195,7 @@ Window {
                     }
 
                     Button {
-                        text: I18n.t("batchBarcodeSelectDir") || "选择文件夹"
+                        text: I18n.t("batchBarcodeSelectDir")
                         Layout.preferredHeight: 32
 
                         background: Rectangle {
@@ -261,11 +261,11 @@ Window {
                             var e = parseInt(endInput.text)
                             isError = false
                             if (isNaN(s) || isNaN(e) || s <= 0 || e <= 0) {
-                                text = I18n.t("batchBarcodeEmptyHint") || "请在上方填写起始号和结束号"
+                                text = I18n.t("batchBarcodeEmptyHint")
                                 return
                             }
                             if (s > e) {
-                                text = I18n.t("batchBarcodeInvalidRange") || "起始号必须小于等于结束号"
+                                text = I18n.t("batchBarcodeInvalidRange")
                                 isError = true
                                 return
                             }
@@ -273,7 +273,7 @@ Window {
                             var p = prefixInput.text
                             var first = p + (Array(width + 1).join("0") + s).slice(-width)
                             var last = p + (Array(width + 1).join("0") + e).slice(-width)
-                            text = (I18n.t("batchBarcodeCountPreview") || "将生成 %1 张,文件名 %2 ~ %3")
+                            text = I18n.t("batchBarcodeCountPreview")
                                 .replace("%1", e - s + 1)
                                 .replace("%2", first)
                                 .replace("%3", last)
@@ -315,7 +315,7 @@ Window {
                         RowLayout {
                             Layout.fillWidth: true
                             Text {
-                                text: I18n.t("batchBarcodeProgressLabel") || "生成进度"
+                                text: I18n.t("batchBarcodeProgressLabel")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#37474f"
@@ -360,7 +360,7 @@ Window {
 
                         Button {
                             id: startButton
-                            text: I18n.t("batchBarcodeStartBtn") || "开始生成"
+                            text: I18n.t("batchBarcodeStartBtn")
                             Layout.preferredWidth: 132
                             Layout.preferredHeight: 40
                             visible: progressCard.state !== "done"
@@ -396,7 +396,7 @@ Window {
 
                         Button {
                             id: cancelButton
-                            text: I18n.t("batchBarcodeCancelBtn") || "取消"
+                            text: I18n.t("batchBarcodeCancelBtn")
                             Layout.preferredWidth: 96
                             Layout.preferredHeight: 40
                             visible: batchGen.batchRunning
@@ -462,7 +462,7 @@ Window {
                                 columnSpacing: 12
 
                                 StatTile {
-                                    title: "成功"
+                                    title: I18n.t("success")
                                     value: batchWindow.lastResult.ok
                                     accent: "#2e7d32"
                                     Layout.fillWidth: true
@@ -470,7 +470,7 @@ Window {
                                 }
 
                                 StatTile {
-                                    title: "失败"
+                                    title: I18n.t("failure")
                                     value: batchWindow.lastResult.total - batchWindow.lastResult.ok
                                     accent: "#c62828"
                                     Layout.fillWidth: true
@@ -515,7 +515,7 @@ Window {
                                 spacing: 12
 
                                 Button {
-                                    text: I18n.t("batchBarcodeRetry") || "再次生成"
+                                    text: I18n.t("batchBarcodeRetry")
                                     Layout.preferredHeight: 40
                                     Layout.preferredWidth: 132
                                     background: Rectangle {

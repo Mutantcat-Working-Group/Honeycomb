@@ -10,7 +10,7 @@ Window {
     height: 720
     minimumWidth: 680
     minimumHeight: 560
-    title: I18n.t("toolSerialPort") || "串口调试"
+    title: I18n.t("toolSerialPort")
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -28,7 +28,7 @@ Window {
             spacing: 15
 
             Text {
-                text: I18n.t("toolSerialPort") || "串口调试"
+                text: I18n.t("toolSerialPort")
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -36,7 +36,7 @@ Window {
             }
 
             Text {
-                text: I18n.t("toolSerialPortDesc") || "连接串口设备收发数据，支持HEX/文本"
+                text: I18n.t("toolSerialPortDesc")
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -63,7 +63,7 @@ Window {
                     spacing: 12
 
                     Text {
-                        text: I18n.t("serialConnSettings") || "连接参数"
+                        text: I18n.t("serialConnSettings")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -75,7 +75,7 @@ Window {
                         spacing: 10
 
                         Text {
-                            text: I18n.t("serialPort") || "串口:"
+                            text: I18n.t("serialPort")
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 50
@@ -95,7 +95,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("serialRefresh") || "刷新"
+                            text: I18n.t("serialRefresh")
                             Layout.preferredWidth: 60
                             Layout.preferredHeight: 36
                             enabled: !serial.isOpen
@@ -117,7 +117,7 @@ Window {
                         }
 
                         Text {
-                            text: I18n.t("serialBaud") || "波特率:"
+                            text: I18n.t("serialBaud")
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 60
@@ -150,7 +150,7 @@ Window {
                         spacing: 10
 
                         Text {
-                            text: I18n.t("serialDataBits") || "数据位:"
+                            text: I18n.t("serialDataBits")
                             font.pixelSize: 14
                             color: "#333333"
                         }
@@ -166,7 +166,7 @@ Window {
                         }
 
                         Text {
-                            text: I18n.t("serialStopBits") || "停止位:"
+                            text: I18n.t("serialStopBits")
                             font.pixelSize: 14
                             color: "#333333"
                         }
@@ -182,7 +182,7 @@ Window {
                         }
 
                         Text {
-                            text: I18n.t("serialParity") || "校验位:"
+                            text: I18n.t("serialParity")
                             font.pixelSize: 14
                             color: "#333333"
                         }
@@ -216,7 +216,7 @@ Window {
                         }
 
                         Button {
-                            text: serial.isOpen ? (I18n.t("serialClose") || "关闭") : (I18n.t("serialOpen") || "打开")
+                            text: serial.isOpen ? I18n.t("serialClose") : I18n.t("serialOpen")
                             Layout.preferredWidth: 88
                             Layout.minimumWidth: 88
                             Layout.preferredHeight: 36
@@ -258,7 +258,7 @@ Window {
                         spacing: 12
 
                         Text {
-                            text: I18n.t("serialReceiveArea") || "接收区:"
+                            text: I18n.t("serialReceiveArea")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -273,7 +273,7 @@ Window {
 
                         CheckBox {
                             id: timestampCheck
-                            text: I18n.t("serialTimestamp") || "时间戳"
+                            text: I18n.t("serialTimestamp")
                             checked: serial.showTimestamp
                             onToggled: serial.showTimestamp = checked
                         }
@@ -287,7 +287,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("serialClearLog") || "清空"
+                            text: I18n.t("serialClearLog")
                             Layout.preferredWidth: 60
                             Layout.preferredHeight: 28
                             background: Rectangle {
@@ -332,7 +332,7 @@ Window {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("serialNoData") || "暂无数据"
+                                text: I18n.t("serialNoData")
                                 font.pixelSize: 14
                                 color: "#999999"
                                 visible: serial.receiveLog.length === 0
@@ -366,7 +366,7 @@ Window {
                         spacing: 12
 
                         Text {
-                            text: I18n.t("serialSendArea") || "发送区:"
+                            text: I18n.t("serialSendArea")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -379,14 +379,14 @@ Window {
 
                         CheckBox {
                             id: newlineCheck
-                            text: I18n.t("serialAppendNewline") || "追加换行"
+                            text: I18n.t("serialAppendNewline")
                         }
 
                         Item { Layout.fillWidth: true }
 
                         CheckBox {
                             id: autoSendCheck
-                            text: I18n.t("serialAutoSend") || "定时发送"
+                            text: I18n.t("serialAutoSend")
                             enabled: serial.isOpen
                             onToggled: {
                                 if (checked) {
@@ -435,8 +435,8 @@ Window {
                             TextArea {
                                 id: sendInput
                                 placeholderText: hexSendCheck.checked
-                                    ? (I18n.t("serialHexHint") || "输入十六进制，如: 01 02 AB FF")
-                                    : (I18n.t("serialTextHint") || "输入要发送的文本")
+                                    ? I18n.t("serialHexHint")
+                                    : I18n.t("serialTextHint")
                                 wrapMode: TextArea.WrapAnywhere
                                 font.pixelSize: 13
                                 font.family: "Consolas, Monaco, monospace"
@@ -453,7 +453,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("serialSend") || "发送"
+                            text: I18n.t("serialSend")
                             Layout.preferredWidth: 80
                             Layout.fillHeight: true
                             enabled: serial.isOpen

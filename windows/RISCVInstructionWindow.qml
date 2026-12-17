@@ -7,7 +7,7 @@ Window {
     id: riscvWindow
     width: 1100
     height: 700
-    title: "RISC-V指令集速查"
+    title: I18n.t("riscvRefTitle")
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -360,7 +360,7 @@ Window {
                     spacing: 5
                     
                     Text {
-                        text: "指令集列表"
+                        text: I18n.t("riscvList")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -445,7 +445,7 @@ Window {
                     spacing: 15
                     
                     Text {
-                        text: "RISC-V指令集速查"
+                        text: I18n.t("riscvRefTitle")
                         font.pixelSize: 22
                         font.bold: true
                         color: "#333333"
@@ -507,7 +507,7 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "指令名称"
+                                        text: I18n.t("riscvColInstruction")
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#ffffff"
@@ -522,7 +522,7 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "格式"
+                                        text: I18n.t("riscvColFormat")
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#ffffff"
@@ -537,7 +537,7 @@ Window {
                                     
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "描述"
+                                        text: I18n.t("asmRefColDesc")
                                         font.pixelSize: 14
                                         font.bold: true
                                         color: "#ffffff"

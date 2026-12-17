@@ -210,7 +210,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("htmlOriginalText") || "原始文本"
+                            text: I18n.t("htmlOriginalText")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -219,7 +219,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: (I18n.t("charCount") || "字符数") + ": " + leftText.length
+                            text: I18n.t("charCount") + ": " + leftText.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -246,7 +246,7 @@ Window {
                                 id: leftArea
                                 text: leftText
                                 onTextChanged: leftText = text
-                                placeholderText: I18n.t("htmlOriginalPlaceholder") || "在此输入要编码的文本..."
+                                placeholderText: I18n.t("htmlOriginalPlaceholder")
                                 font.pixelSize: 14
                                 font.family: "Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -265,13 +265,13 @@ Window {
                         
                         Button {
                             id: copyLeftBtn
-                            text: I18n.t("copy") || "复制"
+                            text: I18n.t("copy")
                             Layout.preferredWidth: 80
                             height: 36
                             enabled: leftText.length > 0
                             onClicked: {
                                 copyToClipboard(leftText)
-                                text = I18n.t("copied") || "已复制"
+                                text = I18n.t("copied")
                                 copyLeftTimer.start()
                             }
                             background: Rectangle {
@@ -290,12 +290,12 @@ Window {
                             Timer {
                                 id: copyLeftTimer
                                 interval: 1500
-                                onTriggered: copyLeftBtn.text = I18n.t("copy") || "复制"
+                                onTriggered: copyLeftBtn.text = I18n.t("copy")
                             }
                         }
 
                         Button {
-                            text: I18n.t("clear") || "清空"
+                            text: I18n.t("clear")
                             Layout.preferredWidth: 80
                             height: 36
                             onClicked: leftText = ""
@@ -325,7 +325,7 @@ Window {
                     spacing: 15
                     
                     Button {
-                        text: "→\nHTML编码"
+                        text: "→\n" + I18n.t("htmlEncodedText")
                         Layout.fillWidth: true
                         height: 70
                         enabled: leftText.length > 0
@@ -344,7 +344,7 @@ Window {
                     }
                     
                     Button {
-                        text: "←\nHTML解码"
+                        text: "←\n" + I18n.t("htmlDecodedText")
                         Layout.fillWidth: true
                         height: 70
                         enabled: rightText.length > 0
@@ -373,7 +373,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("htmlEncodedText") || "HTML编码"
+                            text: I18n.t("htmlEncodedText")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -382,7 +382,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: (I18n.t("charCount") || "字符数") + ": " + rightText.length
+                            text: I18n.t("charCount") + ": " + rightText.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -409,7 +409,7 @@ Window {
                                 id: rightArea
                                 text: rightText
                                 onTextChanged: rightText = text
-                                placeholderText: I18n.t("htmlEncodedPlaceholder") || "在此输入要解码的HTML文本..."
+                                placeholderText: I18n.t("htmlEncodedPlaceholder")
                                 font.pixelSize: 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -428,13 +428,13 @@ Window {
                          
                         Button {
                             id: copyRightBtn
-                            text: I18n.t("copy") || "复制"
+                            text: I18n.t("copy")
                             Layout.preferredWidth: 80
                             height: 36
                             enabled: rightText.length > 0
                             onClicked: {
                                 copyToClipboard(rightText)
-                                text = I18n.t("copied") || "已复制"
+                                text = I18n.t("copied")
                                 copyRightTimer.start()
                             }
                             background: Rectangle {
@@ -453,12 +453,12 @@ Window {
                             Timer {
                                 id: copyRightTimer
                                 interval: 1500
-                                onTriggered: copyRightBtn.text = I18n.t("copy") || "复制"
+                                onTriggered: copyRightBtn.text = I18n.t("copy")
                             }
                         }
 
                         Button {
-                            text: I18n.t("clear") || "清空"
+                            text: I18n.t("clear")
                             Layout.preferredWidth: 80
                             height: 36
                             onClicked: rightText = ""
@@ -485,7 +485,7 @@ Window {
             // 说明文字
             Text {
                 Layout.fillWidth: true
-                text: I18n.t("htmlCharTip") || "支持HTML实体编码、数字实体编码(&#123;、&#x1A;)，用于防止XSS攻击和确保HTML正确显示"
+                text: I18n.t("htmlCharTip")
                 font.pixelSize: 11
                 color: "#999"
                 horizontalAlignment: Text.AlignHCenter

@@ -10,7 +10,7 @@ Window {
     height: 560
     minimumWidth: 680
     minimumHeight: 480
-    title: algorithm + " " + (I18n.t("fileHash") || "文件哈希")
+    title: algorithm + " " + I18n.t("fileHash")
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -88,14 +88,14 @@ Window {
                 spacing: 5
 
                 Text {
-                    text: algorithm + " " + (I18n.t("fileHash") || "文件哈希")
+                    text: algorithm + " " + I18n.t("fileHash")
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                 }
 
                 Text {
-                    text: I18n.t("fileHashDesc") || "拖入文件或输入路径后计算文件哈希"
+                    text: I18n.t("fileHashDesc")
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -112,7 +112,7 @@ Window {
                 spacing: 10
 
                 Text {
-                    text: I18n.t("filePath") || "文件路径"
+                    text: I18n.t("filePath")
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -135,8 +135,8 @@ Window {
                             anchors.fill: parent
                             anchors.margins: 1
                             placeholderText: fileDropArea.containsDrag
-                                             ? (I18n.t("fileHashDropTip") || "松开后计算文件哈希")
-                                             : (I18n.t("filePathPlaceholder") || "请输入文件完整路径，或拖入文件...")
+                                             ? I18n.t("fileHashDropTip")
+                                             : I18n.t("filePathPlaceholder")
                             font.pixelSize: 14
                             selectByMouse: true
                             onTextChanged: calculator.filePath = text
@@ -155,7 +155,7 @@ Window {
                     }
 
                     Button {
-                        text: I18n.t("calculateBtn") || "计算"
+                        text: I18n.t("calculateBtn")
                         Layout.preferredWidth: 90
                         Layout.preferredHeight: 38
                         onClicked: calculator.calculate()
@@ -175,7 +175,7 @@ Window {
                     }
 
                     Button {
-                        text: I18n.t("clearBtn") || "清空"
+                        text: I18n.t("clearBtn")
                         Layout.preferredWidth: 80
                         Layout.preferredHeight: 38
                         onClicked: {
@@ -204,7 +204,7 @@ Window {
                 Layout.fillWidth: true
 
                 CheckBox {
-                    text: I18n.t("uppercase") || "大写输出"
+                    text: I18n.t("uppercase")
                     checked: false
                     onCheckedChanged: calculator.uppercase = checked
                 }
@@ -229,7 +229,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: algorithm + " " + (I18n.t("resultLabel") || "结果") + ":"
+                            text: algorithm + " " + I18n.t("resultLabel") + ":"
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -238,7 +238,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("copyBtn") || "复制"
+                            text: I18n.t("copyBtn")
                             visible: calculator.result.length > 0
                             onClicked: copyToClipboard(calculator.result)
 
@@ -276,7 +276,7 @@ Window {
                             color: calculator.errorMessage.length > 0 ? "#c62828" : "#495057"
                             selectByMouse: true
                             wrapMode: TextArea.Wrap
-                            placeholderText: I18n.t("fileHashResultPlaceholder") || "拖入文件或点击计算后显示结果"
+                            placeholderText: I18n.t("fileHashResultPlaceholder")
                             background: null
                         }
                     }
@@ -297,7 +297,7 @@ Window {
 
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess") || "已复制到剪贴板"
+            text: I18n.t("copySuccess")
             font.pixelSize: 14
             color: "white"
         }

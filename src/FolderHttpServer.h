@@ -14,6 +14,7 @@ class FolderHttpServer : public QObject
     Q_PROPERTY(bool isRunning READ isRunning NOTIFY isRunningChanged)
     Q_PROPERTY(QString statusMessage READ statusMessage NOTIFY statusMessageChanged)
     Q_PROPERTY(int requestCount READ requestCount NOTIFY requestCountChanged)
+    Q_PROPERTY(bool allowLan READ allowLan WRITE setAllowLan NOTIFY allowLanChanged)
 
 public:
     explicit FolderHttpServer(QObject *parent = nullptr);
@@ -29,6 +30,9 @@ public:
     QString statusMessage() const;
     int requestCount() const;
 
+    bool allowLan() const;
+    void setAllowLan(bool allowLan);
+
     Q_INVOKABLE bool startServer();
     Q_INVOKABLE void stopServer();
     Q_INVOKABLE QString selectFolder();
@@ -39,6 +43,7 @@ signals:
     void isRunningChanged();
     void statusMessageChanged();
     void requestCountChanged();
+    void allowLanChanged();
     void logMessage(const QString &message);
 
 private slots:
@@ -61,6 +66,7 @@ private:
     bool m_isRunning;
     QString m_statusMessage;
     int m_requestCount;
+    bool m_allowLan;
 };
 
 #endif // FOLDERHTTPSERVER_H

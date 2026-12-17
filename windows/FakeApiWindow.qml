@@ -9,7 +9,7 @@ Window {
     id: fakeApiWindow
     width: 950
     height: 700
-    title: I18n.t("toolFakeApi") || "Fake API"
+    title: I18n.t("toolFakeApi")
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -48,10 +48,10 @@ Window {
     // 响应类型选项
     property var responseTypes: [
         {value: "json", label: "JSON"},
-        {value: "text", label: "纯文本"},
+        {value: "text", label: I18n.t("fakeApiResponseText")},
         {value: "html", label: "HTML"},
         {value: "xml", label: "XML"},
-        {value: "file", label: "文件"}
+        {value: "file", label: I18n.t("fakeApiResponseFile")}
     ]
     
     // 加载路由到编辑器
@@ -127,7 +127,7 @@ Window {
     // 文件选择对话框
     FileDialog {
         id: fileDialog
-        title: "选择响应文件"
+        title: I18n.t("fakeApiSelectResponseFile")
         onAccepted: {
             responseBodyInput.text = selectedFile.toString().replace("file:///", "")
         }
@@ -157,7 +157,7 @@ Window {
                     spacing: 15
                     
                     Text {
-                        text: I18n.t("portNumber") || "端口号:"
+                        text: I18n.t("portNumber")
                         font.pixelSize: 13
                         font.bold: true
                         color: "#333"
@@ -286,10 +286,21 @@ Window {
                             width: 1
                             color: "#e0e0e0"
                         }
+
+                        CheckBox {
+                            id: allowLanBox
+                            text: I18n.t("allowLan")
+                            font.pixelSize: 12
+                            checked: fakeServer.allowLan
+                            enabled: !fakeServer.isRunning
+                            onToggled: fakeServer.allowLan = checked
+                            ToolTip.visible: hovered
+                            ToolTip.text: I18n.t("allowLanMockHint")
+                        }
                     }
                     
                     Button {
-                        text: fakeServer.isRunning ? (I18n.t("stopServer") || "停止服务") : (I18n.t("startServer") || "启动服务")
+                        text: fakeServer.isRunning ? I18n.t("stopServer") : I18n.t("startServer")
                         Layout.preferredWidth: 100
                         Layout.preferredHeight: 32
                         
@@ -346,7 +357,7 @@ Window {
                             }
                             
                             Text {
-                                text: fakeServer.statusMessage || (I18n.t("serverStopped") || "服务未启动")
+                                text: fakeServer.statusMessage || I18n.t("serverStopped")
                                 font.pixelSize: 12
                                 color: fakeServer.isRunning ? "#2e7d32" : "#666"
                                 elide: Text.ElideRight
@@ -355,7 +366,7 @@ Window {
                             
                             Text {
                                 visible: fakeServer.isRunning
-                                text: (I18n.t("requestCount") || "请求:") + " " + fakeServer.requestCount
+                                text: I18n.t("requestCount") + " " + fakeServer.requestCount
                                 font.pixelSize: 11
                                 color: "#666"
                             }
@@ -389,7 +400,7 @@ Window {
                             Layout.fillWidth: true
                             
                             Text {
-                                text: I18n.t("routeList") || "路由列表"
+                                text: I18n.t("routeList")
                                 font.pixelSize: 14
                                 font.bold: true
                                 color: "#333"
@@ -417,7 +428,7 @@ Window {
                                     cursorShape: Qt.PointingHandCursor
                                     
                                     ToolTip.visible: containsMouse
-                                    ToolTip.text: I18n.t("importConfig") || "导入配置"
+                                    ToolTip.text: I18n.t("importConfig")
                                     ToolTip.delay: 500
                                     
                                     onClicked: {
@@ -451,7 +462,7 @@ Window {
                                     cursorShape: Qt.PointingHandCursor
                                     
                                     ToolTip.visible: containsMouse
-                                    ToolTip.text: I18n.t("exportConfig") || "导出配置"
+                                    ToolTip.text: I18n.t("exportConfig")
                                     ToolTip.delay: 500
                                     
                                     onClicked: {
@@ -469,7 +480,7 @@ Window {
                             }
                             
                             Text {
-                                text: fakeServer.routes.length + " 个"
+                                text: fakeServer.routes.length + " " + I18n.t("unitCount")
                                 font.pixelSize: 11
                                 color: "#888"
                                 Layout.leftMargin: 4
@@ -480,7 +491,7 @@ Window {
                         Button {
                             Layout.fillWidth: true
                             Layout.preferredHeight: 32
-                            text: I18n.t("addRoute") || "+ 添加路由"
+                            text: I18n.t("addRoute")
                             
                             background: Rectangle {
                                 color: parent.hovered ? "#e3f2fd" : "#f5f5f5"
@@ -629,7 +640,7 @@ Window {
                             Text {
                                 visible: fakeServer.routes.length === 0
                                 anchors.centerIn: parent
-                                text: I18n.t("noRoutes") || "暂无路由\n点击上方按钮添加"
+                                text: I18n.t("noRoutes")
                                 font.pixelSize: 13
                                 color: "#999"
                                 horizontalAlignment: Text.AlignHCenter
@@ -659,7 +670,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("routePath") || "路由路径:"
+                                text: I18n.t("routePath")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#333"
@@ -689,7 +700,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("httpMethods") || "请求方法:"
+                                text: I18n.t("httpMethods")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#333"
@@ -750,7 +761,7 @@ Window {
                                 spacing: 10
                                 
                                 Text {
-                                    text: I18n.t("statusCode") || "状态码:"
+                                    text: I18n.t("statusCode")
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: "#333"
@@ -869,7 +880,7 @@ Window {
                                 spacing: 10
                                 
                                 Text {
-                                    text: I18n.t("responseDelay") || "延迟(ms):"
+                                    text: I18n.t("responseDelay")
                                     font.pixelSize: 13
                                     font.bold: true
                                     color: "#333"
@@ -1003,7 +1014,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("responseType") || "响应类型:"
+                                text: I18n.t("responseType")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#333"
@@ -1034,7 +1045,7 @@ Window {
                             TextField {
                                 id: contentTypeInput
                                 Layout.fillWidth: true
-                                placeholderText: "自动 (留空使用默认)"
+                                placeholderText: I18n.t("fakeApiContentTypeHint")
                                 font.pixelSize: 12
                                 
                                 background: Rectangle {
@@ -1054,7 +1065,7 @@ Window {
                             spacing: 10
                             
                             Text {
-                                text: I18n.t("responseBody") || "响应内容:"
+                                text: I18n.t("fakeApiResponseBody")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#333"
@@ -1069,7 +1080,7 @@ Window {
                                 // 文件选择按钮（仅文件类型显示）
                                 Button {
                                     visible: responseTypeCombo.currentIndex === 4 // file
-                                    text: I18n.t("selectFile") || "选择文件..."
+                                    text: I18n.t("selectFile")
                                     Layout.preferredHeight: 28
                                     
                                     background: Rectangle {
@@ -1092,7 +1103,7 @@ Window {
                                 
                                 Text {
                                     visible: responseTypeCombo.currentIndex === 4
-                                    text: I18n.t("filePathTip") || "输入文件的完整路径"
+                                    text: I18n.t("filePathTip")
                                     font.pixelSize: 11
                                     color: "#888"
                                 }
@@ -1135,7 +1146,7 @@ Window {
                     Text {
                         visible: fakeServer.selectedIndex < 0
                         anchors.centerIn: parent
-                        text: I18n.t("selectRouteToEdit") || "请从左侧选择或添加一个路由进行编辑"
+                        text: I18n.t("selectRouteToEdit")
                         font.pixelSize: 14
                         color: "#999"
                     }
@@ -1158,7 +1169,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("serverLog") || "请求日志"
+                            text: I18n.t("serverLog")
                             font.pixelSize: 12
                             font.bold: true
                             color: "#888"
@@ -1167,7 +1178,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: I18n.t("clearLog") || "清空"
+                            text: I18n.t("clearLog")
                             font.pixelSize: 11
                             color: "#888"
                             
@@ -1211,7 +1222,7 @@ Window {
                         Text {
                             visible: logModel.count === 0
                             anchors.centerIn: parent
-                            text: I18n.t("noLogs") || "暂无日志"
+                            text: I18n.t("noLogs")
                             font.pixelSize: 11
                             color: "#666"
                         }
@@ -1240,7 +1251,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("importSuccess") || "导入成功"
+            text: I18n.t("importSuccess")
             font.pixelSize: 13
             color: "white"
         }
@@ -1272,7 +1283,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("exportSuccess") || "导出成功"
+            text: I18n.t("exportSuccess")
             font.pixelSize: 13
             color: "white"
         }

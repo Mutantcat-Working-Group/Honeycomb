@@ -115,7 +115,7 @@ Window {
                     spacing: 5
                     
                     Text {
-                        text: I18n.t("winEncryptAlgorithm") || "哈希算法"
+                        text: I18n.t("winEncryptAlgorithm")
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -169,7 +169,7 @@ Window {
                 spacing: 10
                 
                 Text {
-                    text: I18n.t("winEncryptFilePath") || "文件路径"
+                    text: I18n.t("winEncryptFilePath")
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -195,8 +195,8 @@ Window {
                             anchors.topMargin: 1
                             anchors.bottomMargin: 1
                             placeholderText: fileDropArea.containsDrag
-                                             ? (I18n.t("winEncryptDropTip") || "松开后填入文件路径")
-                                             : (I18n.t("winEncryptFilePlaceholder") || "请输入文件完整路径...")
+                                             ? I18n.t("winEncryptDropTip")
+                                             : I18n.t("winEncryptFilePlaceholder")
                             text: filePath
                             onTextChanged: filePath = text
 
@@ -279,7 +279,7 @@ Window {
                         }
                         
                         Text {
-                            text: I18n.t("winEncryptPowerShell") || "PowerShell 命令"
+                            text: I18n.t("winEncryptPowerShell")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -408,7 +408,7 @@ Window {
                         }
                         
                         Text {
-                            text: I18n.t("winEncryptCmd") || "CMD 命令"
+                            text: I18n.t("winEncryptCmd")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -473,7 +473,7 @@ Window {
             // 说明文字
             Text {
                 Layout.fillWidth: true
-                text: I18n.t("winEncryptTip") || "提示：PowerShell支持所有算法，CMD在某些Windows版本中可能不支持SHA384和SHA512"
+                text: I18n.t("winEncryptTip")
                 font.pixelSize: 11
                 color: "#999"
                 horizontalAlignment: Text.AlignHCenter
@@ -495,7 +495,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess") || "已复制到剪贴板"
+            text: I18n.t("copySuccess")
             font.pixelSize: 14
             color: "white"
         }

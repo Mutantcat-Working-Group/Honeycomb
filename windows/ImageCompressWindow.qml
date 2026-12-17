@@ -10,22 +10,22 @@ Window {
     height: 680
     minimumWidth: 760
     minimumHeight: 560
-    title: I18n.t("toolImageCompress") || "图片压缩"
+    title: I18n.t("toolImageCompress")
     flags: Qt.Window
     modality: Qt.NonModal
 
     property var formatOptions: ["jpeg", "png", "bmp"]
     property var qualityOptions: [
-        { label: I18n.t("imageQualityTiny") || "极限压缩", quality: 25 },
-        { label: I18n.t("imageQualityLow") || "低质量", quality: 40 },
-        { label: I18n.t("imageQualityMedium") || "中等质量", quality: 55 },
-        { label: I18n.t("imageQualityBalanced") || "均衡", quality: 70 },
-        { label: I18n.t("imageQualityHigh") || "高质量", quality: 82 },
-        { label: I18n.t("imageQualityVeryHigh") || "超高质量", quality: 92 },
-        { label: I18n.t("imageQualityOriginal") || "接近原图", quality: 100 }
+        { label: I18n.t("imageQualityTiny"), quality: 25 },
+        { label: I18n.t("imageQualityLow"), quality: 40 },
+        { label: I18n.t("imageQualityMedium"), quality: 55 },
+        { label: I18n.t("imageQualityBalanced"), quality: 70 },
+        { label: I18n.t("imageQualityHigh"), quality: 82 },
+        { label: I18n.t("imageQualityVeryHigh"), quality: 92 },
+        { label: I18n.t("imageQualityOriginal"), quality: 100 }
     ]
     property var sizeOptions: [
-        { label: I18n.t("imageSizeOriginal") || "保持原尺寸", width: 0, height: 0 },
+        { label: I18n.t("imageSizeOriginal"), width: 0, height: 0 },
         { label: "3840px", width: 3840, height: 3840 },
         { label: "2560px", width: 2560, height: 2560 },
         { label: "1920px", width: 1920, height: 1920 },
@@ -135,14 +135,14 @@ Window {
                 spacing: 5
 
                 Text {
-                    text: I18n.t("toolImageCompress") || "图片压缩"
+                    text: I18n.t("toolImageCompress")
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                 }
 
                 Text {
-                    text: I18n.t("toolImageCompressDesc") || "支持多格式图片压缩与尺寸限制"
+                    text: I18n.t("toolImageCompressDesc")
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -171,8 +171,8 @@ Window {
                         anchors.fill: parent
                         anchors.margins: 1
                         placeholderText: imageDropArea.containsDrag
-                                         ? (I18n.t("imageCompressDropTip") || "松开后填入图片路径")
-                                         : (I18n.t("imagePathPlaceholder") || "请输入图片完整路径，或拖入图片...")
+                                         ? I18n.t("imageCompressDropTip")
+                                         : I18n.t("imagePathPlaceholder")
                         font.pixelSize: 14
                         selectByMouse: true
                         onTextChanged: fileTool.filePath = text
@@ -191,7 +191,7 @@ Window {
                 }
 
                 Button {
-                    text: I18n.t("generateBtn") || "生成"
+                    text: I18n.t("generateBtn")
                     Layout.preferredWidth: 90
                     Layout.preferredHeight: 38
                     onClicked: refreshOutputPath()
@@ -230,7 +230,7 @@ Window {
                         ColumnLayout {
                             Layout.preferredWidth: 140
                             spacing: 6
-                            Text { text: I18n.t("imageOutputFormat") || "输出格式"; font.pixelSize: 13; color: "#666" }
+                            Text { text: I18n.t("imageOutputFormat"); font.pixelSize: 13; color: "#666" }
                             ComboBox {
                                 id: formatBox
                                 Layout.fillWidth: true
@@ -243,7 +243,7 @@ Window {
                         ColumnLayout {
                             Layout.preferredWidth: 170
                             spacing: 6
-                            Text { text: I18n.t("imageQualityLevel") || "压缩档位"; font.pixelSize: 13; color: "#666" }
+                            Text { text: I18n.t("imageQualityLevel"); font.pixelSize: 13; color: "#666" }
                             ComboBox {
                                 id: qualityBox
                                 Layout.fillWidth: true
@@ -255,7 +255,7 @@ Window {
                         ColumnLayout {
                             Layout.preferredWidth: 150
                             spacing: 6
-                            Text { text: I18n.t("imageMaxSize") || "最大边长"; font.pixelSize: 13; color: "#666" }
+                            Text { text: I18n.t("imageMaxSize"); font.pixelSize: 13; color: "#666" }
                             ComboBox {
                                 id: sizeBox
                                 Layout.fillWidth: true
@@ -267,7 +267,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("compressBtn") || "压缩"
+                            text: I18n.t("compressBtn")
                             Layout.preferredWidth: 100
                             Layout.preferredHeight: 38
                             Layout.alignment: Qt.AlignBottom
@@ -293,7 +293,7 @@ Window {
                         spacing: 6
 
                         Text {
-                            text: I18n.t("imageOutputPath") || "输出路径"
+                            text: I18n.t("imageOutputPath")
                             font.pixelSize: 13
                             color: "#666"
                         }
@@ -310,7 +310,7 @@ Window {
                                 id: outputPathInput
                                 anchors.fill: parent
                                 anchors.margins: 1
-                                placeholderText: I18n.t("imageOutputPathPlaceholder") || "留空时自动生成"
+                                placeholderText: I18n.t("imageOutputPathPlaceholder")
                                 font.pixelSize: 13
                                 selectByMouse: true
                                 background: null
@@ -346,7 +346,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("imageCompressResult") || "压缩结果"
+                            text: I18n.t("imageCompressResult")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -355,7 +355,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("copyPath") || "复制路径"
+                            text: I18n.t("copyPath")
                             enabled: fileTool.imageOutputPath.length > 0
                             onClicked: copyToClipboard(fileTool.imageOutputPath)
 
@@ -390,8 +390,8 @@ Window {
 
                             Text {
                                 text: fileTool.imageOutputPath.length > 0
-                                      ? (I18n.t("imageOutputPath") || "输出路径") + ": " + fileTool.imageOutputPath
-                                      : (I18n.t("imageCompressResultPlaceholder") || "压缩后显示输出文件和体积变化")
+                                      ? I18n.t("imageOutputPath") + ": " + fileTool.imageOutputPath
+                                      : I18n.t("imageCompressResultPlaceholder")
                                 Layout.fillWidth: true
                                 font.pixelSize: 13
                                 color: fileTool.imageOutputPath.length > 0 ? "#333" : "#888"
@@ -400,8 +400,8 @@ Window {
 
                             Text {
                                 text: fileTool.imageOutputPath.length > 0
-                                      ? (I18n.t("imageOriginalSize") || "原始大小") + ": " + fileTool.formatFileSize(fileTool.originalSize)
-                                        + "    " + (I18n.t("imageCompressedSize") || "压缩后") + ": " + fileTool.formatFileSize(fileTool.compressedSize)
+                                      ? I18n.t("imageOriginalSize") + ": " + fileTool.formatFileSize(fileTool.originalSize)
+                                        + "    " + I18n.t("imageCompressedSize") + ": " + fileTool.formatFileSize(fileTool.compressedSize)
                                       : ""
                                 Layout.fillWidth: true
                                 font.pixelSize: 13
@@ -410,7 +410,7 @@ Window {
 
                             Text {
                                 text: fileTool.imageOutputPath.length > 0 && fileTool.originalSize > 0
-                                      ? (I18n.t("imageSaved") || "节省") + ": " + Math.max(0, Math.round((1 - fileTool.compressedSize / fileTool.originalSize) * 100)) + "%"
+                                      ? I18n.t("imageSaved") + ": " + Math.max(0, Math.round((1 - fileTool.compressedSize / fileTool.originalSize) * 100)) + "%"
                                       : ""
                                 Layout.fillWidth: true
                                 font.pixelSize: 18
@@ -420,7 +420,7 @@ Window {
 
                             Text {
                                 Layout.fillWidth: true
-                                text: (I18n.t("imageFormatTip") || "读取格式") + ": " + fileTool.supportedReadImageFormats().join(", ")
+                                text: I18n.t("imageFormatTip") + ": " + fileTool.supportedReadImageFormats().join(", ")
                                 font.pixelSize: 12
                                 color: "#888"
                                 wrapMode: Text.WordWrap
@@ -444,7 +444,7 @@ Window {
 
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess") || "已复制到剪贴板"
+            text: I18n.t("copySuccess")
             font.pixelSize: 13
             color: "white"
         }

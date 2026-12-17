@@ -168,7 +168,7 @@ Window {
                             spacing: 4
                             
                             Text {
-                                text: I18n.t("currentTime") || "当前时间"
+                                text: I18n.t("currentTime")
                                 font.pixelSize: 13
                                 color: "#d9ffffff"
                             }
@@ -183,7 +183,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("useCurrentTime") || "使用当前时间"
+                            text: I18n.t("useCurrentTime")
                             height: 36
                             onClicked: {
                                 selectedTimestamp = currentTimestamp
@@ -223,70 +223,70 @@ Window {
                     
                     // 时间戳格式列表
                     TimestampItem {
-                        label: I18n.t("timestampMs") || "毫秒时间戳"
+                        label: I18n.t("timestampMs")
                         value: Math.floor(selectedTimestamp).toString()
                         format: "ms"
                         desc: "1733820123456"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampSec") || "秒时间戳"
+                        label: I18n.t("timestampSec")
                         value: Math.floor(selectedTimestamp / 1000).toString()
                         format: "sec"
                         desc: "1733820123"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampISO") || "ISO 8601"
+                        label: I18n.t("timestampISO")
                         value: formatDateTime(selectedTimestamp, "iso")
                         format: "iso"
                         desc: "2024-12-10T12:00:00.000Z"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampUTC") || "UTC 时间"
+                        label: I18n.t("timestampUTC")
                         value: formatDateTime(selectedTimestamp, "utc")
                         format: "utc"
                         desc: "Mon, 10 Dec 2024 12:00:00 GMT"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampLocal") || "本地时间"
+                        label: I18n.t("timestampLocal")
                         value: formatDateTime(selectedTimestamp, "local")
                         format: "local"
                         desc: "2024-12-10 20:00:00"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampDate") || "日期"
+                        label: I18n.t("timestampDate")
                         value: formatDateTime(selectedTimestamp, "date")
                         format: "date"
                         desc: "2024-12-10"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampTime") || "时间"
+                        label: I18n.t("timestampTime")
                         value: formatDateTime(selectedTimestamp, "time")
                         format: "time"
                         desc: "20:00:00"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampFull") || "完整时间（含毫秒）"
+                        label: I18n.t("timestampFull")
                         value: formatDateTime(selectedTimestamp, "full")
                         format: "full"
                         desc: "2024-12-10 20:00:00.123"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampCompact") || "紧凑格式"
+                        label: I18n.t("timestampCompact")
                         value: formatDateTime(selectedTimestamp, "compact")
                         format: "compact"
                         desc: "20241210200000"
                     }
                     
                     TimestampItem {
-                        label: I18n.t("timestampChinese") || "中文格式"
+                        label: I18n.t("timestampChinese")
                         value: formatDateTime(selectedTimestamp, "chinese")
                         format: "chinese"
                         desc: "2024年12月10日 20时00分00秒"
@@ -358,7 +358,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("sync") || "同步"
+                    text: I18n.t("sync")
                     width: 60
                     height: 32
                     onClicked: {
@@ -378,12 +378,12 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("copy") || "复制"
+                    text: I18n.t("copy")
                     width: 60
                     height: 32
                     onClicked: {
                         copyToClipboard(value)
-                        text = I18n.t("copied") || "已复制"
+                        text = I18n.t("copied")
                         copyResetTimer.start()
                     }
                     background: Rectangle {
@@ -403,7 +403,7 @@ Window {
                     Timer {
                         id: copyResetTimer
                         interval: 1500
-                        onTriggered: parent.text = I18n.t("copy") || "复制"
+                        onTriggered: parent.text = I18n.t("copy")
                     }
                 }
             }

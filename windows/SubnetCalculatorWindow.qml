@@ -8,7 +8,7 @@ Window {
     id: subnetCalculatorWindow
     width: 700
     height: 670
-    title: I18n.t("toolSubnetCalculator") || "子网掩码计算器"
+    title: I18n.t("toolSubnetCalculator")
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -26,7 +26,7 @@ Window {
             spacing: 15
             
             Text {
-                text: I18n.t("toolSubnetCalculator") || "子网掩码计算器"
+                text: I18n.t("toolSubnetCalculator")
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -34,7 +34,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolSubnetCalculatorDesc") || "计算IP地址的网络信息和主机范围"
+                text: I18n.t("toolSubnetCalculatorDesc")
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -60,7 +60,7 @@ Window {
                     spacing: 15
                     
                     Text {
-                        text: I18n.t("inputSettings") || "输入设置"
+                        text: I18n.t("inputSettings")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -70,7 +70,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: "IP地址:"
+                            text: I18n.t("subnetIp")
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 90
@@ -80,7 +80,7 @@ Window {
                             id: ipInput
                             Layout.fillWidth: true
                             text: "192.168.1.100"
-                            placeholderText: "例如: 192.168.1.100"
+                            placeholderText: I18n.t("subnetIpHint")
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -104,7 +104,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: "子网掩码:"
+                            text: I18n.t("subnetMask")
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 90
@@ -114,7 +114,7 @@ Window {
                             id: maskInput
                             Layout.fillWidth: true
                             text: "255.255.255.0"
-                            placeholderText: "例如: 255.255.255.0"
+                            placeholderText: I18n.t("subnetMaskHint")
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -167,7 +167,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("calculateBtn") || "计算"
+                            text: I18n.t("calculateBtn")
                             Layout.preferredWidth: 100
                             Layout.preferredHeight: 36
                             
@@ -191,7 +191,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("clearBtn") || "清空"
+                            text: I18n.t("clearBtn")
                             Layout.preferredWidth: 100
                             Layout.preferredHeight: 36
                             
@@ -234,7 +234,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("calculationResult") || "计算结果"
+                        text: I18n.t("calculationResult")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -263,7 +263,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("clickCalculateToStart") || "点击「计算」按钮开始"
+                                text: I18n.t("clickCalculateToStart")
                                 font.pixelSize: 14
                                 color: "#999999"
                                 visible: calculator.result.length === 0

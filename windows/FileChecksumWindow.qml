@@ -10,7 +10,7 @@ Window {
     height: 680
     minimumWidth: 760
     minimumHeight: 560
-    title: I18n.t("toolFileChecksum") || "文件校验"
+    title: I18n.t("toolFileChecksum")
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -83,14 +83,14 @@ Window {
                 spacing: 5
 
                 Text {
-                    text: I18n.t("toolFileChecksum") || "文件校验"
+                    text: I18n.t("toolFileChecksum")
                     font.pixelSize: 22
                     font.bold: true
                     color: "#333"
                 }
 
                 Text {
-                    text: I18n.t("toolFileChecksumDesc") || "拖入文件一次计算多种哈希并支持比对"
+                    text: I18n.t("toolFileChecksumDesc")
                     font.pixelSize: 13
                     color: "#666"
                 }
@@ -107,7 +107,7 @@ Window {
                 spacing: 10
 
                 Text {
-                    text: I18n.t("filePath") || "文件路径"
+                    text: I18n.t("filePath")
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -130,8 +130,8 @@ Window {
                             anchors.fill: parent
                             anchors.margins: 1
                             placeholderText: checksumDropArea.containsDrag
-                                             ? (I18n.t("fileChecksumDropTip") || "松开后计算所有哈希")
-                                             : (I18n.t("filePathPlaceholder") || "请输入文件完整路径，或拖入文件...")
+                                             ? I18n.t("fileChecksumDropTip")
+                                             : I18n.t("filePathPlaceholder")
                             font.pixelSize: 14
                             selectByMouse: true
                             onTextChanged: fileTool.filePath = text
@@ -150,7 +150,7 @@ Window {
                     }
 
                     Button {
-                        text: I18n.t("calculateBtn") || "计算"
+                        text: I18n.t("calculateBtn")
                         Layout.preferredWidth: 90
                         Layout.preferredHeight: 38
                         onClicked: fileTool.calculateAllHashes()
@@ -170,7 +170,7 @@ Window {
                     }
 
                     Button {
-                        text: I18n.t("clearBtn") || "清空"
+                        text: I18n.t("clearBtn")
                         Layout.preferredWidth: 80
                         Layout.preferredHeight: 38
                         onClicked: {
@@ -222,7 +222,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("fileChecksumResult") || "校验结果"
+                            text: I18n.t("fileChecksumResult")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -231,7 +231,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("copyAll") || "复制全部"
+                            text: I18n.t("copyAll")
                             enabled: fileTool.md5.length > 0
                             onClicked: copyAllHashes()
 
@@ -284,7 +284,7 @@ Window {
 
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess") || "已复制到剪贴板"
+            text: I18n.t("copySuccess")
             font.pixelSize: 13
             color: "white"
         }
@@ -338,7 +338,7 @@ Window {
                 color: "#495057"
                 selectByMouse: true
                 wrapMode: TextArea.NoWrap
-                placeholderText: I18n.t("fileChecksumPending") || "等待计算"
+                placeholderText: I18n.t("fileChecksumPending")
                 background: null
             }
 
@@ -353,7 +353,7 @@ Window {
                     id: compareInput
                     Layout.fillWidth: true
                     Layout.preferredHeight: 30
-                    placeholderText: I18n.t("fileChecksumComparePlaceholder") || "粘贴用于比对的值"
+                    placeholderText: I18n.t("fileChecksumComparePlaceholder")
                     font.pixelSize: 12
                     selectByMouse: true
                 }
@@ -361,17 +361,17 @@ Window {
                 Text {
                     Layout.fillWidth: true
                     text: compareInput.text.trim().length === 0
-                          ? (I18n.t("fileChecksumCompareTip") || "输入后自动比对")
+                          ? I18n.t("fileChecksumCompareTip")
                           : (compareInput.text.trim().toLowerCase() === hashRow.hashValue.toLowerCase()
-                             ? (I18n.t("fileChecksumMatch") || "匹配")
-                             : (I18n.t("fileChecksumMismatch") || "不匹配"))
+                             ? I18n.t("fileChecksumMatch")
+                             : I18n.t("fileChecksumMismatch"))
                     font.pixelSize: 12
                     color: compareInput.text.trim().length === 0 ? "#888" : (compareInput.text.trim().toLowerCase() === hashRow.hashValue.toLowerCase() ? "#2e7d32" : "#c62828")
                 }
             }
 
             Button {
-                text: I18n.t("copyBtn") || "复制"
+                text: I18n.t("copyBtn")
                 enabled: hashRow.hashValue.length > 0
                 Layout.preferredWidth: 70
                 Layout.preferredHeight: 32

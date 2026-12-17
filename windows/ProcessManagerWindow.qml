@@ -10,7 +10,7 @@ Window {
     height: 700
     minimumWidth: 820
     minimumHeight: 560
-    title: I18n.t("toolProcessManager") || "进程管理"
+    title: I18n.t("toolProcessManager")
     flags: Qt.Window
     modality: Qt.NonModal
 
@@ -59,8 +59,8 @@ Window {
                 Column {
                     Layout.fillWidth: true
                     spacing: 5
-                    Text { text: I18n.t("toolProcessManager") || "进程管理"; font.pixelSize: 22; font.bold: true; color: "#333" }
-                    Text { text: I18n.t("toolProcessManagerDesc") || "查看运行进程并结束指定进程"; font.pixelSize: 13; color: "#666" }
+                    Text { text: I18n.t("toolProcessManager"); font.pixelSize: 22; font.bold: true; color: "#333" }
+                    Text { text: I18n.t("toolProcessManagerDesc"); font.pixelSize: 13; color: "#666" }
                 }
                 Text { text: processTool.platformName(); font.pixelSize: 13; color: "#888" }
             }
@@ -70,7 +70,7 @@ Window {
                 TextField {
                     id: searchInput
                     Layout.fillWidth: true
-                    placeholderText: I18n.t("processSearchPlaceholder") || "按PID、进程名、用户过滤..."
+                    placeholderText: I18n.t("processSearchPlaceholder")
                     selectByMouse: true
                     onTextChanged: {
                         filterText = text
@@ -78,7 +78,7 @@ Window {
                     }
                 }
                 Button {
-                    text: I18n.t("refreshBtn") || "刷新"
+                    text: I18n.t("refreshBtn")
                     Layout.preferredWidth: 86
                     Layout.preferredHeight: 36
                     onClicked: processTool.refreshProcesses()
@@ -111,11 +111,11 @@ Window {
                             anchors.rightMargin: 12
                             spacing: 12
                             Text { text: "PID"; Layout.preferredWidth: 80; color: "white"; font.bold: true }
-                            Text { text: I18n.t("processName") || "进程名"; Layout.fillWidth: true; color: "white"; font.bold: true }
-                            Text { text: I18n.t("processUser") || "用户"; Layout.preferredWidth: 120; color: "white"; font.bold: true }
+                            Text { text: I18n.t("processName"); Layout.fillWidth: true; color: "white"; font.bold: true }
+                            Text { text: I18n.t("processUser"); Layout.preferredWidth: 120; color: "white"; font.bold: true }
                             Text { text: "CPU"; Layout.preferredWidth: 60; color: "white"; font.bold: true }
                             Text { text: "MEM"; Layout.preferredWidth: 70; color: "white"; font.bold: true }
-                            Text { text: I18n.t("operation") || "操作"; Layout.preferredWidth: 100; color: "white"; font.bold: true; horizontalAlignment: Text.AlignHCenter }
+                            Text { text: I18n.t("operation"); Layout.preferredWidth: 100; color: "white"; font.bold: true; horizontalAlignment: Text.AlignHCenter }
                         }
                     }
 
@@ -146,7 +146,7 @@ Window {
                                 Text { text: modelData.cpu; Layout.preferredWidth: 60; color: "#666" }
                                 Text { text: modelData.memory; Layout.preferredWidth: 70; color: "#666" }
                                 Button {
-                                    text: I18n.t("killProcess") || "结束"
+                                    text: I18n.t("killProcess")
                                     Layout.preferredWidth: 88
                                     Layout.preferredHeight: 30
                                     onClicked: processTool.killProcess(modelData.pid)

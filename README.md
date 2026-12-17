@@ -174,7 +174,7 @@ sha256sum --ignore-missing -c checksums.txt
 
 ### 六、从源码构建
 
-依赖：Qt 6.8（模块 Quick、QuickControls2、Widgets、WebSockets、Multimedia、Network、SerialPort、WebEngineQuick、WebChannel、DBus）、CMake ≥ 3.16、Conan 2，以及 Qt WebEngine 所需的系统库。
+依赖：Qt 6.8（模块 Quick、QuickControls2、Widgets、WebSockets、Multimedia、Network、SerialPort、WebEngineQuick、WebChannel、DBus）、CMake ≥ 3.16、Conan 2，以及 Qt WebEngine 所需的系统库。C++ 依赖（yaml-cpp、jsoncpp、paho-mqtt-cpp、zxing-cpp）由 Conan 解析。注意 Qt 目前没有为 Windows on ARM64 提供 WebEngine，因此该平台的构建会失败。
 
 Linux 以 Debian/Ubuntu 为例：
 
@@ -200,6 +200,10 @@ ctest --test-dir build --output-on-failure
 其中 `ReleaseMetadataTest` 与 `ReleaseAssetNameTest` 会校验版本号在 CMake、NSIS 脚本、i18n 与「关于」页之间保持一致，并检查发布产物命名不会踩到 GitHub 剥除非 ASCII 字符的问题。
 
 版本号唯一事实来源是 `CMakeLists.txt` 中的 `project(... VERSION ...)`，安装脚本、i18n 与「关于」页均由其派生，升级只改这一处（Windows 的 `sdk/NSIS/Honeycomb.nsi` 中另有一份默认值，发布流水线以 CMake 的版本为准传入）。
+
+界面文案必须走 `i18n/*.js`：`ctest` 里的 `I18nCoverageTest` 会扫描 QML 中 `text` / `title` / `placeholderText` / `label` 属性的硬编码中文（包括单行 `Text { text: "…" }` 与 `{ label: "…" }` 这类数据表）并让构建失败，同时禁止用 `qsTr()` 包中文字面量——项目没有加载 QTranslator，qsTr 不会翻译，只会原样返回中文；有意不翻译的自称（如语言名）可在行尾写 `i18n-ignore` 显式豁免。语言选择通过 `QSettings` 持久化（`org.mutantcat` / `Honeycomb`）。
+
+主界面的工具卡片（`Main.qml` 的 `getToolsData()`）与窗口路由（`windowComponents`）是两份平行数据，`ctest` 里的 `ToolRouteTest` 会校验二者一一对应、路由 id 为 ASCII 标识符且指向的 `windows/*.qml` 真实存在，避免卡片打错字后点了没反应。
 
 ### 七、版本与发布
 

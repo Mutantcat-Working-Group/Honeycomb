@@ -9,14 +9,14 @@ Window {
     height: 540
     minimumWidth: 680
     minimumHeight: 480
-    title: I18n.t("toolPermissionMatrix") || "权限矩阵"
+    title: I18n.t("toolPermissionMatrix")
     flags: Qt.Window
     modality: Qt.NonModal
 
     property var subjects: [
-        { key: "owner", title: "Owner", subtitle: "文件所有者" },
-        { key: "group", title: "Group", subtitle: "所属用户组" },
-        { key: "others", title: "Others", subtitle: "其他用户" }
+        { key: "owner", title: "Owner", subtitle: I18n.t("permSubjectOwnerDesc") },
+        { key: "group", title: "Group", subtitle: I18n.t("permSubjectGroupDesc") },
+        { key: "others", title: "Others", subtitle: I18n.t("permSubjectOthersDesc") }
     ]
     property var operations: [
         { key: "read", title: "Read", symbol: "r", value: 4 },
@@ -115,7 +115,7 @@ Window {
                     spacing: 6
 
                     Text {
-                        text: I18n.t("toolPermissionMatrix") || "权限矩阵"
+                        text: I18n.t("toolPermissionMatrix")
                         font.pixelSize: 24
                         font.bold: true
                         color: "#202124"
@@ -130,7 +130,7 @@ Window {
 
                 Button {
                     id: copyButton
-                    text: I18n.t("copy") || "复制"
+                    text: I18n.t("copy")
                     width: 104
                     height: 38
                     anchors.right: parent.right
@@ -182,7 +182,7 @@ Window {
                         }
 
                         Text {
-                            text: "数字权限"
+                            text: I18n.t("permNumeric")
                             font.pixelSize: 12
                             color: "#667085"
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -223,7 +223,7 @@ Window {
                         }
 
                         Text {
-                            text: "符号权限"
+                            text: I18n.t("permSymbolic")
                             font.pixelSize: 12
                             color: "#667085"
                             anchors.horizontalCenter: parent.horizontalCenter
@@ -265,7 +265,7 @@ Window {
                             spacing: 10
 
                             Text {
-                                text: "角色 / 权限"
+                                text: I18n.t("permRolePerm")
                                 Layout.preferredWidth: 150
                                 font.pixelSize: 14
                                 font.bold: true
@@ -286,7 +286,7 @@ Window {
                             }
 
                             Text {
-                                text: "值"
+                                text: I18n.t("permValue")
                                 Layout.preferredWidth: 64
                                 font.pixelSize: 14
                                 font.bold: true
@@ -362,7 +362,7 @@ Window {
 
             Text {
                 Layout.fillWidth: true
-                text: "说明：Read=4，Write=2，Execute=1；每一行相加得到 Owner / Group / Others 的 chmod 数字。"
+                text: I18n.t("permHint")
                 font.pixelSize: 12
                 color: "#667085"
                 wrapMode: Text.WordWrap
@@ -382,7 +382,7 @@ Window {
 
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copied") || "已复制"
+            text: I18n.t("copied")
             font.pixelSize: 14
             color: "white"
         }

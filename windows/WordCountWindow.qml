@@ -98,14 +98,14 @@ Window {
         statsArea.copy()
         statsArea.text = ""
         
-        copyBtn.text = I18n.t("copied") || "已复制"
+        copyBtn.text = I18n.t("copied")
         copyTimer.start()
     }
     
     Timer {
         id: copyTimer
         interval: 1500
-        onTriggered: copyBtn.text = I18n.t("copyStats") || "复制统计"
+        onTriggered: copyBtn.text = I18n.t("copyStats")
     }
     
     TextArea {
@@ -145,7 +145,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("analyzeBtn") || "开始统计"
+                    text: I18n.t("wordCountAnalyzeBtn")
                     width: 100
                     height: 36
                     onClicked: analyzeText()
@@ -186,7 +186,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("inputText") || "输入文本"
+                            text: I18n.t("inputText")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -195,7 +195,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: (I18n.t("charCount") || "字符数") + ": " + inputArea.length
+                            text: I18n.t("charCount") + ": " + inputArea.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -220,7 +220,7 @@ Window {
                             
                             TextArea.flickable: TextArea {
                                 id: inputArea
-                                placeholderText: I18n.t("wordCountPlaceholder") || "在此粘贴或输入需要统计的文本..."
+                                placeholderText: I18n.t("wordCountPlaceholder")
                                 font.pixelSize: 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -234,7 +234,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("clearInput") || "清空"
+                        text: I18n.t("clearInput")
                         Layout.alignment: Qt.AlignRight
                         width: 70
                         height: 32
@@ -266,7 +266,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("statsResult") || "统计结果"
+                        text: I18n.t("statsResult")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -304,7 +304,7 @@ Window {
                                         anchors.horizontalCenter: parent.horizontalCenter
                                     }
                                     Text {
-                                        text: I18n.t("totalChars") || "总字符"
+                                        text: I18n.t("totalChars")
                                         font.pixelSize: 11
                                         color: "#d9ffffff"
                                         anchors.horizontalCenter: parent.horizontalCenter
@@ -319,12 +319,12 @@ Window {
                                 width: parent.width
                                 spacing: 6
                                 
-                                StatRow { label: I18n.t("charsNoSpace") || "不含空格"; value: charNoSpaceCount; dotColor: "#3498db" }
-                                StatRow { label: I18n.t("chineseChars") || "中文字符"; value: chineseCount; dotColor: "#e74c3c" }
-                                StatRow { label: I18n.t("englishChars") || "英文字母"; value: englishCount; dotColor: "#27ae60" }
-                                StatRow { label: I18n.t("numbers") || "数字"; value: numberCount; dotColor: "#f39c12" }
-                                StatRow { label: I18n.t("spaces") || "空格"; value: spaceCount; dotColor: "#95a5a6" }
-                                StatRow { label: I18n.t("punctuations") || "标点符号"; value: punctuationCount; dotColor: "#9b59b6" }
+                                StatRow { label: I18n.t("charsNoSpace"); value: charNoSpaceCount; dotColor: "#3498db" }
+                                StatRow { label: I18n.t("chineseChars"); value: chineseCount; dotColor: "#e74c3c" }
+                                StatRow { label: I18n.t("englishChars"); value: englishCount; dotColor: "#27ae60" }
+                                StatRow { label: I18n.t("numbers"); value: numberCount; dotColor: "#f39c12" }
+                                StatRow { label: I18n.t("spaces"); value: spaceCount; dotColor: "#95a5a6" }
+                                StatRow { label: I18n.t("punctuations"); value: punctuationCount; dotColor: "#9b59b6" }
                                 
                                 Rectangle {
                                     width: parent.width
@@ -332,16 +332,16 @@ Window {
                                     color: "#eee"
                                 }
                                 
-                                StatRow { label: I18n.t("lines") || "行数"; value: lineCount; dotColor: "#1abc9c" }
-                                StatRow { label: I18n.t("paragraphs") || "段落数"; value: paragraphCount; dotColor: "#e67e22" }
-                                StatRow { label: I18n.t("englishWords") || "英文单词"; value: wordCount; dotColor: "#2980b9" }
+                                StatRow { label: I18n.t("lineCount"); value: lineCount; dotColor: "#1abc9c" }
+                                StatRow { label: I18n.t("paragraphs"); value: paragraphCount; dotColor: "#e67e22" }
+                                StatRow { label: I18n.t("englishWords"); value: wordCount; dotColor: "#2980b9" }
                             }
                         }
                     }
                     
                     Button {
                         id: copyBtn
-                        text: I18n.t("copyStats") || "复制统计"
+                        text: I18n.t("copyStats")
                         Layout.fillWidth: true
                         height: 32
                         enabled: charCount > 0

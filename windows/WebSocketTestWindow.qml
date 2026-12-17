@@ -68,7 +68,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("serverUrl") || "服务器URL:"
+                            text: I18n.t("serverUrl")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -79,7 +79,7 @@ Window {
                             id: urlInput
                             Layout.fillWidth: true
                             text: "wss://echo.websocket.org"
-                            placeholderText: I18n.t("enterServerUrl") || "请输入WebSocket服务器地址..."
+                            placeholderText: I18n.t("enterServerUrl")
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -104,7 +104,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: (I18n.t("connectionStatus") || "连接状态:") + " " + webSocket.connectionStatus
+                            text: I18n.t("connectionStatus") + " " + webSocket.connectionStatus
                             font.pixelSize: 14
                             font.bold: true
                             color: webSocket.isConnected ? "#27ae60" : "#e74c3c"
@@ -120,7 +120,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("connectBtn") || "连接"
+                            text: I18n.t("connectBtn")
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 32
                             enabled: !webSocket.isConnected
@@ -145,7 +145,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("disconnectBtn") || "断开"
+                            text: I18n.t("disconnectBtn")
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 32
                             enabled: webSocket.isConnected
@@ -187,7 +187,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("sendMessage") || "发送消息:"
+                        text: I18n.t("sendMessage")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -199,7 +199,7 @@ Window {
                         TextField {
                             id: messageInput
                             Layout.fillWidth: true
-                            placeholderText: I18n.t("enterMessage") || "请输入要发送的消息..."
+                            placeholderText: I18n.t("enterMessage")
                             font.pixelSize: 14
                             enabled: webSocket.isConnected
                             
@@ -222,7 +222,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("sendBtn") || "发送"
+                            text: I18n.t("sendBtn")
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 32
                             enabled: webSocket.isConnected && messageInput.text.length > 0
@@ -267,7 +267,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("communicationLog") || "通信日志:"
+                            text: I18n.t("communicationLog")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -276,7 +276,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("clearLogBtn") || "清空日志"
+                            text: I18n.t("clearLogBtn")
                             Layout.preferredWidth: 80
                             Layout.preferredHeight: 28
                             
@@ -324,7 +324,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("noLogMessages") || "暂无通信日志"
+                                text: I18n.t("noLogMessages")
                                 font.pixelSize: 14
                                 color: "#999999"
                                 visible: webSocket.messageLog.length === 0

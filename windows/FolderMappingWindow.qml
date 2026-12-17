@@ -9,7 +9,7 @@ Window {
     id: folderMappingWindow
     width: 700
     height: 600
-    title: I18n.t("toolFolderMapping") || "文件夹映射"
+    title: I18n.t("toolFolderMapping")
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -43,7 +43,7 @@ Window {
     // 文件夹选择对话框
     FolderDialog {
         id: folderDialog
-        title: I18n.t("selectFolder") || "选择要映射的文件夹"
+        title: I18n.t("selectFolder")
         onAccepted: {
             httpServer.folderPath = selectedFolder
         }
@@ -60,7 +60,7 @@ Window {
             
             // 标题
             Text {
-                text: I18n.t("toolFolderMapping") || "文件夹映射"
+                text: I18n.t("toolFolderMapping")
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -68,7 +68,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolFolderMappingDesc") || "将本地文件夹映射为HTTP服务，支持局域网访问"
+                text: I18n.t("toolFolderMappingDesc")
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -101,7 +101,7 @@ Window {
                         spacing: 10
                         
                         Text {
-                            text: I18n.t("folderPath") || "文件夹路径:"
+                            text: I18n.t("folderPath")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -112,7 +112,7 @@ Window {
                             id: folderInput
                             Layout.fillWidth: true
                             text: httpServer.folderPath
-                            placeholderText: I18n.t("selectFolderPlaceholder") || "点击右侧按钮选择文件夹..."
+                            placeholderText: I18n.t("selectFolderPlaceholder")
                             font.pixelSize: 13
                             readOnly: httpServer.isRunning
                             
@@ -131,7 +131,7 @@ Window {
                         }
                         
                         Button {
-                            text: I18n.t("browse") || "浏览..."
+                            text: I18n.t("browse")
                             enabled: !httpServer.isRunning
                             Layout.preferredWidth: 80
                             
@@ -162,7 +162,7 @@ Window {
                         spacing: 10
                         
                         Text {
-                            text: I18n.t("portNumber") || "端口号:"
+                            text: I18n.t("portNumber")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -297,11 +297,22 @@ Window {
                         }
                         
                         Text {
-                            text: I18n.t("portRange") || "(范围: 1-65535，推荐 8080)"
+                            text: I18n.t("portRange")
                             font.pixelSize: 12
                             color: "#888"
                         }
-                        
+
+                        CheckBox {
+                            id: allowLanBox
+                            text: I18n.t("allowLan")
+                            font.pixelSize: 12
+                            checked: httpServer.allowLan
+                            enabled: !httpServer.isRunning
+                            onToggled: httpServer.allowLan = checked
+                            ToolTip.visible: hovered
+                            ToolTip.text: I18n.t("allowLanHint")
+                        }
+
                         Item { Layout.fillWidth: true }
                     }
                     
@@ -312,7 +323,7 @@ Window {
                         
                         Button {
                             id: startBtn
-                            text: httpServer.isRunning ? (I18n.t("stopServer") || "停止服务") : (I18n.t("startServer") || "启动服务")
+                            text: httpServer.isRunning ? I18n.t("stopServer") : I18n.t("startServer")
                             Layout.preferredWidth: 120
                             Layout.preferredHeight: 36
                             
@@ -375,7 +386,7 @@ Window {
                                 }
                                 
                                 Text {
-                                    text: httpServer.statusMessage || (I18n.t("serverStopped") || "服务未启动")
+                                    text: httpServer.statusMessage || I18n.t("serverStopped")
                                     font.pixelSize: 12
                                     color: httpServer.isRunning ? "#2e7d32" : "#e65100"
                                     elide: Text.ElideRight
@@ -385,7 +396,7 @@ Window {
                                 // 请求计数
                                 Text {
                                     visible: httpServer.isRunning
-                                    text: (I18n.t("requestCount") || "请求数:") + " " + httpServer.requestCount
+                                    text: I18n.t("requestCount") + " " + httpServer.requestCount
                                     font.pixelSize: 12
                                     color: "#666"
                                 }
@@ -420,7 +431,7 @@ Window {
                         spacing: 4
                         
                         Text {
-                            text: I18n.t("accessUrl") || "访问地址"
+                            text: I18n.t("accessUrl")
                             font.pixelSize: 12
                             color: "#666"
                         }
@@ -443,7 +454,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("openInBrowser") || "在浏览器中打开"
+                        text: I18n.t("openInBrowser")
                         Layout.preferredHeight: 32
                         
                         background: Rectangle {
@@ -465,7 +476,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("copyUrl") || "复制地址"
+                        text: I18n.t("copyUrl")
                         Layout.preferredHeight: 32
                         
                         background: Rectangle {
@@ -504,7 +515,7 @@ Window {
                 spacing: 10
                 
                 Text {
-                    text: I18n.t("serverLog") || "服务日志"
+                    text: I18n.t("serverLog")
                     font.pixelSize: 14
                     font.bold: true
                     color: "#333"
@@ -513,7 +524,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("clearLog") || "清空日志"
+                    text: I18n.t("clearLog")
                     Layout.preferredHeight: 28
                     
                     background: Rectangle {
@@ -578,7 +589,7 @@ Window {
                     Text {
                         visible: logModel.count === 0
                         anchors.centerIn: parent
-                        text: I18n.t("noLogs") || "暂无日志，启动服务后将显示访问记录"
+                        text: I18n.t("noLogs")
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -606,7 +617,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copied") || "已复制"
+            text: I18n.t("copied")
             font.pixelSize: 13
             color: "white"
         }

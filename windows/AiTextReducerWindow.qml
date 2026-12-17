@@ -108,7 +108,7 @@ Window {
         
         Text {
             anchors.centerIn: parent
-            text: I18n.t("copySuccess") || "已复制到剪贴板"
+            text: I18n.t("copySuccess")
             color: "white"
             font.pixelSize: 14
         }
@@ -146,14 +146,14 @@ Window {
                     anchors.rightMargin: 20
                     
                     Text {
-                        text: I18n.t("aiReducerTitle") || "对照降AI"
+                        text: I18n.t("aiReducerTitle")
                         font.pixelSize: 18
                         font.bold: true
                         color: "#333"
                     }
                     
                     Text {
-                        text: I18n.t("aiReducerDesc") || "将AI生成的文本粘贴到下方，点击确定后进行对照重写"
+                        text: I18n.t("aiReducerDesc")
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -180,7 +180,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("aiReducerOriginal") || "原文输入"
+                            text: I18n.t("aiReducerOriginal")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -189,7 +189,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: countChars(originalInput.text) + " " + (I18n.t("chars") || "字符")
+                            text: countChars(originalInput.text) + " " + I18n.t("chars")
                             font.pixelSize: 12
                             color: "#999"
                         }
@@ -213,7 +213,7 @@ Window {
                             
                             TextArea.flickable: TextArea {
                                 id: originalInput
-                                placeholderText: I18n.t("aiReducerPlaceholder") || "请在此粘贴AI生成的文本，每段文字用空行分隔..."
+                                placeholderText: I18n.t("aiReducerPlaceholder")
                                 font.pixelSize: 14
                                 font.family: "Microsoft YaHei, Consolas"
                                 wrapMode: TextArea.Wrap
@@ -236,7 +236,7 @@ Window {
                 Item { Layout.fillWidth: true }
                 
                 Button {
-                    text: I18n.t("clear") || "清空"
+                    text: I18n.t("clear")
                     Layout.preferredWidth: 80
                     Layout.preferredHeight: 36
                     onClicked: clearAll()
@@ -257,7 +257,7 @@ Window {
                 }
                 
                 Button {
-                    text: I18n.t("aiReducerConfirm") || "确定"
+                    text: I18n.t("aiReducerConfirm")
                     Layout.preferredWidth: 100
                     Layout.preferredHeight: 36
                     enabled: originalInput.text.trim().length > 0
@@ -300,14 +300,14 @@ Window {
                     anchors.rightMargin: 20
                     
                     Text {
-                        text: I18n.t("aiReducerCompare") || "对照编辑"
+                        text: I18n.t("aiReducerCompare")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333"
                     }
                     
                     Text {
-                        text: (I18n.t("aiReducerParagraphs") || "共") + " " + paragraphModel.count + " " + (I18n.t("aiReducerParagraphUnit") || "段")
+                        text: I18n.t("aiReducerParagraphs") + " " + paragraphModel.count + " " + I18n.t("aiReducerParagraphUnit")
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -315,7 +315,7 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Button {
-                        text: I18n.t("aiReducerBack") || "返回修改"
+                        text: I18n.t("aiReducerBack")
                         Layout.preferredWidth: 80
                         Layout.preferredHeight: 32
                         onClicked: backToInput()
@@ -336,7 +336,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("aiReducerCopyResult") || "复制结果"
+                        text: I18n.t("aiReducerCopyResult")
                         Layout.preferredWidth: 90
                         Layout.preferredHeight: 32
                         onClicked: copyAllRewritten()
@@ -398,7 +398,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("aiReducerOriginalCol") || "原文（AI生成）"
+                                text: I18n.t("aiReducerOriginalCol")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#555"
@@ -418,7 +418,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("aiReducerRewrittenCol") || "重写（降低AI率）"
+                                text: I18n.t("aiReducerRewrittenCol")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#555"
@@ -508,7 +508,7 @@ Window {
                                     // 字数统计
                                     Text {
                                         Layout.alignment: Qt.AlignRight
-                                        text: countChars(model.originalText) + " " + (I18n.t("chars") || "字符")
+                                        text: countChars(model.originalText) + " " + I18n.t("chars")
                                         font.pixelSize: 11
                                         color: "#999"
                                     }
@@ -555,7 +555,7 @@ Window {
                                         }
                                         
                                         Text {
-                                            text: model.rewrittenText && model.rewrittenText.trim().length > 0 ? (I18n.t("aiReducerEdited") || "已编辑") : (I18n.t("aiReducerPending") || "待编辑")
+                                            text: model.rewrittenText && model.rewrittenText.trim().length > 0 ? I18n.t("aiReducerEdited") : I18n.t("aiReducerPending")
                                             font.pixelSize: 10
                                             color: model.rewrittenText && model.rewrittenText.trim().length > 0 ? "#4caf50" : "#999"
                                         }
@@ -569,7 +569,7 @@ Window {
                                         
                                         TextArea {
                                             id: rewrittenContent
-                                            placeholderText: I18n.t("aiReducerRewritePlaceholder") || "在此输入理解后的文本..."
+                                            placeholderText: I18n.t("aiReducerRewritePlaceholder")
                                             font.pixelSize: 13
                                             font.family: "Microsoft YaHei, Consolas"
                                             wrapMode: TextArea.Wrap
@@ -591,7 +591,7 @@ Window {
                                     // 字数统计
                                     Text {
                                         Layout.alignment: Qt.AlignRight
-                                        text: countChars(model.rewrittenText) + " " + (I18n.t("chars") || "字符")
+                                        text: countChars(model.rewrittenText) + " " + I18n.t("chars")
                                         font.pixelSize: 11
                                         color: model.rewrittenText && model.rewrittenText.trim().length > 0 ? "#4caf50" : "#999"
                                     }

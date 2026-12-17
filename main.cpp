@@ -47,12 +47,20 @@
 #include "src/SerialPortTool.h"
 #include "src/WindowElementInspector.h"
 #include "src/GameAssetGenerator.h"
+#include "src/AppSettings.h"
 
 int main(int argc, char *argv[])
 {
     QtWebEngineQuick::initialize();
     QApplication app(argc, argv);
-    
+
+    // QSettings 依赖这三项来决定落盘位置。不设的话会写进 Qt 的占位值
+    // "com.yourcompany.appHoneycomb"，用户配置就散落在错误的地方。
+    // 这里的取值与 CMakeLists.txt 的 MACOSX_BUNDLE_GUI_IDENTIFIER 保持一致。
+    QCoreApplication::setOrganizationName(QStringLiteral("org.mutantcat"));
+    QCoreApplication::setOrganizationDomain(QStringLiteral("mutantcat.org"));
+    QCoreApplication::setApplicationName(QStringLiteral("Honeycomb"));
+
     // 设置应用程序图标
 #ifndef Q_OS_MACOS
     app.setWindowIcon(QIcon(":/qt/qml/Honeycomb/logo.png"));
@@ -106,6 +114,13 @@ int main(int argc, char *argv[])
     qmlRegisterType<SerialPortTool>("Honeycomb", 1, 0, "SerialPortTool");
     qmlRegisterType<WindowElementInspector>("Honeycomb", 1, 0, "WindowElementInspector");
     qmlRegisterType<GameAssetGenerator>("Honeycomb", 1, 0, "GameAssetGenerator");
+    qmlRegisterType<AppSettings>("Honeycomb", 1, 0, "AppSettings");
+
+    // 语言从 QSettings 恢复，否则每次重启都回到中文。
+    // 必须声明在 engine 之前：C++ 按声明的逆序析构，写在后面的话 appSettings
+    // 会先于 engine 被销毁，而 engine 析构时仍在拆 QML 根对象（会读这个
+    // context property），那时拿到的是悬垂指针。
+    AppSettings appSettings;
 
     QQmlApplicationEngine engine;
     
@@ -117,6 +132,8 @@ int main(int argc, char *argv[])
     // 唯一版本事实来源是 CMakeLists.txt 里的 PROJECT_VERSION，经编译期宏下发，
     // 避免 i18n 写死版本号与「关于」页实际显示不一致。
     engine.rootContext()->setContextProperty("appVersion", QStringLiteral(HONEYCOMB_VERSION));
+
+    engine.rootContext()->setContextProperty("appSettings", &appSettings);
 
     QObject::connect(
         &engine,

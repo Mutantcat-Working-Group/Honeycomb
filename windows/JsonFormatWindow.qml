@@ -33,7 +33,7 @@ Window {
             jsonTextArea.selectAll()
             jsonTextArea.copy()
             jsonTextArea.deselect()
-            copyBtn.text = I18n.t("copied") || "已复制"
+            copyBtn.text = I18n.t("copied")
             copyTimer.start()
         }
     }
@@ -41,7 +41,7 @@ Window {
     Timer {
         id: copyTimer
         interval: 1500
-        onTriggered: copyBtn.text = I18n.t("jsonCopyResult") || "复制结果"
+        onTriggered: copyBtn.text = I18n.t("jsonCopyResult")
     }
     
     Rectangle {
@@ -113,7 +113,7 @@ Window {
                     Layout.fillWidth: true
                     
                     Text {
-                        text: I18n.t("inputText") || "输入文本"
+                        text: I18n.t("inputText")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333"
@@ -122,7 +122,7 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Text {
-                        text: (I18n.t("jsonCharCount") || "字符数") + ": " + jsonTextArea.length
+                        text: I18n.t("jsonCharCount") + ": " + jsonTextArea.length
                         font.pixelSize: 12
                         color: "#888"
                     }

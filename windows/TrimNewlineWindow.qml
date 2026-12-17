@@ -55,7 +55,7 @@ Window {
             outputArea.selectAll()
             outputArea.copy()
             outputArea.deselect()
-            copyBtn.text = I18n.t("copied") || "已复制"
+            copyBtn.text = I18n.t("copied")
             copyTimer.start()
         }
     }
@@ -72,7 +72,7 @@ Window {
     Timer {
         id: copyTimer
         interval: 1500
-        onTriggered: copyBtn.text = I18n.t("copyResult") || "复制结果"
+        onTriggered: copyBtn.text = I18n.t("copyResult")
     }
     
     Rectangle {
@@ -111,7 +111,7 @@ Window {
                     spacing: 10
                     
                     Button {
-                        text: I18n.t("trimAllNewlines") || "所有回车"
+                        text: I18n.t("trimAllNewlines")
                         width: 90
                         height: 32
                         onClicked: trimMode = 0
@@ -129,7 +129,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("trimExtraNewlines") || "多余回车"
+                        text: I18n.t("trimExtraNewlines")
                         width: 90
                         height: 32
                         onClicked: trimMode = 1
@@ -147,7 +147,7 @@ Window {
                     }
                     
                     Button {
-                        text: I18n.t("trimEmptyLines") || "去除空行"
+                        text: I18n.t("trimEmptyLines")
                         width: 90
                         height: 32
                         onClicked: trimMode = 2
@@ -190,7 +190,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("inputText") || "输入文本"
+                            text: I18n.t("inputText")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -199,7 +199,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: (I18n.t("charCount") || "字符数") + ": " + inputArea.length
+                            text: I18n.t("charCount") + ": " + inputArea.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -224,7 +224,7 @@ Window {
                             
                             TextArea.flickable: TextArea {
                                 id: inputArea
-                                placeholderText: I18n.t("inputPlaceholder") || "在此粘贴或输入需要处理的文本..."
+                                placeholderText: I18n.t("inputPlaceholder")
                                 font.pixelSize: 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -244,7 +244,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("clearInput") || "清空"
+                            text: I18n.t("clearInput")
                             width: 70
                             height: 32
                             onClicked: {
@@ -293,11 +293,11 @@ Window {
                         }
                         
                         ToolTip.visible: hovered
-                        ToolTip.text: I18n.t("clickToProcess") || "点击处理"
+                        ToolTip.text: I18n.t("clickToProcess")
                     }
                     
                     Text {
-                        text: I18n.t("clickToProcess") || "点击处理"
+                        text: I18n.t("clickToProcess")
                         font.pixelSize: 11
                         color: "#888"
                         Layout.alignment: Qt.AlignHCenter
@@ -315,7 +315,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("outputResult") || "输出结果"
+                            text: I18n.t("outputResult")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333"
@@ -324,7 +324,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: (I18n.t("charCount") || "字符数") + ": " + outputArea.length
+                            text: I18n.t("charCount") + ": " + outputArea.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -354,7 +354,7 @@ Window {
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
                                 selectByMouse: true
-                                placeholderText: I18n.t("outputPlaceholder") || "处理结果将显示在这里..."
+                                placeholderText: I18n.t("outputPlaceholder")
                                 
                                 background: null
                             }
@@ -371,7 +371,7 @@ Window {
                         
                         Button {
                             id: copyBtn
-                            text: I18n.t("copyResult") || "复制结果"
+                            text: I18n.t("copyResult")
                             width: 90
                             height: 32
                             enabled: outputArea.length > 0
@@ -405,7 +405,7 @@ Window {
                     anchors.rightMargin: 15
                     
                     Text {
-                        text: (I18n.t("newlineCount") || "回车数量") + ": " + countNewlines(inputArea.text)
+                        text: I18n.t("newlineCount") + ": " + countNewlines(inputArea.text)
                         font.pixelSize: 13
                         color: "#666"
                     }
@@ -413,10 +413,10 @@ Window {
                     Item { Layout.fillWidth: true }
                     
                     Text {
-                        text: (I18n.t("currentMode") || "当前模式") + ": " + 
-                              (trimMode === 0 ? (I18n.t("trimAllNewlines") || "所有回车") :
-                               trimMode === 1 ? (I18n.t("trimExtraNewlines") || "多余回车") :
-                                               (I18n.t("trimEmptyLines") || "去除空行"))
+                        text: I18n.t("currentMode") + ": " + 
+                              (trimMode === 0 ? I18n.t("trimAllNewlines") :
+                               trimMode === 1 ? I18n.t("trimExtraNewlines") :
+                                               I18n.t("trimEmptyLines"))
                         font.pixelSize: 13
                         color: "#666"
                     }

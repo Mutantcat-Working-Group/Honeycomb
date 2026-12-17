@@ -68,7 +68,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("httpMethod") || "HTTP方法:"
+                            text: I18n.t("httpMethod")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -94,7 +94,7 @@ Window {
                         }
 
                         Text {
-                            text: I18n.t("requestUrl") || "请求URL:"
+                            text: I18n.t("requestUrl")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -105,7 +105,7 @@ Window {
                             id: urlInput
                             Layout.fillWidth: true
                             text: "https://httpbin.org/get"
-                            placeholderText: I18n.t("enterRequestUrl") || "请输入请求URL..."
+                            placeholderText: I18n.t("enterRequestUrl")
                             font.pixelSize: 14
 
                             background: Rectangle {
@@ -130,7 +130,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("contentType") || "内容类型:"
+                            text: I18n.t("contentType")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -166,7 +166,7 @@ Window {
                         Item { Layout.fillWidth: true }
 
                         Button {
-                            text: I18n.t("sendRequest") || "发送请求"
+                            text: I18n.t("sendRequest")
                             Layout.preferredWidth: 100
                             Layout.preferredHeight: 32
                             enabled: !restfulTest.isLoading
@@ -207,7 +207,7 @@ Window {
                         Layout.fillWidth: true
 
                         Text {
-                            text: I18n.t("requestHeaders") || "请求头 (每行一个，格式: Key: Value):"
+                            text: I18n.t("requestHeaders")
                             font.pixelSize: 14
                             font.bold: true
                             color: "#333333"
@@ -256,7 +256,7 @@ Window {
                     spacing: 10
 
                     Text {
-                        text: I18n.t("requestBody") || "请求体:"
+                        text: I18n.t("requestBody")
                         font.pixelSize: 14
                         font.bold: true
                         color: "#333333"
@@ -270,7 +270,7 @@ Window {
                         TextArea {
                             id: bodyInput
                             text: ""
-                            placeholderText: I18n.t("enterRequestBody") || "请输入请求体内容..."
+                            placeholderText: I18n.t("enterRequestBody")
                             font.pixelSize: 12
                             font.family: "Consolas, Monaco, monospace"
 
@@ -308,7 +308,7 @@ Window {
                                             Layout.fillWidth: true
 
                                             Text {
-                                                text: I18n.t("responseStatus") || "响应状态:"
+                                                text: I18n.t("responseStatus")
                                                 font.pixelSize: 14
                                                 font.bold: true
                                                 color: "#333333"
@@ -340,8 +340,8 @@ Window {
                                                 id: responseComboBox
                                                 Layout.preferredWidth: 120
                                                 model: [
-                                                    { text: I18n.t("responseBody") || "响应体", value: "body" },
-                                                    { text: I18n.t("responseHeaders") || "响应头", value: "headers" }
+                                                    { text: I18n.t("responseBody"), value: "body" },
+                                                    { text: I18n.t("responseHeaders"), value: "headers" }
                                                 ]
                                                 textRole: "text"
                                                 valueRole: "value"
@@ -356,7 +356,7 @@ Window {
                                             }
 
                                             Button {
-                                                text: I18n.t("clearResponse") || "清空响应"
+                                                text: I18n.t("clearResponse")
                                                 Layout.preferredWidth: 80
                                                 Layout.preferredHeight: 28
 
@@ -410,7 +410,7 @@ Window {
 
                                 Text {
                                     anchors.centerIn: parent
-                                    text: I18n.t("noResponse") || "暂无响应数据"
+                                    text: I18n.t("noResponse")
                                     font.pixelSize: 14
                                     color: "#999999"
                                     visible: restfulTest.response.length === 0
@@ -441,7 +441,7 @@ Window {
 
                                 Text {
                                     anchors.centerIn: parent
-                                    text: I18n.t("noHeaders") || "暂无响应头"
+                                    text: I18n.t("noHeaders")
                                     font.pixelSize: 14
                                     color: "#999999"
                                     visible: restfulTest.responseHeaders.length === 0

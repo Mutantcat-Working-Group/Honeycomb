@@ -7,7 +7,7 @@ Window {
     id: asmRefWindow
     width: 1200
     height: 750
-    title: "汇编指令速查"
+    title: I18n.t("asmRefTitle")
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -312,7 +312,7 @@ Window {
             spacing: 15
             
             Text {
-                text: "汇编指令速查"
+                text: I18n.t("asmRefTitle")
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -336,7 +336,7 @@ Window {
                         spacing: 5
                         
                         Text {
-                            text: "指令集架构"
+                            text: I18n.t("asmRefArch")
                             font.pixelSize: 12
                             color: "#666666"
                         }
@@ -364,7 +364,7 @@ Window {
                         spacing: 5
                         
                         Text {
-                            text: "指令分类"
+                            text: I18n.t("asmRefCategory")
                             font.pixelSize: 12
                             color: "#666666"
                         }
@@ -393,7 +393,7 @@ Window {
                         spacing: 5
                         
                         Text {
-                            text: "关键字搜索"
+                            text: I18n.t("asmRefSearch")
                             font.pixelSize: 12
                             color: "#666666"
                         }
@@ -405,7 +405,7 @@ Window {
                             TextField {
                                 id: searchField
                                 Layout.fillWidth: true
-                                placeholderText: "输入指令名称或描述..."
+                                placeholderText: I18n.t("asmRefSearchHint")
                                 
                                 onTextChanged: {
                                     searchText = text
@@ -421,7 +421,7 @@ Window {
                             }
                             
                             Button {
-                                text: "清除"
+                                text: I18n.t("asmRefClear")
                                 Layout.preferredWidth: 60
                                 Layout.preferredHeight: 28
                                 
@@ -459,7 +459,7 @@ Window {
                 
                 Text {
                     anchors.centerIn: parent
-                    text: "共找到 " + filteredInstructions.length + " 条指令"
+                    text: I18n.t("asmRefFound").replace("{0}", filteredInstructions.length)
                     font.pixelSize: 13
                     font.bold: true
                     color: "#2196F3"
@@ -491,7 +491,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: "架构"
+                                text: I18n.t("asmRefColArch")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#ffffff"
@@ -506,7 +506,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: "分类"
+                                text: I18n.t("asmRefColCategory")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#ffffff"
@@ -521,7 +521,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: "指令"
+                                text: I18n.t("asmRefColInstruction")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#ffffff"
@@ -536,7 +536,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: "操作数"
+                                text: I18n.t("asmRefColOperands")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#ffffff"
@@ -551,7 +551,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: "描述"
+                                text: I18n.t("asmRefColDesc")
                                 font.pixelSize: 13
                                 font.bold: true
                                 color: "#ffffff"

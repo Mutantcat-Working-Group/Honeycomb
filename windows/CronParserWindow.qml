@@ -9,19 +9,19 @@ Window {
     height: 620
     minimumWidth: 720
     minimumHeight: 520
-    title: I18n.t("toolCronParser") || "Cron表达式解析"
+    title: I18n.t("toolCronParser")
     flags: Qt.Window
     modality: Qt.NonModal
 
     property var monthNames: ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
     property var weekNames: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
     property var cronPresets: [
-        { label: "每5分钟 工作时间", value: "*/5 9-18 * * MON-FRI" },
-        { label: "每小时", value: "@hourly" },
-        { label: "每天 00:00", value: "@daily" },
-        { label: "每周一 00:00", value: "0 0 * * MON" },
-        { label: "每月1日 00:00", value: "@monthly" },
-        { label: "每年1月1日", value: "@yearly" }
+        { label: I18n.t("cronPresetWorkHours"), value: "*/5 9-18 * * MON-FRI" },
+        { label: I18n.t("cronPresetHourly"), value: "@hourly" },
+        { label: I18n.t("cronPresetDaily"), value: "@daily" },
+        { label: I18n.t("cronPresetWeekly"), value: "0 0 * * MON" },
+        { label: I18n.t("cronPresetMonthly"), value: "@monthly" },
+        { label: I18n.t("cronPresetYearly"), value: "@yearly" }
     ]
     property var runCounts: [10, 20, 50]
 
@@ -182,7 +182,7 @@ Window {
             spacing: 15
 
             Text {
-                text: I18n.t("toolCronParser") || "Cron表达式解析"
+                text: I18n.t("toolCronParser")
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -190,7 +190,7 @@ Window {
             }
 
             Text {
-                text: I18n.t("toolCronParserDesc") || "解析Cron表达式并计算最近执行时间"
+                text: I18n.t("toolCronParserDesc")
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -209,7 +209,7 @@ Window {
                     spacing: 12
 
                     Text {
-                        text: I18n.t("cronExpression") || "Cron 表达式"
+                        text: I18n.t("cronExpression")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -234,7 +234,7 @@ Window {
                             id: cronInput
                             Layout.fillWidth: true
                             text: "*/5 9-18 * * MON-FRI"
-                            placeholderText: I18n.t("cronPlaceholder") || "分 时 日 月 周，例如：*/5 9-18 * * MON-FRI"
+                            placeholderText: I18n.t("cronPlaceholder")
                             font.pixelSize: 14
                             selectByMouse: true
                             onAccepted: parseCron()
@@ -248,7 +248,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("parseBtn") || "解析"
+                            text: I18n.t("parseBtn")
                             Layout.preferredWidth: 96
                             Layout.preferredHeight: 36
                             onClicked: parseCron()
@@ -279,7 +279,7 @@ Window {
                     }
 
                     Text {
-                        text: I18n.t("cronSupportTip") || "支持 *、逗号、范围、步进、英文月份/星期和 @hourly/@daily/@weekly/@monthly/@yearly"
+                        text: I18n.t("cronSupportTip")
                         font.pixelSize: 12
                         color: "#777777"
                     }
@@ -306,14 +306,14 @@ Window {
                         RowLayout {
                             Layout.fillWidth: true
                             Text {
-                                text: I18n.t("cronRecentRuns") || "最近执行时间"
+                                text: I18n.t("cronRecentRuns")
                                 font.pixelSize: 16
                                 font.bold: true
                                 color: "#333333"
                             }
                             Item { Layout.fillWidth: true }
                             Button {
-                                text: I18n.t("copyBtn") || "复制"
+                                text: I18n.t("copyBtn")
                                 Layout.preferredWidth: 70
                                 onClicked: {
                                     resultText.selectAll()
@@ -353,14 +353,14 @@ Window {
                         RowLayout {
                             Layout.fillWidth: true
                             Text {
-                                text: I18n.t("cronFieldDetails") || "字段解析"
+                                text: I18n.t("cronFieldDetails")
                                 font.pixelSize: 16
                                 font.bold: true
                                 color: "#333333"
                             }
                             Item { Layout.fillWidth: true }
                             Button {
-                                text: I18n.t("copyBtn") || "复制"
+                                text: I18n.t("copyBtn")
                                 Layout.preferredWidth: 70
                                 onClicked: {
                                     detailText.selectAll()

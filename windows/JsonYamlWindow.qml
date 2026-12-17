@@ -134,7 +134,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: (I18n.t("charCount") || "字符数") + ": " + leftText.length
+                            text: I18n.t("charCount") + ": " + leftText.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -161,7 +161,7 @@ Window {
                                 id: leftArea
                                 text: leftText
                                 onTextChanged: leftText = text
-                                placeholderText: "在此输入JSON文本..."
+                                placeholderText: I18n.t("jsonInputHint")
                                 font.pixelSize: 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -180,13 +180,13 @@ Window {
                         
                         Button {
                             id: copyLeftBtn
-                            text: I18n.t("copy") || "复制"
+                            text: I18n.t("copy")
                             Layout.preferredWidth: 80
                             height: 36
                             enabled: leftText.length > 0
                             onClicked: {
                                 copyToClipboard(leftText)
-                                text = I18n.t("copied") || "已复制"
+                                text = I18n.t("copied")
                                 copyLeftTimer.start()
                             }
                             background: Rectangle {
@@ -205,12 +205,12 @@ Window {
                             Timer {
                                 id: copyLeftTimer
                                 interval: 1500
-                                onTriggered: copyLeftBtn.text = I18n.t("copy") || "复制"
+                                onTriggered: copyLeftBtn.text = I18n.t("copy")
                             }
                         }
 
                         Button {
-                            text: I18n.t("formatBtn") || "格式化"
+                            text: I18n.t("formatBtn")
                             Layout.preferredWidth: 80
                             height: 36
                             enabled: leftText.length > 0
@@ -231,7 +231,7 @@ Window {
                         }
 
                         Button {
-                            text: I18n.t("clear") || "清空"
+                            text: I18n.t("clear")
                             Layout.preferredWidth: 80
                             height: 36
                             onClicked: leftText = ""
@@ -261,7 +261,7 @@ Window {
                     spacing: 15
                     
                     Button {
-                        text: "→\n转YAML"
+                        text: I18n.t("toYaml")
                         Layout.fillWidth: true
                         height: 70
                         enabled: leftText.length > 0
@@ -280,7 +280,7 @@ Window {
                     }
                     
                     Button {
-                        text: "←\n转JSON"
+                        text: I18n.t("toJson")
                         Layout.fillWidth: true
                         height: 70
                         enabled: rightText.length > 0
@@ -319,7 +319,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Text {
-                            text: (I18n.t("charCount") || "字符数") + ": " + rightText.length
+                            text: I18n.t("charCount") + ": " + rightText.length
                             font.pixelSize: 12
                             color: "#888"
                         }
@@ -346,7 +346,7 @@ Window {
                                 id: rightArea
                                 text: rightText
                                 onTextChanged: rightText = text
-                                placeholderText: "在此输入YAML文本..."
+                                placeholderText: I18n.t("yamlInputHint")
                                 font.pixelSize: 14
                                 font.family: "Consolas, Microsoft YaHei"
                                 wrapMode: TextArea.Wrap
@@ -365,13 +365,13 @@ Window {
                          
                         Button {
                             id: copyRightBtn
-                            text: I18n.t("copy") || "复制"
+                            text: I18n.t("copy")
                             Layout.preferredWidth: 80
                             height: 36
                             enabled: rightText.length > 0
                             onClicked: {
                                 copyToClipboard(rightText)
-                                text = I18n.t("copied") || "已复制"
+                                text = I18n.t("copied")
                                 copyRightTimer.start()
                             }
                             background: Rectangle {
@@ -390,12 +390,12 @@ Window {
                             Timer {
                                 id: copyRightTimer
                                 interval: 1500
-                                onTriggered: copyRightBtn.text = I18n.t("copy") || "复制"
+                                onTriggered: copyRightBtn.text = I18n.t("copy")
                             }
                         }
 
                         Button {
-                            text: I18n.t("clear") || "清空"
+                            text: I18n.t("clear")
                             Layout.preferredWidth: 80
                             height: 36
                             onClicked: rightText = ""
@@ -422,7 +422,7 @@ Window {
             // 说明文字
             Text {
                 Layout.fillWidth: true
-                text: "支持标准JSON和YAML格式的相互转换"
+                text: I18n.t("jsonYamlDesc")
                 font.pixelSize: 11
                 color: "#999"
                 horizontalAlignment: Text.AlignHCenter

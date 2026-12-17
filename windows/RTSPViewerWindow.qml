@@ -9,7 +9,7 @@ Window {
     id: rtspViewerWindow
     width: 900
     height: 720
-    title: I18n.t("toolRTSPViewer") || "RTSP预览"
+    title: I18n.t("toolRTSPViewer")
     flags: Qt.Window
     modality: Qt.NonModal
     
@@ -23,16 +23,16 @@ Window {
         
         onPlaybackStateChanged: {
             if (playbackState === MediaPlayer.PlayingState) {
-                rtspViewer.updateStatus(qsTr("正在播放"))
+                rtspViewer.updateStatus(I18n.t("rtspPlaying"))
             } else if (playbackState === MediaPlayer.StoppedState) {
-                rtspViewer.updateStatus(qsTr("已停止"))
+                rtspViewer.updateStatus(I18n.t("rtspStopped"))
             } else if (playbackState === MediaPlayer.PausedState) {
-                rtspViewer.updateStatus(qsTr("已暂停"))
+                rtspViewer.updateStatus(I18n.t("rtspPaused"))
             }
         }
         
         onErrorOccurred: function(error, errorString) {
-            rtspViewer.updateStatus(qsTr("错误: ") + errorString)
+            rtspViewer.updateStatus(I18n.t("rtspErrorPrefix") + errorString)
         }
     }
     
@@ -46,7 +46,7 @@ Window {
             spacing: 15
             
             Text {
-                text: I18n.t("toolRTSPViewer") || "RTSP预览"
+                text: I18n.t("toolRTSPViewer")
                 font.pixelSize: 22
                 font.bold: true
                 color: "#333333"
@@ -54,7 +54,7 @@ Window {
             }
             
             Text {
-                text: I18n.t("toolRTSPViewerDesc") || "实时预览RTSP视频流"
+                text: I18n.t("toolRTSPViewerDesc")
                 font.pixelSize: 14
                 color: "#666666"
                 Layout.alignment: Qt.AlignHCenter
@@ -80,7 +80,7 @@ Window {
                     spacing: 10
                     
                     Text {
-                        text: I18n.t("rtspSettings") || "RTSP设置"
+                        text: I18n.t("rtspSettings")
                         font.pixelSize: 16
                         font.bold: true
                         color: "#333333"
@@ -90,7 +90,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: "RTSP地址:"
+                            text: I18n.t("rtspUrl")
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 90
@@ -100,7 +100,7 @@ Window {
                             id: rtspInput
                             Layout.fillWidth: true
                             text: "rtsp://"
-                            placeholderText: "例如: rtsp://admin:password@192.168.1.100:554/stream"
+                            placeholderText: I18n.t("rtspUrlHint")
                             font.pixelSize: 14
                             
                             background: Rectangle {
@@ -124,7 +124,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: "传输协议:"
+                            text: I18n.t("rtspTransport")
                             font.pixelSize: 14
                             color: "#333333"
                             Layout.preferredWidth: 90
@@ -144,7 +144,7 @@ Window {
                         Item { Layout.fillWidth: true }
                         
                         Button {
-                            text: I18n.t("startPreview") || "开始预览"
+                            text: I18n.t("startPreview")
                             Layout.preferredWidth: 100
                             Layout.preferredHeight: 36
                             enabled: mediaPlayer.playbackState !== MediaPlayer.PlayingState
@@ -166,7 +166,7 @@ Window {
                             
                             onClicked: {
                                 if (rtspViewer.rtspUrl === "" || rtspViewer.rtspUrl === "rtsp://") {
-                                    rtspViewer.updateStatus(qsTr("错误: RTSP地址不能为空"))
+                                    rtspViewer.updateStatus(I18n.t("rtspErrorEmptyUrl"))
                                     return
                                 }
                                 
@@ -181,12 +181,12 @@ Window {
                                 
                                 mediaPlayer.source = url
                                 mediaPlayer.play()
-                                rtspViewer.updateStatus(qsTr("正在连接..."))
+                                rtspViewer.updateStatus(I18n.t("rtspConnecting"))
                             }
                         }
                         
                         Button {
-                            text: I18n.t("stopPreview") || "停止预览"
+                            text: I18n.t("stopPreview")
                             Layout.preferredWidth: 100
                             Layout.preferredHeight: 36
                             enabled: mediaPlayer.playbackState === MediaPlayer.PlayingState
@@ -208,7 +208,7 @@ Window {
                             
                             onClicked: {
                                 mediaPlayer.stop()
-                                rtspViewer.updateStatus(qsTr("已停止"))
+                                rtspViewer.updateStatus(I18n.t("rtspStopped"))
                             }
                         }
                     }
@@ -232,7 +232,7 @@ Window {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: I18n.t("videoPreview") || "视频预览"
+                            text: I18n.t("videoPreview")
                             font.pixelSize: 16
                             font.bold: true
                             color: "#333333"
@@ -267,7 +267,7 @@ Window {
                             
                             Text {
                                 anchors.centerIn: parent
-                                text: I18n.t("noVideoStream") || "暂无视频流\n点击「开始预览」连接RTSP"
+                                text: I18n.t("noVideoStream")
                                 font.pixelSize: 16
                                 color: "#999999"
                                 horizontalAlignment: Text.AlignHCenter
@@ -281,7 +281,7 @@ Window {
                         
                         Text {
                             text: mediaPlayer.playbackState === MediaPlayer.PlayingState ? 
-                                  (I18n.t("resolution") || "分辨率") + ": " + 
+                                  I18n.t("resolution") + ": " + 
                                   videoOutput.sourceRect.width + "x" + videoOutput.sourceRect.height : ""
                             font.pixelSize: 12
                             color: "#666666"
@@ -291,7 +291,7 @@ Window {
                         
                         Text {
                             text: mediaPlayer.playbackState === MediaPlayer.PlayingState ? 
-                                  (I18n.t("bufferProgress") || "缓冲") + ": " + 
+                                  I18n.t("bufferProgress") + ": " + 
                                   Math.round(mediaPlayer.bufferProgress * 100) + "%" : ""
                             font.pixelSize: 12
                             color: "#666666"
