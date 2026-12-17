@@ -1,10 +1,14 @@
 #ifndef FOLDERHTTPSERVER_H
 #define FOLDERHTTPSERVER_H
 
+#include <QHash>
 #include <QObject>
+#include <QSet>
+#include <QString>
 #include <QTcpServer>
 #include <QTcpSocket>
-#include <QString>
+
+class QFile;
 
 class FolderHttpServer : public QObject
 {
@@ -49,14 +53,26 @@ signals:
 private slots:
     void onNewConnection();
     void onReadyRead();
+    void onBytesWritten();
     void onDisconnected();
 
 private:
+    // 正在发送的文件。大文件不整块读进内存，而是按 socket 的写入缓冲
+    // 一点点泵过去，所以这里要记住每个连接读到哪儿了。
+    struct Transfer {
+        QFile *file = nullptr;
+        qint64 remaining = 0;
+    };
+
     void handleRequest(QTcpSocket *socket, const QByteArray &requestData);
     void sendResponse(QTcpSocket *socket, int statusCode, const QString &statusText,
                       const QString &contentType, const QByteArray &body);
     void sendErrorResponse(QTcpSocket *socket, int statusCode, const QString &statusText,
                            const QString &message);
+    void sendFileResponse(QTcpSocket *socket, const QString &filePath, const QString &mimeType,
+                          qint64 fileSize, qint64 rangeStart, qint64 rangeEnd, bool partial);
+    void pumpFile(QTcpSocket *socket);
+    void dropTransfer(QTcpSocket *socket);
     QString getMimeType(const QString &filePath);
     void setStatusMessage(const QString &message);
 
@@ -67,6 +83,10 @@ private:
     QString m_statusMessage;
     int m_requestCount;
     bool m_allowLan;
+
+    QSet<QTcpSocket *> m_clients;
+    QHash<QTcpSocket *, QByteArray> m_requestBuffers;
+    QHash<QTcpSocket *, Transfer> m_transfers;
 };
 
 #endif // FOLDERHTTPSERVER_H

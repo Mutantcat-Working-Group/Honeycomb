@@ -1,12 +1,88 @@
 #include "FolderHttpServer.h"
-#include <QFile>
-#include <QFileInfo>
 #include <QDir>
+#include <QFile>
+#include <QFileDialog>
+#include <QFileInfo>
+#include <QHostAddress>
 #include <QMimeDatabase>
 #include <QDateTime>
-#include <QFileDialog>
 #include <QUrl>
-#include <QHostAddress>
+
+namespace {
+
+// 每个连接一次往内核缓冲里塞这么多，剩下的等 bytesWritten 再继续。
+// 这样再大的文件也只是恒定内存，不会先 readAll 再发。
+constexpr qint64 kChunkSize = 128 * 1024;
+constexpr qint64 kHighWaterMark = 512 * 1024;
+// 请求头不该这么大，超过多半是恶意或客户端写坏了。
+constexpr int kMaxRequestSize = 64 * 1024;
+
+QString htmlEscape(const QString &text)
+{
+    QString escaped = text;
+    escaped.replace('&', "&amp;");
+    escaped.replace('<', "&lt;");
+    escaped.replace('>', "&gt;");
+    escaped.replace('"', "&quot;");
+    escaped.replace('\'', "&#39;");
+    return escaped;
+}
+
+// 目录列表里的链接必须按段编码：文件名带 # ? % 空格时，裸写会被浏览器
+// 当成片段/查询串，点了直接 404。
+QString encodePathSegment(const QString &segment)
+{
+    return QString::fromLatin1(QUrl::toPercentEncoding(segment));
+}
+
+bool parseRangeHeader(const QByteArray &value, qint64 fileSize, qint64 *start, qint64 *end)
+{
+    const QByteArray trimmed = value.trimmed();
+    if (!trimmed.startsWith("bytes=")) {
+        return false;
+    }
+    const QByteArray spec = trimmed.mid(6);
+    if (spec.contains(',')) {
+        // 多段 Range 用不上，退回整文件更安全。
+        return false;
+    }
+    const int dash = spec.indexOf('-');
+    if (dash < 0) {
+        return false;
+    }
+
+    const QByteArray from = spec.left(dash).trimmed();
+    const QByteArray to = spec.mid(dash + 1).trimmed();
+    bool ok = false;
+
+    if (from.isEmpty()) {
+        // bytes=-N：最后 N 个字节
+        const qint64 suffix = to.toLongLong(&ok);
+        if (!ok || suffix <= 0 || fileSize == 0) {
+            return false;
+        }
+        *start = qMax<qint64>(0, fileSize - suffix);
+        *end = fileSize - 1;
+        return true;
+    }
+
+    *start = from.toLongLong(&ok);
+    if (!ok || *start < 0 || *start >= fileSize) {
+        return false;
+    }
+    if (to.isEmpty()) {
+        *end = fileSize - 1;
+    } else {
+        *end = to.toLongLong(&ok);
+        if (!ok) {
+            return false;
+        }
+        *end = qMin(*end, fileSize - 1);
+    }
+    return *end >= *start;
+}
+
+} // namespace
 
 FolderHttpServer::FolderHttpServer(QObject *parent)
     : QObject(parent)
@@ -36,7 +112,7 @@ void FolderHttpServer::setFolderPath(const QString &path)
     if (localPath.startsWith("file:///")) {
         localPath = QUrl(localPath).toLocalFile();
     }
-    
+
     if (m_folderPath != localPath) {
         m_folderPath = localPath;
         emit folderPathChanged();
@@ -150,6 +226,15 @@ void FolderHttpServer::stopServer()
     }
 
     m_server->close();
+
+    // 停止时把还挂着的下载一起断掉，否则界面说「已停止」，
+    // 后台还在继续吐文件。
+    const QSet<QTcpSocket *> clients = m_clients;
+    for (QTcpSocket *socket : clients) {
+        dropTransfer(socket);
+        socket->abort();
+    }
+
     m_isRunning = false;
     emit isRunningChanged();
 
@@ -159,7 +244,7 @@ void FolderHttpServer::stopServer()
 
 QString FolderHttpServer::selectFolder()
 {
-    QString folder = QFileDialog::getExistingDirectory(nullptr, "选择要映射的文件夹", 
+    QString folder = QFileDialog::getExistingDirectory(nullptr, "选择要映射的文件夹",
                                                         m_folderPath.isEmpty() ? QDir::homePath() : m_folderPath);
     if (!folder.isEmpty()) {
         setFolderPath(folder);
@@ -171,6 +256,7 @@ void FolderHttpServer::onNewConnection()
 {
     while (m_server->hasPendingConnections()) {
         QTcpSocket *socket = m_server->nextPendingConnection();
+        m_clients.insert(socket);
         connect(socket, &QTcpSocket::readyRead, this, &FolderHttpServer::onReadyRead);
         connect(socket, &QTcpSocket::disconnected, this, &FolderHttpServer::onDisconnected);
     }
@@ -181,83 +267,142 @@ void FolderHttpServer::onReadyRead()
     QTcpSocket *socket = qobject_cast<QTcpSocket*>(sender());
     if (!socket) return;
 
-    QByteArray requestData = socket->readAll();
-    handleRequest(socket, requestData);
+    // TCP 不保证一个请求正好落在一个 readyRead 里：请求头被拆成几段时，
+    // 拿半截请求去匹配路径只会得到 400。攒到空行为止再解析。
+    QByteArray &buffer = m_requestBuffers[socket];
+    buffer.append(socket->readAll());
+
+    if (buffer.size() > kMaxRequestSize) {
+        m_requestBuffers.remove(socket);
+        sendErrorResponse(socket, 431, "Request Header Fields Too Large", "请求头过大");
+        socket->disconnectFromHost();
+        return;
+    }
+
+    const int headerEnd = buffer.indexOf("\r\n\r\n");
+    if (headerEnd < 0) {
+        return;
+    }
+
+    const QByteArray request = buffer.left(headerEnd + 4);
+    m_requestBuffers.remove(socket);
+    handleRequest(socket, request);
+}
+
+void FolderHttpServer::onBytesWritten()
+{
+    QTcpSocket *socket = qobject_cast<QTcpSocket*>(sender());
+    if (!socket) return;
+    pumpFile(socket);
 }
 
 void FolderHttpServer::onDisconnected()
 {
     QTcpSocket *socket = qobject_cast<QTcpSocket*>(sender());
-    if (socket) {
-        socket->deleteLater();
-    }
+    if (!socket) return;
+
+    dropTransfer(socket);
+    m_requestBuffers.remove(socket);
+    m_clients.remove(socket);
+    socket->deleteLater();
 }
 
 void FolderHttpServer::handleRequest(QTcpSocket *socket, const QByteArray &requestData)
 {
-    // 解析请求行
-    QString request = QString::fromUtf8(requestData);
-    QStringList lines = request.split("\r\n");
-    if (lines.isEmpty()) {
+    // 请求行按字节切，路径再按 UTF-8 解码：先整包转 QString 会把
+    // 非 UTF-8 的文件名替换成乱码，最后落成 404。
+    const QList<QByteArray> headerLines = requestData.split('\n');
+    if (headerLines.isEmpty()) {
         sendErrorResponse(socket, 400, "Bad Request", "无效的请求");
+        socket->disconnectFromHost();
         return;
     }
 
-    QStringList requestLine = lines[0].split(' ');
-    if (requestLine.size() < 3) {
+    const QByteArray requestLine = headerLines.first().trimmed();
+    const QList<QByteArray> parts = requestLine.split(' ');
+    if (parts.size() < 3) {
         sendErrorResponse(socket, 400, "Bad Request", "无效的请求行");
+        socket->disconnectFromHost();
         return;
     }
 
-    QString method = requestLine[0];
-    QString path = requestLine[1];
+    const QString method = QString::fromLatin1(parts.at(0));
+    const QByteArray rawTarget = parts.at(1);
+    QString path = QString::fromUtf8(QByteArray::fromPercentEncoding(rawTarget));
 
     // 只支持 GET 和 HEAD 请求
     if (method != "GET" && method != "HEAD") {
         sendErrorResponse(socket, 405, "Method Not Allowed", "只支持 GET 和 HEAD 请求");
+        socket->disconnectFromHost();
         return;
     }
 
-    // URL 解码
-    path = QUrl::fromPercentEncoding(path.toUtf8());
+    // 查询串不参与路径解析
+    const int queryIndex = path.indexOf('?');
+    if (queryIndex >= 0) {
+        path = path.left(queryIndex);
+    }
+
+    if (path.contains(QChar('\0'))) {
+        sendErrorResponse(socket, 400, "Bad Request", "无效的路径");
+        socket->disconnectFromHost();
+        return;
+    }
 
     // 安全检查：防止目录遍历攻击
     if (path.contains("..") || path.contains("//")) {
         sendErrorResponse(socket, 403, "Forbidden", "禁止访问");
         emit logMessage(QString("[拒绝] %1 - 安全检查失败").arg(path));
+        socket->disconnectFromHost();
         return;
     }
 
     // 去除开头的 '/'
-    QString relativePath = path.mid(1);
-    
-    // 构建完整文件路径
+    const QString relativePath = path.startsWith('/') ? path.mid(1) : path;
+
     QDir dir(m_folderPath);
-    QString filePath = dir.absoluteFilePath(relativePath);
+    const QString filePath = relativePath.isEmpty() ? dir.absolutePath()
+                                                    : dir.absoluteFilePath(relativePath);
     QFileInfo fileInfo(filePath);
 
-    // 安全检查：确保文件在目标文件夹内
-    QString canonicalDir = dir.canonicalPath();
-    QString canonicalFile = fileInfo.canonicalFilePath();
-    if (!canonicalFile.isEmpty() && !canonicalFile.startsWith(canonicalDir)) {
+    // 不存在就是 404：canonicalFilePath() 对不存在的路径返回空串，
+    // 先做越权判断会把「文件没有」误报成「禁止访问」。
+    if (!fileInfo.exists()) {
+        sendErrorResponse(socket, 404, "Not Found", "文件未找到: " + path);
+        emit logMessage(QString("[404] %1 %2").arg(method, path));
+        socket->disconnectFromHost();
+        return;
+    }
+
+    // 安全检查：确保文件落在映射目录内。
+    // 前缀比较必须带上分隔符，否则映射 /tmp/foo 时 /tmp/foobar 也会放行；
+    // 等号那一支是根目录自己。
+    const QString canonicalDir = dir.canonicalPath();
+    const QString canonicalPrefix = canonicalDir.endsWith('/') ? canonicalDir : canonicalDir + '/';
+    const QString canonicalFile = fileInfo.canonicalFilePath();
+    const bool insideFolder = !canonicalFile.isEmpty()
+        && (canonicalFile == canonicalDir || canonicalFile.startsWith(canonicalPrefix));
+    if (!insideFolder) {
         sendErrorResponse(socket, 403, "Forbidden", "禁止访问");
         emit logMessage(QString("[拒绝] %1 - 越权访问").arg(path));
+        socket->disconnectFromHost();
         return;
     }
 
     // 如果请求的是目录
     if (fileInfo.isDir()) {
         // 尝试查找 index.html
-        QString indexPath = dir.absoluteFilePath(relativePath + "/index.html");
+        const QString indexPath = QDir(filePath).absoluteFilePath("index.html");
         QFileInfo indexInfo(indexPath);
         if (indexInfo.exists() && indexInfo.isFile()) {
-            filePath = indexPath;
             fileInfo = indexInfo;
         } else {
             // 生成目录列表
             QDir requestedDir(filePath);
-            QStringList entries = requestedDir.entryList(QDir::AllEntries | QDir::NoDotAndDotDot, QDir::DirsFirst | QDir::Name);
-            
+            const QStringList entries = requestedDir.entryList(QDir::AllEntries | QDir::NoDotAndDotDot,
+                                                               QDir::DirsFirst | QDir::Name);
+
+            const QString displayPath = htmlEscape(path.isEmpty() ? QStringLiteral("/") : path);
             QString html = QString(
                 "<!DOCTYPE html><html><head><meta charset='utf-8'>"
                 "<title>目录: %1</title>"
@@ -273,32 +418,47 @@ void FolderHttpServer::handleRequest(QTcpSocket *socket, const QByteArray &reque
                 ".back{background:#fff3e0;}"
                 "</style></head><body>"
                 "<h1>📂 %1</h1><ul>"
-            ).arg(path.isEmpty() ? "/" : path);
+            ).arg(displayPath);
 
             // 添加返回上级目录链接
             if (!relativePath.isEmpty()) {
-                QString parentPath = relativePath.contains('/') 
+                const QString parentPath = relativePath.contains('/')
                     ? "/" + relativePath.left(relativePath.lastIndexOf('/'))
                     : "/";
-                html += QString("<li class='back'><a href='%1'>⬆️ 返回上级目录</a></li>").arg(parentPath);
+                html += QString("<li class='back'><a href='%1'>⬆️ 返回上级目录</a></li>")
+                            .arg(htmlEscape(parentPath));
             }
 
             for (const QString &entry : entries) {
-                QString entryPath = relativePath.isEmpty() ? entry : relativePath + "/" + entry;
-                QFileInfo entryInfo(dir.absoluteFilePath(entryPath));
-                QString cssClass = entryInfo.isDir() ? "folder" : "file";
-                QString displayPath = "/" + entryPath + (entryInfo.isDir() ? "/" : "");
+                const QString entryPath = relativePath.isEmpty() ? entry : relativePath + "/" + entry;
+                const QFileInfo entryInfo(requestedDir.absoluteFilePath(entry));
+                const bool isDir = entryInfo.isDir();
+                const QString cssClass = isDir ? "folder" : "file";
+
+                // 链接按段编码、显示文本做 HTML 转义：文件名里的 <script>、
+                // #、% 既不会破坏页面也不会让链接点不动。
+                QString href;
+                for (const QString &segment : entryPath.split('/')) {
+                    if (!href.isEmpty()) {
+                        href += '/';
+                    }
+                    href += encodePathSegment(segment);
+                }
+                href = "/" + href + (isDir ? "/" : "");
+
                 html += QString("<li class='%1'><a href='%2'>%3</a></li>")
-                    .arg(cssClass, displayPath, entry + (entryInfo.isDir() ? "/" : ""));
+                            .arg(cssClass, htmlEscape(href),
+                                 htmlEscape(entry + (isDir ? "/" : "")));
             }
 
             html += "</ul></body></html>";
-            
+
             m_requestCount++;
             emit requestCountChanged();
             emit logMessage(QString("[200] %1 %2 (目录列表)").arg(method, path.isEmpty() ? "/" : path));
-            
+
             sendResponse(socket, 200, "OK", "text/html; charset=utf-8", html.toUtf8());
+            socket->disconnectFromHost();
             return;
         }
     }
@@ -307,43 +467,165 @@ void FolderHttpServer::handleRequest(QTcpSocket *socket, const QByteArray &reque
     if (!fileInfo.exists() || !fileInfo.isFile()) {
         sendErrorResponse(socket, 404, "Not Found", "文件未找到: " + path);
         emit logMessage(QString("[404] %1 %2").arg(method, path));
+        socket->disconnectFromHost();
         return;
     }
 
-    // 读取文件
-    QFile file(filePath);
-    if (!file.open(QIODevice::ReadOnly)) {
-        sendErrorResponse(socket, 500, "Internal Server Error", "无法读取文件");
-        emit logMessage(QString("[500] %1 %2 - 无法读取").arg(method, path));
-        return;
+    const qint64 fileSize = fileInfo.size();
+    const QString mimeType = getMimeType(fileInfo.absoluteFilePath());
+
+    // Range 支持：断点续传、边下边播、多线程下载器都靠它。没有它，
+    // 大文件一断就只能整份重来。
+    qint64 rangeStart = 0;
+    qint64 rangeEnd = fileSize - 1;
+    bool partial = false;
+    for (int i = 1; i < headerLines.size(); ++i) {
+        const QByteArray line = headerLines.at(i).trimmed();
+        const int colon = line.indexOf(':');
+        if (colon <= 0) {
+            continue;
+        }
+        if (line.left(colon).trimmed().toLower() != "range") {
+            continue;
+        }
+        const QByteArray value = line.mid(colon + 1).trimmed();
+        partial = parseRangeHeader(value, fileSize, &rangeStart, &rangeEnd);
+        if (!partial && !value.isEmpty()) {
+            // 语法不对或越界：按 RFC 回 416，而不是悄悄发整份。
+            QString header = QString(
+                "HTTP/1.1 416 Range Not Satisfiable\r\n"
+                "Content-Range: bytes */%1\r\n"
+                "Content-Length: 0\r\n"
+                "Connection: close\r\n"
+                "Server: Honeycomb-FolderServer/1.0\r\n"
+                "\r\n").arg(fileSize);
+            socket->write(header.toUtf8());
+            socket->disconnectFromHost();
+            emit logMessage(QString("[416] %1 %2 (Range 不可满足)").arg(method, path));
+            return;
+        }
+        break;
     }
 
-    QByteArray fileData = file.readAll();
-    file.close();
-
-    // 获取 MIME 类型
-    QString mimeType = getMimeType(filePath);
+    const qint64 bodyLength = partial ? rangeEnd - rangeStart + 1 : fileSize;
+    const QString contentRange = partial
+        ? QString("Content-Range: bytes %1-%2/%3\r\n").arg(rangeStart).arg(rangeEnd).arg(fileSize)
+        : QString();
 
     m_requestCount++;
     emit requestCountChanged();
-    emit logMessage(QString("[200] %1 %2 (%3 bytes)")
-        .arg(method, path, QString::number(fileData.size())));
+    emit logMessage(QString("[%1] %2 %3 (%4 bytes)")
+        .arg(partial ? 206 : 200)
+        .arg(method, path, QString::number(bodyLength)));
 
     if (method == "HEAD") {
-        // HEAD 请求只返回头部
+        // HEAD 只要头，不打开、不读取文件。
         QString header = QString(
-            "HTTP/1.1 200 OK\r\n"
-            "Content-Type: %1\r\n"
-            "Content-Length: %2\r\n"
+            "HTTP/1.1 %1 %2\r\n"
+            "Content-Type: %3\r\n"
+            "Content-Length: %4\r\n"
+            "Accept-Ranges: bytes\r\n"
+            "%5"
             "Connection: close\r\n"
+            "Server: Honeycomb-FolderServer/1.0\r\n"
             "\r\n"
-        ).arg(mimeType).arg(fileData.size());
+        ).arg(partial ? 206 : 200)
+         .arg(partial ? "Partial Content" : "OK")
+         .arg(mimeType)
+         .arg(bodyLength)
+         .arg(contentRange);
         socket->write(header.toUtf8());
-    } else {
-        sendResponse(socket, 200, "OK", mimeType, fileData);
+        socket->disconnectFromHost();
+        return;
     }
-    
-    socket->disconnectFromHost();
+
+    sendFileResponse(socket, fileInfo.absoluteFilePath(), mimeType, fileSize,
+                     rangeStart, rangeEnd, partial);
+}
+
+void FolderHttpServer::sendFileResponse(QTcpSocket *socket, const QString &filePath,
+                                        const QString &mimeType, qint64 fileSize,
+                                        qint64 rangeStart, qint64 rangeEnd, bool partial)
+{
+    // 文件挂到 this 下面，连接中断时由 dropTransfer 统一收尸。
+    QFile *file = new QFile(filePath, this);
+    if (!file->open(QIODevice::ReadOnly) || (rangeStart > 0 && !file->seek(rangeStart))) {
+        delete file;
+        sendErrorResponse(socket, 500, "Internal Server Error", "无法读取文件");
+        emit logMessage("[500] 无法读取: " + filePath);
+        socket->disconnectFromHost();
+        return;
+    }
+
+    const qint64 length = rangeEnd - rangeStart + 1;
+    const QString contentRange = partial
+        ? QString("Content-Range: bytes %1-%2/%3\r\n").arg(rangeStart).arg(rangeEnd).arg(fileSize)
+        : QString();
+
+    QString header = QString(
+        "HTTP/1.1 %1 %2\r\n"
+        "Content-Type: %3\r\n"
+        "Content-Length: %4\r\n"
+        "Accept-Ranges: bytes\r\n"
+        "%5"
+        "Connection: close\r\n"
+        "Server: Honeycomb-FolderServer/1.0\r\n"
+        "\r\n"
+    ).arg(partial ? 206 : 200)
+     .arg(partial ? "Partial Content" : "OK")
+     .arg(mimeType)
+     .arg(length)
+     .arg(contentRange);
+
+    socket->write(header.toUtf8());
+
+    m_transfers.insert(socket, Transfer{file, length});
+    connect(socket, &QTcpSocket::bytesWritten, this, &FolderHttpServer::onBytesWritten,
+            Qt::UniqueConnection);
+    pumpFile(socket);
+}
+
+void FolderHttpServer::pumpFile(QTcpSocket *socket)
+{
+    auto it = m_transfers.find(socket);
+    if (it == m_transfers.end()) {
+        return;
+    }
+
+    while (it->remaining > 0 && socket->bytesToWrite() < kHighWaterMark) {
+        const qint64 want = qMin(it->remaining, kChunkSize);
+        const QByteArray chunk = it->file->read(want);
+        if (chunk.isEmpty()) {
+            // 文件在传输途中被截短或读失败：Content-Length 已经承诺出去了，
+            // 只能断开连接让客户端看到失败的下载，而不是悄悄收到一个短文件。
+            emit logMessage("[错误] 文件读取中断: " + it->file->fileName());
+            dropTransfer(socket);
+            socket->abort();
+            return;
+        }
+        socket->write(chunk);
+        it->remaining -= chunk.size();
+    }
+
+    if (it->remaining == 0) {
+        dropTransfer(socket);
+        // disconnectFromHost 会等写入缓冲排空后再关连接，
+        // 直接 close 会把最后一段数据丢掉。
+        socket->disconnectFromHost();
+    }
+}
+
+void FolderHttpServer::dropTransfer(QTcpSocket *socket)
+{
+    auto it = m_transfers.find(socket);
+    if (it == m_transfers.end()) {
+        return;
+    }
+    if (it->file) {
+        it->file->close();
+        it->file->deleteLater();
+    }
+    m_transfers.erase(it);
 }
 
 void FolderHttpServer::sendResponse(QTcpSocket *socket, int statusCode, const QString &statusText,
@@ -360,10 +642,9 @@ void FolderHttpServer::sendResponse(QTcpSocket *socket, int statusCode, const QS
 
     socket->write(header.toUtf8());
     socket->write(body);
-    socket->disconnectFromHost();
 }
 
-void FolderHttpServer::sendErrorResponse(QTcpSocket *socket, int statusCode, 
+void FolderHttpServer::sendErrorResponse(QTcpSocket *socket, int statusCode,
                                           const QString &statusText, const QString &message)
 {
     QString html = QString(
@@ -372,7 +653,7 @@ void FolderHttpServer::sendErrorResponse(QTcpSocket *socket, int statusCode,
         "<style>body{font-family:system-ui;text-align:center;padding:50px;background:#f5f5f5;}"
         "h1{color:#e74c3c;}</style></head>"
         "<body><h1>%1 %2</h1><p>%3</p></body></html>"
-    ).arg(statusCode).arg(statusText, message);
+    ).arg(statusCode).arg(statusText, htmlEscape(message));
 
     sendResponse(socket, statusCode, statusText, "text/html; charset=utf-8", html.toUtf8());
 }
@@ -382,11 +663,11 @@ QString FolderHttpServer::getMimeType(const QString &filePath)
     QMimeDatabase mimeDb;
     QMimeType mimeType = mimeDb.mimeTypeForFile(filePath);
     QString mime = mimeType.name();
-    
+
     // 对于文本文件添加 UTF-8 编码
     if (mime.startsWith("text/")) {
         mime += "; charset=utf-8";
     }
-    
+
     return mime.isEmpty() ? "application/octet-stream" : mime;
 }

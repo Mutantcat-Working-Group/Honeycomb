@@ -413,6 +413,21 @@ if(BUILD_TESTING)
         COMMAND i18n_reactive_test
             ${CMAKE_CURRENT_SOURCE_DIR}/tests/I18nReactiveProbe.qml
     )
+    # 文件夹映射：大文件不能被截断，Range/越权/转义也要守住。
+    qt_add_executable(folder_http_server_test
+        tests/FolderHttpServerTest.cpp
+        src/FolderHttpServer.h
+        src/FolderHttpServer.cpp
+    )
+    target_link_libraries(folder_http_server_test
+        PRIVATE Qt6::Core Qt6::Network Qt6::Widgets
+    )
+    if(APPLE)
+        set_target_properties(folder_http_server_test PROPERTIES
+            BUILD_RPATH "${HONEYCOMB_QT_LIB_DIR}"
+        )
+    endif()
+    add_test(NAME FolderHttpServerTest COMMAND folder_http_server_test)
     # 界面文案必须走 i18n；用 Python 是因为 CMake 正则无法可靠区分
     # 中文、emoji 与纯图标，只有 Unicode 感知的匹配才不误报。
     find_package(Python3 COMPONENTS Interpreter QUIET)
