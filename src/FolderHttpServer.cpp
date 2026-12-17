@@ -7,6 +7,8 @@
 #include <QMimeDatabase>
 #include <QDateTime>
 #include <QUrl>
+#include <QTimer>
+#include <QPointer>
 
 namespace {
 
@@ -591,6 +593,17 @@ void FolderHttpServer::pumpFile(QTcpSocket *socket)
     if (it == m_transfers.end()) {
         return;
     }
+    if (m_pumping.contains(socket)) {
+        // bytesWritten 可能在 write() 里被同步派发，不能让 pumpFile
+        // 递归进入自己；外层循环退出后再补一次，避免错过唤醒。
+        QTimer::singleShot(0, this, [this, weak = QPointer<QTcpSocket>(socket)] {
+            if (weak) {
+                pumpFile(weak.data());
+            }
+        });
+        return;
+    }
+    m_pumping.insert(socket);
 
     while (it->remaining > 0 && socket->bytesToWrite() < kHighWaterMark) {
         const qint64 want = qMin(it->remaining, kChunkSize);
@@ -599,6 +612,7 @@ void FolderHttpServer::pumpFile(QTcpSocket *socket)
             // 文件在传输途中被截短或读失败：Content-Length 已经承诺出去了，
             // 只能断开连接让客户端看到失败的下载，而不是悄悄收到一个短文件。
             emit logMessage("[错误] 文件读取中断: " + it->file->fileName());
+            m_pumping.remove(socket);
             dropTransfer(socket);
             socket->abort();
             return;
@@ -606,6 +620,10 @@ void FolderHttpServer::pumpFile(QTcpSocket *socket)
         socket->write(chunk);
         it->remaining -= chunk.size();
     }
+
+    // 退出本次泵送（可能只是写缓冲满了）必须解除重入保护，
+    // 否则下一次 bytesWritten 会被永远当成重入。
+    m_pumping.remove(socket);
 
     if (it->remaining == 0) {
         dropTransfer(socket);

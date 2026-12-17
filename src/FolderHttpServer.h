@@ -87,6 +87,7 @@ private:
     QSet<QTcpSocket *> m_clients;
     QHash<QTcpSocket *, QByteArray> m_requestBuffers;
     QHash<QTcpSocket *, Transfer> m_transfers;
+    QSet<QTcpSocket *> m_pumping;
 };
 
 #endif // FOLDERHTTPSERVER_H
